@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script src="lib.js"></script><script>
+function crib(inner){return `<g>
+  <rect x="150" y="760" width="780" height="520" rx="24" fill="none" stroke="#C98B5B" stroke-width="18"/>
+  ${[...Array(11)].map((_,k)=>`<rect x="${210+k*66}" y="770" width="12" height="500" rx="6" fill="#DDB08A"/>`).join('')}
+  <rect x="160" y="1170" width="760" height="90" rx="20" fill="#fff" stroke="${NAVY}" stroke-width="5"/>
+  ${inner}
+  <rect x="130" y="1270" width="40" height="120" rx="12" fill="#C98B5B"/><rect x="910" y="1270" width="40" height="120" rx="12" fill="#C98B5B"/></g>`}
+const STUFF=[{k:'bumper'},{k:'pillow',x:330,y:1130},{k:'bear',x:770,y:1110},{k:'blanket',x:560,y:1150}];
+const hook={dur:6.4,svg:`
+${A(0,txt(['O berço mais lindo','do Pinterest pode ser','o menos seguro.'],{y:380,size:66}))}
+${A(0.3,crib(`<g id="bump" class="stuff"><rect x="166" y="900" width="748" height="90" rx="30" fill="#F8BBD0" stroke="${NAVY}" stroke-width="4"/></g>
+  <g id="st_pillow"><g transform="translate(330 1110) scale(1.6) translate(-330 -1110)">${IC.pillow(330,1110)}</g></g><g id="st_blanket"><g transform="translate(560 1120) scale(1.6) translate(-560 -1120)">${IC.blanket(560,1120)}</g></g><g id="st_bear"><g transform="translate(770 1090) scale(1.6) translate(-770 -1090)">${IC.bear(770,1090)}</g></g>
+  <g id="sleeper" opacity="0"><g transform="translate(420 1110) scale(1.1)">${sideBaby('sbH')}</g></g>`),'pop',540,1080)}
+<g id="xs">${[0,1,2,3].map(k=>`<g class="xb" data-k="${k}">${noBadge(0,0,40)}</g>`).join('')}</g>
+${A(4.6,txt(['Berço seguro é berço vazio.'],{y:1520,size:62,fill:TEAL}))}`,
+up:t=>{const ids=['bump','st_pillow','st_blanket','st_bear'],P=[[540,945],[330,1110],[560,1120],[770,1090]];
+  ids.forEach((id,i)=>{const t0=2.4+i*0.45;const p=eo((t-t0-0.35)/0.6);const g=$(id);
+    g.setAttribute('transform',`translate(0 ${-p*700}) rotate(${p*(i%2?25:-25)} ${P[i][0]} ${P[i][1]})`);g.setAttribute('opacity',1-p);
+    const x=document.querySelectorAll('.xb')[i];const q=back(clamp((t-t0)/0.3));x.setAttribute('transform',`translate(${P[i][0]+50} ${P[i][1]-50}) scale(${Math.max(0.001,q*(1-p))})`)});
+  $('sleeper').setAttribute('opacity',clamp((t-4.2)/0.4)*eo((6.4-t)/0.3))}};
+
+const pos={dur:6.2,svg:`
+${A(0,txt(['Até 1 ano: sempre','de barriga para cima.'],{y:400,size:70}))}
+${A(0.4,`<g><rect x="96" y="580" width="864" height="440" rx="40" fill="#fff" stroke="${TEAL}" stroke-width="6"/>
+  <g transform="translate(360 840) scale(1.3)">${sideBaby('sbP')}</g><rect x="180" y="930" width="700" height="30" rx="12" fill="${MINT}"/>${okBadge(880,640).replace('r="22"','r="34"')}</g>`,'pop',528,800)}
+${A(1.8,`<g><rect x="96" y="1060" width="420" height="200" rx="34" fill="#fff" stroke="#F3D9CC" stroke-width="4"/><text x="306" y="1180" text-anchor="middle" class="b" font-size="46" fill="${NAVY}">De lado</text>${noBadge(470,1100,30)}</g>`,'pop',306,1160)}
+${A(2.4,`<g><rect x="540" y="1060" width="420" height="200" rx="34" fill="#fff" stroke="#F3D9CC" stroke-width="4"/><text x="750" y="1180" text-anchor="middle" class="b" font-size="46" fill="${NAVY}">De bruços</text>${noBadge(914,1100,30)}</g>`,'pop',750,1160)}
+${A(3.4,txt(['Vale para toda soneca,','inclusive a da tarde.'],{y:1380,size:52,cls:'m',fill:TEAL}))}`,
+up:t=>{}};
+
+const chart=bars({title:['Mesmo quarto,','cama separada'],sub:['Risco de morte súbita do bebê'],dur:7.4,y0:680,data:[
+  {label:'Bebê dormindo em outro quarto',value:100,max:100,color:'#B8C2D6',vlabel:''},
+  {label:'Berço no quarto dos pais',value:50,max:100,color:TEAL,vlabel:p=>'−'+Math.round(50*p)+'%'}],
+  note:['Quarto dos pais: pelo menos até 6 meses,','de preferência até 1 ano.']});
+
+const safe=checklist({title:['O berço seguro:'],dur:8.2,gap:200,rows:[
+  {icon:IC.mattress,l1:'Colchão firme e reto',l2:'com lençol bem preso',kind:'ok'},
+  {icon:IC.pillow,l1:'Nada solto no berço',l2:'travesseiro, protetor, manta, pelúcia',kind:'no'},
+  {icon:IC.tshirt,l1:'Sem roupa demais',l2:'e com a cabeça descoberta',kind:'ok'},
+  {icon:IC.room,l1:'Perto de você',l2:'mas nunca na mesma cama',kind:'ok'}]});
+
+const whatif=checklist({title:['E se...'],dur:7.2,gap:200,rows:[
+  {icon:IC.rollover,l1:'Ele já rola sozinho?',l2:'Coloque de barriga para cima e deixe',kind:'ok'},
+  {icon:IC.bottle,l1:'Tem refluxo?',l2:'Barriga para cima também',kind:'ok'},
+  {icon:IC.moon,l1:'Dormiu no colo ou no sofá?',l2:'Leve para o berço',kind:'warn'}]});
+
+setScenes([hook,pos,chart,safe,whatif,ending({source:'Fonte: SBP, Nota de Alerta Sono Seguro (2022).'})]);
+</script></body></html>

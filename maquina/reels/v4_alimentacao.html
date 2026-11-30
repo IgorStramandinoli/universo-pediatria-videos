@@ -1,0 +1,63 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script src="lib.js"></script><script>
+function big(icon,cx,cy,s){return `<g transform="translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})">${icon(cx,cy)}</g>`}
+function stamp(id,cx,cy,r=90){return `<g id="${id}" opacity="0">${noBadge(cx,cy,r)}</g>`}
+function stampAt(id,t,t0,cx,cy){const p=back(clamp((t-t0)/0.35));const g=$(id);g.setAttribute('opacity',p>0?1:0);g.setAttribute('transform',`translate(${cx} ${cy}) scale(${Math.max(0.001,p)}) rotate(${(1-p)*-30}) translate(${-cx} ${-cy})`)}
+
+const hook={dur:5.8,svg:`
+${A(0,txt(['Um pouquinho de mel','na papinha do bebê?'],{y:400,size:72}))}
+${A(0.2,big(IC.honey,300,960,2.2),'pop',300,960)}
+${A(0.3,baby('bbF'),'pop',780,1040)}
+<g id="spoon"><ellipse cx="0" cy="0" rx="46" ry="30" fill="#D9DEE8" stroke="${NAVY}" stroke-width="5"/><ellipse cx="0" cy="-4" rx="30" ry="16" fill="#F6B93B"/><rect x="40" y="-8" width="170" height="16" rx="8" fill="#D9DEE8" stroke="${NAVY}" stroke-width="5" transform="rotate(200 40 0)"/></g>
+${stamp('stop',600,900,110)}
+${A(3.2,txt(['Pode ser perigoso.'],{y:1500,size:76,fill:CORAL}))}`,
+up:t=>{const p=eo((t-0.8)/1.6);const x=lerp(360,650,p),y=lerp(820,900,p)-Math.sin(p*Math.PI)*120;
+  $('spoon').setAttribute('transform',`translate(${x} ${y})`);$('spoon').setAttribute('opacity',clamp((t-0.6)/0.3)*eo((5.8-t)/0.3));
+  setBaby('bbF',{x:780,y:1000+Math.sin(t*3)*5,s:0.62,blink:blinkAt(t,[1.5]),sad:t>2.6?0.6:0});stampAt('stop',t,2.5,600,900)}};
+
+const e1={dur:6,svg:`
+${A(0,txt(['Erro 1:','mel antes de 1 ano'],{y:400,size:72,fill:CORAL}))}
+${A(0.3,big(IC.honey,400,900,2.6),'pop',400,900)}
+${A(0.8,big(IC.calendar('1 ano'),780,900,2.2),'pop',780,900)}
+${stamp('x1',470,800,70)}
+${A(1.8,txt(['Risco de botulismo,','uma doença grave.'],{y:1240,size:60}))}
+${A(2.8,txt(['Nem um pouquinho.'],{y:1460,size:54,cls:'m',fill:TEAL}))}`,
+up:t=>stampAt('x1',t,1.3,470,800)};
+
+const e2items=[['sugar',230],['cookie',540],['juice',850]];
+const e2={dur:6.4,svg:`
+${A(0,txt(['Erro 2:','açúcar antes de 2 anos'],{y:400,size:72,fill:CORAL}))}
+${e2items.map(([k,x],i)=>A(0.4+i*0.4,big(IC[k],x,880,2.0),'pop',x,880)).join('')}
+${e2items.map(([k,x],i)=>stamp('x2'+i,x+60,800,50)).join('')}
+${A(2.6,txt(['Inclui bolacha recheada,','suco adoçado e doces.'],{y:1200,size:56}))}
+${A(3.6,txt(['O paladar dele está','se formando agora.'],{y:1400,size:52,cls:'m',fill:TEAL}))}`,
+up:t=>e2items.forEach(([k,x],i)=>stampAt('x2'+i,t,1.7+i*0.3,x+60,800))};
+
+const e3={dur:6.4,svg:`
+${A(0,txt(['Erro 3:','sal na papinha'],{y:400,size:72,fill:CORAL}))}
+${A(0.3,big(IC.salt,280,900,2.4),'pop',280,900)}
+${stamp('x3',360,790,60)}
+${A(1.6,`<path d="M450 900 h150 m-34 -30 l34 30 l-34 30" stroke="${NAVY}" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`)}
+${A(1.9,big(IC.herbs,790,900,2.4),'pop',790,900)}
+${A(2.2,`<g>${okBadge(880,780).replace('r="22"','r="40"')}</g>`,'pop',880,780)}
+${A(2.8,txt(['Tempere com cheiro-verde,','alho, cebola e ervas.'],{y:1240,size:56}))}`,
+up:t=>stampAt('x3',t,1.1,360,790)};
+
+const MS=[['0 a 6 meses','Só leite materno',TEAL],['6 meses','Começa a comida de verdade',CORAL],['1 ano','Mel liberado',YEL],['2 anos','Doces, só de vez em quando','#8E6BBF']];
+const tl={dur:8,svg:`
+${A(0,txt(['A linha do tempo'],{y:400,size:72}))}
+<line x1="190" y1="560" x2="190" y2="1420" stroke="#ECE0D4" stroke-width="16" stroke-linecap="round"/>
+<line id="tlline" x1="190" y1="560" x2="190" y2="560" stroke="${NAVY}" stroke-width="16" stroke-linecap="round"/>
+${MS.map((m,i)=>{const y=600+i*260;return A(0.8+i*1.2,`<g><circle cx="190" cy="${y}" r="44" fill="${m[2]}" stroke="#fff" stroke-width="8"/><text x="270" y="${y-4}" class="b" font-size="52" fill="${m[2]===YEL?'#B98300':m[2]}">${m[0]}</text><text x="270" y="${y+54}" class="m" font-size="42" fill="${NAVY}">${m[1]}</text></g>`,'pop',190,y)}).join('')}`,
+up:t=>$('tlline').setAttribute('y2',560+860*eo((t-0.6)/4.2))};
+
+const todo=checklist({title:['O que fazer:'],dur:8.2,gap:200,rows:[
+  {icon:IC.plate,l1:'Comida de verdade',l2:'amassada, sem liquidificador',kind:'ok'},
+  {icon:IC.breast,l1:'Leite materno continua',l2:'junto com a comida',kind:'ok'},
+  {icon:IC.hug,l1:'Recusou? É normal.',l2:'Ofereça de novo em outros dias',kind:'ok'},
+  {icon:IC.cookie,l1:'Ultraprocessados',l2:'fora até os 2 anos',kind:'no'}]});
+
+const worry=alertList({title:['Quando falar com','o pediatra?'],sub:'Depois de um alimento novo, apareceu:',dur:7.6,
+  babyState:{blink:0,flush:0.5,sad:0.8},items:[['Manchas ou coceira',' na pele'],['Vômitos ou diarreia',''],['Inchaço no rosto ou','falta de ar: emergência!']]});
+
+setScenes([hook,e1,e2,e3,tl,todo,worry,ending({source:'Fonte: SBP e Guia Alimentar para Menores de 2 Anos (MS).'})]);
+</script></body></html>

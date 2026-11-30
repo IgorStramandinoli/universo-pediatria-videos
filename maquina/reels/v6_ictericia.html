@@ -1,0 +1,57 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script src="lib.js"></script><script src="linechart.js"></script><script>
+function big(icon,cx,cy,s){return `<g transform="translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})">${icon(cx,cy)}</g>`}
+function face(id,cx,cy){return `<g><circle cx="${cx}" cy="${cy}" r="66" fill="${SKIN}"/><circle id="${id}" cx="${cx}" cy="${cy}" r="66" fill="#F2C94C" opacity="0"/>
+  <path d="M${cx-30} ${cy-4} q10 8 20 0 M${cx+10} ${cy-4} q10 8 20 0" stroke="${NAVY}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${cx-12} ${cy+24} q12 8 24 0" stroke="${NAVY}" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M${cx-6} ${cy-64} q8 -22 24 -6" stroke="#6B4430" stroke-width="7" fill="none" stroke-linecap="round"/></g>`}
+const YELLOW=[0,2,3,5,7,8];
+const hook={dur:6.2,svg:`
+${A(0,txt(['Bebê amarelinho?'],{y:400,size:76}))}
+${[...Array(10)].map((_,i)=>A(0.2+i*0.08,face('f'+i,190+(i%5)*175,700+Math.floor(i/5)*190),'pop',190+(i%5)*175,700+Math.floor(i/5)*190)).join('')}
+${A(2.6,`<text id="cnt" x="96" y="1210" class="b" font-size="150" fill="#D4A017">6 em 10</text>`)}
+${A(3.2,txt(['recém-nascidos ficam assim','na primeira semana.'],{y:1340,size:56}))}`,
+up:t=>{YELLOW.forEach((k,i)=>$('f'+k).setAttribute('opacity',0.75*eo((t-1.3-i*0.22)/0.3)))}};
+
+const curve=lineChart({title:['A icterícia comum'],xlabel:'dias de vida',x0:0,x1:14,ymax:10,
+  xticks:[[0,'0'],[1,'1'],[4,'4'],[7,'7'],[14,'14']],
+  pts:[[0,0.2],[1,1.2],[2,5],[3.5,8.6],[5,7.6],[7,5],[9,2.8],[11,1.4],[14,0.5]],
+  marks:[{x:1,t0:1.2,dashed:true,label:['aparece','após 24 h'],ly:580,lx:220,color:CORAL},{x:3.5,t0:2.4,label:['pico: 3º','a 4º dia'],lx:520,ly:620,color:'#B98300'}],
+  note:['Costuma sumir em até 2 semanas.'],dur:8});
+
+// body map: yellow descending
+function yBaby(){return `<g id="ym" transform="translate(540 900) scale(0.95)">${baby('bbY')}
+ <clipPath id="ymc" clipPathUnits="userSpaceOnUse"><rect id="ymcr" x="-300" y="-170" width="600" height="0"/></clipPath>
+ <g clip-path="url(#ymc)" opacity=".62"><circle cx="0" cy="0" r="122" fill="#F2C94C"/><circle cx="-120" cy="10" r="28" fill="#F2C94C"/><circle cx="120" cy="10" r="28" fill="#F2C94C"/>
+  <path d="M-110 110 Q-150 330 -60 335 L60 335 Q150 330 110 110 Q0 70 -110 110Z" fill="#F2C94C"/><ellipse cx="-70" cy="335" rx="62" ry="44" fill="#F2C94C"/><ellipse cx="70" cy="335" rx="62" ry="44" fill="#F2C94C"/>
+  <circle cx="-168" cy="250" r="28" fill="#F2C94C"/><circle cx="168" cy="250" r="28" fill="#F2C94C"/><circle cx="-118" cy="350" r="26" fill="#F2C94C"/><circle cx="118" cy="350" r="26" fill="#F2C94C"/></g></g>`}
+const ZONES=[['rosto',-60],['peito',150],['barriga',250],['pernas',345]];
+const body={dur:7.6,svg:`
+${A(0,txt(['Quanto mais o amarelo','desce, mais atenção.'],{y:400,size:70}))}
+${A(0.3,yBaby(),'pop',540,1050)}
+${ZONES.map((z,i)=>A(1.2+i*1.1,`<g><line x1="760" y1="${900+z[1]*0.95}" x2="840" y2="${900+z[1]*0.95}" stroke="${i<2?'#D4A017':CORAL}" stroke-width="5" stroke-dasharray="8 8"/><text x="850" y="${914+z[1]*0.95}" class="b" font-size="40" fill="${i<2?'#B98300':CORAL}">${z[0]}</text></g>`)).join('')}
+${A(5.4,txt(['Barriga e pernas amarelas:','procure o pediatra.'],{y:1400,size:54,fill:CORAL}))}`,
+up:t=>{setBaby('bbY',{x:0,y:0,s:1,blink:0.6,sad:0});$('ymcr').setAttribute('height',560*eo((t-0.8)/4.6))}};
+
+const alerts=grid({title:['Procure o pediatra se:'],dur:10.4,items:[
+  {icon:IC.clock(''),lbl:['Amarelo nas','primeiras 24 h']},
+  {icon:IC.yellowFace,lbl:['Amarelo que só','aumenta']},
+  {icon:IC.sleepy,lbl:['Muito sonolento,','difícil de acordar']},
+  {icon:IC.bottle,lbl:['Não mama','direito']},
+  {icon:IC.calendar('2 sem'),lbl:['Ainda amarelo','após 2 semanas']}]});
+
+const STOOL=[['#E8C53A','amarelo'],['#7CA84A','verde'],['#9A6A3A','marrom']];
+const stool={dur:7.2,svg:`
+${A(0,txt(['Olhe a cor do cocô'],{y:400,size:72}))}
+${A(0.3,txt(['Alerta Amarelo, campanha da SBP'],{y:500,size:40,cls:'m',fill:MUTED}))}
+${STOOL.map(([c,l],i)=>A(0.8+i*0.4,`<g><rect x="${110+i*290}" y="620" width="240" height="240" rx="40" fill="${c}"/><text x="${230+i*290}" y="920" text-anchor="middle" class="b" font-size="40" fill="${NAVY}">${l}</text>${okBadge(320+i*290,640).replace('r="22"','r="30"')}</g>`,'pop',230+i*290,740)).join('')}
+${A(2.6,`<g><rect x="96" y="1000" width="864" height="300" rx="44" fill="#fff" stroke="${CORAL}" stroke-width="6"/><rect x="140" y="1040" width="220" height="220" rx="36" fill="#EFE6D2" stroke="${NAVY}" stroke-width="3"/>${noBadge(350,1060,32)}
+  <text x="400" y="1130" class="b" font-size="46" fill="${CORAL}">Clarinho, cor de</text><text x="400" y="1186" class="b" font-size="46" fill="${CORAL}">massa ou branco?</text><text x="400" y="1244" class="m" font-size="40" fill="${NAVY}">Fale com o pediatra.</text></g>`,'pop',528,1150)}`,
+up:t=>{}};
+
+const todo=checklist({title:['O que fazer:'],dur:8,gap:200,rows:[
+  {icon:IC.breast,l1:'Amamente com frequência',l2:'ajuda a eliminar o amarelo',kind:'ok'},
+  {icon:IC.sun,l1:'Observe em luz natural',l2:'a pele e o branco dos olhos',kind:'ok'},
+  {icon:IC.calendar('7d'),l1:'Consulta na 1ª semana',l2:'o pediatra avalia de perto',kind:'ok'},
+  {icon:IC.sun,l1:'Banho de sol não trata',l2:'e pode queimar a pele do bebê',kind:'no'}]});
+
+setScenes([hook,curve,body,alerts,stool,todo,ending({source:'Fonte: SBP (Neonatologia e campanha Alerta Amarelo).'})]);
+</script></body></html>

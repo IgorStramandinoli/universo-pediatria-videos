@@ -1,0 +1,5 @@
+PAGE = '/home/claude/reels/v5_telas.html'
+OUT = '/home/claude/final/v5_telas.mp4'
+FILM = '/home/claude/audio/film_narr.py'
+VOICE_FILE = '/home/claude/voice_in/lv_v5.mp3'
+SCENES = [[('Desenho educativo para bebê existe?', None), ('A Sociedade Brasileira de Pediatria responde.', 3)], [('Tempo de tela por idade:', None), ('menor de dois anos: zero. Nem a TV ligada de fundo.', 2), ('De dois a cinco anos: até uma hora por dia.', 3), ('De seis a dez: até uma ou duas horas.', 4), ('Sempre com um adulto junto.', 5)], [('Bebê aprende com rosto, voz e toque.', None), ('Nenhum aplicativo substitui isso.', 3)], [('Troque a tela por livro,', 1), ('música,', 2), ('e brincadeira no chão.', 3), ('Conversar e cantar com você é o que mais desenvolve o bebê.', 4)], [('Dicas que ajudam:', None), ('sem tela nas refeições,', 1), ('nem antes de dormir.', 2), ('E sem culpa: chegar perto da recomendação já conta.', 3)], [('Na dúvida, consulte o pediatra.', None), ('Envie para uma amiga que tem um bebê em casa,', 2), ('e siga o Universo Pediatria.', 3)]]

@@ -1,0 +1,5 @@
+PAGE = '/home/claude/reels/v3_sono.html'
+OUT = '/home/claude/final/v3_sono.mp4'
+FILM = '/home/claude/audio/film_narr.py'
+VOICE_FILE = '/home/claude/voice_in/lv_v3.mp3'
+SCENES = [[('O berço mais lindo do Pinterest pode ser o menos seguro.', None), ('Berço seguro é berço vazio.', 2)], [('Até um ano, o bebê dorme sempre de barriga para cima.', None), ('De lado, não. De bruços, também não.', [2, 3]), ('Vale para toda soneca.', 4)], [('Dormir no quarto dos pais, mas no próprio berço,', None), ('reduz pela metade o risco de morte súbita.', 3), ('O ideal é até os seis meses, de preferência até um ano.', 4)], [('O berço seguro tem:', None), ('colchão firme, com lençol bem preso;', 1), ('nada solto: sem travesseiro, protetor, manta ou pelúcia;', 2), ('roupa sem exagero e cabeça descoberta;', 3), ('e fica perto de você, mas nunca na mesma cama.', 4)], [('E se ele já rola sozinho?', 1), ('Coloque de barriga para cima e deixe.', None), ('Tem refluxo? Barriga para cima também.', 2), ('Dormiu no colo ou no sofá? Leve para o berço.', 3)], [('Na dúvida, consulte o pediatra.', None), ('Envie para uma amiga que tem um bebê em casa,', 2), ('e siga o Universo Pediatria.', 3)]]

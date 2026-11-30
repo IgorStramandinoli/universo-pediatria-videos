@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script src="lib.js"></script><script>
+// --- hook ---
+const hook={dur:5.2,svg:`
+${A(0,txt(['Seu bebê engasgou:','não chora, não tosse.'],{y:400,size:72}))}
+${A(0.2,baby('bbH'),'pop',540,1060)}
+${[0,1,2].map(k=>`<g class="bang" data-k="${k}"><circle r="40" fill="${CORAL}"/><text y="18" text-anchor="middle" class="b" font-size="54" fill="#fff">!</text></g>`).join('')}
+${A(3.0,txt(['Você tem segundos.'],{y:1520,size:76,fill:CORAL}))}`,
+up:t=>{setBaby('bbH',{x:540,y:1000+Math.sin(t*14)*(t>0.8?5:0),s:1.05,flush:0.5+0.3*Math.sin(t*5),tint:'#6C8FD6',sad:0.6});
+  const P=[[250,760],[830,820],[860,1150]];
+  document.querySelectorAll('.bang').forEach(g=>{const k=+g.dataset.k;const p=back(clamp((t-1.0-k*0.35)/0.4));
+    g.setAttribute('transform',`translate(${P[k][0]} ${P[k][1]}) scale(${Math.max(0.001,p)}) rotate(${Math.sin(t*6+k)*10})`);g.setAttribute('opacity',p>0?eo((5.0-t)/0.3):0)})}};
+
+// --- cough ok ---
+const cough={dur:6,svg:`
+${A(0,txt(['Ele tosse ou','chora com força?'],{y:400,size:72}))}
+${A(0.3,baby('bbC'),'pop',540,900)}
+<g id="puffs">${[0,1,2].map(k=>`<path class="puff" data-k="${k}" d="M0 0 q20 -14 40 0" stroke="${TEAL}" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}</g>
+${A(2.2,`<g><rect x="96" y="1300" width="864" height="200" rx="40" fill="#fff" stroke="${TEAL}" stroke-width="6"/>${okBadge(186,1400).replace('r="22"','r="44"')}
+  <text x="262" y="1384" class="b" font-size="50" fill="${TEAL}">Deixe tossir e observe.</text><text x="262" y="1446" class="m" font-size="40" fill="${NAVY}">A tosse é a melhor defesa.</text></g>`,'pop',528,1400)}`,
+up:t=>{const c=Math.max(0,Math.sin(t*7));setBaby('bbC',{x:540,y:840+c*-10,s:0.85,cry:0.4+0.6*c,sad:0.3});
+  document.querySelectorAll('.puff').forEach(p=>{const k=+p.dataset.k;const ph=((t*1.6+k/3)%1);
+    p.setAttribute('transform',`translate(${700+ph*120} ${850+(k-1)*50}) rotate(${(k-1)*20})`);p.setAttribute('opacity',(t>0.6?1:0)*Math.sin(ph*Math.PI)*eo((6-t)/0.3))})}};
+
+// --- call 192 ---
+const call={dur:5.5,svg:`
+${A(0,txt(['Não sai som','e não respira?'],{y:400,size:72,fill:CORAL}))}
+${A(0.4,`<g id="ph192"><rect x="410" y="620" width="260" height="470" rx="44" fill="${NAVY}"/><rect x="430" y="664" width="220" height="360" rx="18" fill="${MINT}"/>
+  <text x="540" y="860" text-anchor="middle" class="b" font-size="110" fill="${CORAL}">192</text><text x="540" y="930" text-anchor="middle" class="m" font-size="34" fill="${NAVY}">SAMU</text></g>`,'pop',540,850)}
+<g>${[0,1,2].map(k=>`<path class="wv2" data-k="${k}" d="" stroke="${CORAL}" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>
+${A(2.0,txt(['Peça para alguém','ligar 192 e comece já.'],{y:1260,size:60}))}`,
+up:t=>{const ring=t>0.8;$('ph192').setAttribute('transform',`rotate(${ring?Math.sin(t*38)*5:0} 540 850)`);
+  document.querySelectorAll('.wv2').forEach(w=>{const k=+w.dataset.k;const p=((t*1.2+k/3)%1);const r=180+p*90;
+   w.setAttribute('d',`M${540-r} ${850-r*0.6} A${r} ${r} 0 0 0 ${540-r} ${850+r*0.6} M${540+r} ${850-r*0.6} A${r} ${r} 0 0 1 ${540+r} ${850+r*0.6}`);w.setAttribute('opacity',ring?(1-p)*0.8*eo((5.5-t)/0.3):0)})}};
+
+// --- forearm helper ---
+function forearm(){return `<g transform="rotate(-14 540 1060)"><rect x="150" y="1050" width="780" height="110" rx="55" fill="${SKIN}" stroke="#E2B08C" stroke-width="5"/><circle cx="930" cy="1105" r="60" fill="${SKIN}" stroke="#E2B08C" stroke-width="5"/></g>`}
+const TAPS=[1.4,2.1,2.8,3.5,4.2];
+function countAt(t){return TAPS.filter(x=>t>=x).length}
+function tapOff(idx,orig){const e=document.querySelectorAll('#scenes .anim')[idx];return e?(+e.dataset.t0)-orig:0}
+function hit(t){let h=0;for(const x of TAPS){const d=t-x;if(d>=0&&d<0.25)h=Math.max(h,1-d/0.25)}return h}
+function counter(id){return `<g><circle cx="860" cy="640" r="80" fill="${CORAL}"/><text id="${id}" x="860" y="672" text-anchor="middle" class="b" font-size="92" fill="#fff">0</text></g>`}
+
+// --- step 1: back blows ---
+const step1={dur:6.2,svg:`
+${A(0,txt(['1. De bruços','no seu antebraço'],{y:400,size:70}))}
+${A(0.3,txt(['cabeça mais baixa que o corpo,','apoiando o queixo'],{y:580,size:40,cls:'m',fill:MUTED}))}
+${A(0.5,`<g>${forearm()}<g transform="translate(330 1027) rotate(-14) scale(1.25 -1.25)">${sideBaby('sb1',{faceDown:true})}</g></g>`,'pop',540,1000)}
+<g id="hand1"><ellipse cx="0" cy="0" rx="70" ry="44" fill="${SKIN}" stroke="#E2B08C" stroke-width="5"/><rect x="40" y="-30" width="160" height="60" rx="30" fill="${SKIN}" stroke="#E2B08C" stroke-width="5"/></g>
+<g id="hitfx">${[0,1,2].map(k=>`<path d="M${-60+k*60} -90 l${(k-1)*14} -40" stroke="${CORAL}" stroke-width="8" stroke-linecap="round"/>`).join('')}</g>
+${A(1.0,counter('cnt1'),'pop',860,640)}
+${A(1.2,txt(['5 tapas firmes','entre as escápulas'],{y:1400,size:58,fill:CORAL}))}`,
+up:t0=>{const t=t0-tapOff(4,1.2);const h=hit(t);const lift=t<1.0?120:(1-h)*60;const x=470,y=905-lift;
+  $('hand1').setAttribute('transform',`translate(${x} ${y}) rotate(-14)`);$('hand1').setAttribute('opacity',clamp((t-0.6)/0.3)*eo((DUR[3]-t0)/0.3));
+  $('hitfx').setAttribute('transform',`translate(${x} ${y+60})`);$('hitfx').setAttribute('opacity',h*eo((DUR[3]-t0)/0.3));
+  $('cnt1').textContent=countAt(t)}};
+
+// --- step 2: chest compressions ---
+const TAPS2=TAPS;
+const step2={dur:6.2,svg:`
+${A(0,txt(['2. Vire de barriga','para cima'],{y:400,size:70}))}
+${A(0.5,`<g>${forearm()}<g transform="translate(330 1012) rotate(-14) scale(1.25)">${sideBaby('sb2')}</g></g>`,'pop',540,1000)}
+<g id="hand2"><rect x="-26" y="-130" width="52" height="130" rx="26" fill="${SKIN}" stroke="#E2B08C" stroke-width="5"/><ellipse cx="0" cy="-150" rx="60" ry="40" fill="${SKIN}" stroke="#E2B08C" stroke-width="5"/></g>
+${A(1.0,counter('cnt2'),'pop',860,640)}
+${A(1.2,txt(['5 compressões no','centro do peito'],{y:1400,size:58,fill:CORAL}))}`,
+up:t0=>{const t=t0-tapOff(3,1.2);const h=hit(t);const lift=t<1.0?120:(1-h)*44;
+  $('hand2').setAttribute('transform',`translate(430 ${935-lift}) rotate(-14)`);$('hand2').setAttribute('opacity',clamp((t-0.6)/0.3)*eo((DUR[4]-t0)/0.3));
+  $('cnt2').textContent=countAt(t)}};
+
+// --- repeat loop ---
+const loop={dur:5,svg:`
+${A(0,txt(['3. Repita 5 + 5','até o objeto sair'],{y:400,size:72}))}
+${A(0.3,`<g><circle cx="540" cy="1000" r="250" fill="none" stroke="#ECE0D4" stroke-width="26"/>
+  <g id="spin"><path d="M540 750 A250 250 0 0 1 790 1000" stroke="${CORAL}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M770 1000 l20 34 l22 -34Z" fill="${CORAL}"/>
+  <path d="M540 1250 A250 250 0 0 1 290 1000" stroke="${TEAL}" stroke-width="26" fill="none" stroke-linecap="round"/><path d="M270 1000 l20 -34 l22 34Z" fill="${TEAL}"/></g>
+  <text x="540" y="960" text-anchor="middle" class="b" font-size="56" fill="${CORAL}">5 tapas</text><text x="540" y="1030" text-anchor="middle" class="b" font-size="40" fill="${NAVY}">+</text><text x="540" y="1090" text-anchor="middle" class="b" font-size="56" fill="${TEAL}">5 compressões</text></g>`,'pop',540,1000)}
+${A(1.6,`<g>${pill(96,1360,864,110,'Objeto saiu? Leve ao médico',{fill:TEAL,size:44})}</g>`,'pop',540,1415)}`,
+up:t=>{$('spin').setAttribute('transform',`rotate(${t*120} 540 1000)`)}};
+
+// --- never do ---
+const never=checklist({title:['E atenção:'],dur:8.4,rows:[
+  {icon:IC.belly,l1:'Não aperte a barriga',l2:'em bebê menor de 1 ano',kind:'no'},
+  {icon:IC.finger,l1:'Não tente tirar com o dedo',l2:'o que você não está vendo',kind:'no'},
+  {icon:IC.cpr,l1:'Desmaiou? Ligue 192',l2:'e inicie a reanimação (RCP)',kind:'warn'},
+  {icon:IC.book,l1:'Treine antes de precisar',l2:'curso de primeiros socorros',kind:'ok'},
+],gap:200,y0:560});
+
+setScenes([hook,cough,call,step1,step2,loop,never,ending({head:['Salve o 192','e treine a manobra.'],phoneLabel:'192',source:'Fonte: SBP e American Heart Association (2025).'})]);
+</script></body></html>

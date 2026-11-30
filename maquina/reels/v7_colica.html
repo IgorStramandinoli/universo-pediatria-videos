@@ -1,0 +1,45 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body><script src="lib.js"></script><script src="linechart.js"></script><script>
+function big(icon,cx,cy,s){return `<g transform="translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})">${icon(cx,cy)}</g>`}
+const med=(cx,cy)=>`<rect x="${cx-26}" y="${cy-20}" width="52" height="62" rx="10" fill="#FFB199" stroke="${NAVY}" stroke-width="5"/><rect x="${cx-20}" y="${cy-40}" width="40" height="20" rx="5" fill="#fff" stroke="${NAVY}" stroke-width="5"/><path d="M${cx} ${cy-2} v28 M${cx-14} ${cy+12} h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`;
+
+const hook={dur:6,svg:`
+${A(0,txt(['Todo dia, mesmo horário,','ele chora e nada acalma.'],{y:400,size:64}))}
+${A(0.2,`<g><circle cx="270" cy="900" r="170" fill="#fff" stroke="${NAVY}" stroke-width="12"/>${[...Array(12)].map((_,k)=>{const a=k*Math.PI/6;return `<circle cx="${270+Math.cos(a)*140}" cy="${900+Math.sin(a)*140}" r="8" fill="${NAVY}"/>`}).join('')}
+  <line id="hH" x1="270" y1="900" x2="270" y2="810" stroke="${NAVY}" stroke-width="14" stroke-linecap="round"/><line id="hM" x1="270" y1="900" x2="270" y2="780" stroke="${CORAL}" stroke-width="9" stroke-linecap="round"/><circle cx="270" cy="900" r="14" fill="${NAVY}"/>
+  <text id="hT" x="270" y="1140" text-anchor="middle" class="b" font-size="56" fill="${CORAL}">18h</text></g>`,'pop',270,900)}
+${A(0.5,baby('bbK'),'pop',760,1000)}
+${A(3.4,`<g>${pill(96,1400,560,120,'É cólica?',{size:60})}</g>`,'pop',376,1460)}`,
+up:t=>{const p=eo((t-0.4)/1.8);const hm=p*12*360, hh=-90+p*360*0.5+90;
+  $('hM').setAttribute('transform',`rotate(${hm} 270 900)`);$('hH').setAttribute('transform',`rotate(${180*p} 270 900)`);
+  const cry=t>1.8?0.8+0.2*Math.sin(t*9):0;setBaby('bbK',{x:760,y:960+(t>1.8?Math.sin(t*28)*4:0),s:0.62,cry,flush:t>1.8?0.6:0,sad:0.5})}};
+
+const curve=lineChart({title:['Quanto o bebê chora','por idade'],xlabel:'semanas de vida',x0:0,x1:16,ymax:10,color:CORAL,fill:ROSE,
+  xticks:[[0,'0'],[2,'2'],[6,'6'],[12,'12'],[16,'16']],
+  pts:[[0,2],[2,4.6],[4,7.6],[6,9],[8,7.4],[10,5],[12,3],[14,2.1],[16,1.8]],
+  marks:[{x:6,t0:2.0,dashed:true,label:['pico: ~6','semanas'],lx:536,ly:600,color:CORAL}],
+  note:['Costuma passar até','os 3 a 4 meses.'],dur:8});
+
+const rule={dur:6.6,svg:`
+${A(0,txt(['A "regra dos 3"'],{y:400,size:72}))}
+${[['3','horas de choro','por dia'],['3','dias','por semana'],['3','semanas','ou mais']].map((r,i)=>A(0.5+i*0.6,`<g><rect x="${96+i*292}" y="560" width="272" height="420" rx="40" fill="#fff" stroke="#F3D9CC" stroke-width="4"/>
+  <text x="${232+i*292}" y="760" text-anchor="middle" class="b" font-size="170" fill="${[CORAL,TEAL,'#8E6BBF'][i]}">${r[0]}</text><text x="${232+i*292}" y="850" text-anchor="middle" class="b" font-size="38" fill="${NAVY}">${r[1]}</text><text x="${232+i*292}" y="900" text-anchor="middle" class="m" font-size="36" fill="${MUTED}">${r[2]}</text></g>`,'pop',232+i*292,770)).join('')}
+${A(2.8,txt(['Mas nem todo choro forte','é cólica: o pediatra','precisa avaliar.'],{y:1120,size:54,cls:'m'}))}`,
+up:t=>{}};
+
+const todo=checklist({title:['O que ajuda:'],dur:8.6,gap:200,rows:[
+  {icon:IC.diaper,l1:'Descarte o básico',l2:'fome, fralda, frio, calor',kind:'ok'},
+  {icon:IC.hug,l1:'Colo e balanço suave',l2:'ambiente calmo, pouca luz',kind:'ok'},
+  {icon:med,l1:'Gotinhas ou dieta nova?',l2:'Só com orientação do pediatra',kind:'no'},
+  {icon:IC.noShake,l1:'No limite? Nunca sacuda.',l2:'Deixe-o seguro no berço e respire',kind:'warn'}]});
+
+const worry=alertList({title:['Procure o pediatra','se, além do choro:'],dur:7.4,babyState:{cry:0.9,flush:0.6,sad:0.6},items:[
+  ['Tem febre',''],['Vomita muito ou tem','sangue nas fezes'],['Recusa mamar ou','não ganha peso']]});
+
+const care={dur:5.6,svg:`
+${A(0,txt(['E cuide de','quem cuida.'],{y:400,size:76}))}
+${A(0.4,big(IC.hug,540,880,3.2),'pop',540,880)}
+${A(1.6,txt(['Cólica cansa a família inteira.','Reveze com outro adulto','e peça ajuda.'],{y:1180,size:52,cls:'m'}))}`,
+up:t=>{}};
+
+setScenes([hook,curve,rule,todo,worry,care,ending({source:'Fonte: SBP, Departamento de Gastroenterologia.'})]);
+</script></body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#FFF6EC;}
+  svg{display:block;font-family:Poppins, sans-serif;}
+  .b{font-weight:700} .m{font-weight:500} .r{font-weight:400}
+</style></head>
+<body>
+<svg id="root" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="barclip"><rect id="barclipRect" x="140" y="980" width="0" height="80" rx="40"/></clipPath>
+    <radialGradient id="shieldG" cx="50%" cy="50%" r="50%">
+      <stop offset="70%" stop-color="#2A9D8F" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#2A9D8F" stop-opacity="0.35"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="#FFF6EC"/>
+  <circle cx="980" cy="100" r="360" fill="#FFE3D3"/>
+  <circle cx="30" cy="1830" r="330" fill="#DEF1EE"/>
+  <rect x="96" y="196" width="864" height="8" rx="4" fill="#ECE0D4"/>
+  <rect id="prog" x="96" y="196" width="8" height="8" rx="4" fill="#F0674F"/>
+  
+  <g id="scenes"></g>
+</svg>
+<script>
+const NAVY='#1E2B4A', CORAL='#F0674F', TEAL='#2A9D8F', SKIN='#F7CFAE', ONESIE='#8FD3C8', MUTED='#6E768C', PURPLE='#8E6BBF';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const ei=x=>{x=clamp(x);return x*x*x};
+const back=x=>{x=clamp(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+
+function baby(id){ return `
+<g id="${id}">
+  <ellipse cx="-70" cy="335" rx="62" ry="44" fill="${ONESIE}"/>
+  <ellipse cx="70" cy="335" rx="62" ry="44" fill="${ONESIE}"/>
+  <circle cx="-118" cy="350" r="26" fill="${SKIN}"/><circle cx="118" cy="350" r="26" fill="${SKIN}"/>
+  <path d="M-110 110 Q-150 330 -60 335 L60 335 Q150 330 110 110 Q0 70 -110 110Z" fill="${ONESIE}"/>
+  <circle cx="0" cy="190" r="7" fill="#fff" opacity=".8"/><circle cx="0" cy="230" r="7" fill="#fff" opacity=".8"/>
+  <g id="${id}_armL"><ellipse cx="-140" cy="190" rx="36" ry="72" transform="rotate(25 -140 190)" fill="${ONESIE}"/><circle cx="-168" cy="250" r="28" fill="${SKIN}"/></g>
+  <g id="${id}_armR"><ellipse cx="140" cy="190" rx="36" ry="72" transform="rotate(-25 140 190)" fill="${ONESIE}"/><circle cx="168" cy="250" r="28" fill="${SKIN}"/></g>
+  <circle cx="-120" cy="10" r="28" fill="${SKIN}"/><circle cx="120" cy="10" r="28" fill="${SKIN}"/>
+  <circle cx="0" cy="0" r="122" fill="${SKIN}"/>
+  <circle id="${id}_flush" cx="0" cy="0" r="122" fill="#FF6B57" opacity="0"/>
+  <path d="M-12 -120 Q8 -165 40 -128" stroke="#6B4430" stroke-width="11" fill="none" stroke-linecap="round"/>
+  <ellipse id="${id}_eyeL" cx="-42" cy="-2" rx="12" ry="16" fill="${NAVY}"/>
+  <ellipse id="${id}_eyeR" cx="42" cy="-2" rx="12" ry="16" fill="${NAVY}"/>
+  <circle id="${id}_ckL" cx="-74" cy="40" r="22" fill="#FF8A80" opacity=".55"/>
+  <circle id="${id}_ckR" cx="74" cy="40" r="22" fill="#FF8A80" opacity=".55"/>
+  <path id="${id}_mouth" d="M-28 50 Q0 78 28 50" stroke="${NAVY}" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <path id="${id}_drop" d="M110 -70 Q122 -48 110 -36 Q98 -48 110 -70Z" fill="#7CC6F2" opacity="0"/>
+</g>`;}
+
+function setBaby(id,{x,y,s=1,blink=0,flush=0,sad=0,drop=-1,armWave=0}){
+  const g=document.getElementById(id);
+  g.setAttribute('transform',`translate(${x} ${y}) scale(${s})`);
+  ['eyeL','eyeR'].forEach(e=>document.getElementById(id+'_'+e).setAttribute('ry',16*(1-0.9*blink)));
+  document.getElementById(id+'_flush').setAttribute('opacity',0.28*flush);
+  ['ckL','ckR'].forEach(e=>document.getElementById(id+'_'+e).setAttribute('opacity',0.55+0.45*flush));
+  const my=lerp(78,40,sad);
+  document.getElementById(id+'_mouth').setAttribute('d',`M-28 ${lerp(50,64,sad)} Q0 ${my} 28 ${lerp(50,64,sad)}`);
+  const d=document.getElementById(id+'_drop');
+  if(drop<0){d.setAttribute('opacity',0)} else {d.setAttribute('opacity',drop<0.8?1:clamp((1-drop)*5));d.setAttribute('transform',`translate(0 ${drop*60})`)}
+  document.getElementById(id+'_armR').setAttribute('transform',`rotate(${-armWave*40} 120 140)`);
+}
+const blinkAt=(t,times)=>{for(const b of times){const d=Math.abs(t-b);if(d<0.12)return 1-d/0.12}return 0};
+
+function txt(lines,{x=96,y,size,cls='b',fill=NAVY,lh=1.18,anchor='start'}){
+  return `<text x="${x}" y="${y}" font-size="${size}" class="${cls}" fill="${fill}" text-anchor="${anchor}">`+
+    lines.map((l,i)=>`<tspan x="${x}" dy="${i?size*lh:0}">${l}</tspan>`).join('')+`</text>`;
+}
+// animated wrapper: kind fade|pop, t0, center for pop
+function A(t0,inner,kind='fade',cx=540,cy=960){return `<g class="anim" data-t0="${t0}" data-k="${kind}" data-cx="${cx}" data-cy="${cy}">${inner}</g>`}
+
+const DUR=[5.0,4.6,5.0,9.0,5.6,7.6,10.5,6.2];
+if(window.NARR)window.NARR.forEach((n,i)=>{if(n&&n.dur)DUR[i]=n.dur});
+const TOTAL=DUR.reduce((a,b)=>a+b,0);
+
+
+// ---------- SCENE 0: thermometer + baby ----------
+const ticks0=[...Array(7)].map((_,i)=>`<line x1="852" x2="880" y1="${1200-i*80}" y2="${1200-i*80}" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/>`).join('');
+const S0=`
+${A(0,txt(['O termômetro marcou'],{y:400,size:60,cls:'m'}))}
+${A(0.2,`<text id="s0num" x="96" y="570" font-size="170" class="b" fill="${CORAL}">36,0 °C</text>`)}
+${A(0.1,`${baby('bb0')}`,'pop',360,1100)}
+${A(0.3,`<g>
+  <rect x="760" y="680" width="84" height="560" rx="42" fill="#fff" stroke="${NAVY}" stroke-width="7"/>
+  <rect id="s0merc" x="784" y="1200" width="36" height="60" rx="18" fill="${CORAL}"/>
+  <circle cx="802" cy="1290" r="78" fill="${CORAL}" stroke="${NAVY}" stroke-width="7"/>
+  <circle cx="780" cy="1268" r="18" fill="#fff" opacity=".5"/>
+  ${ticks0}</g>`,'pop',802,1000)}
+${A(3.0,txt(['O número não é o','que mais importa.'],{y:1500,size:70}))}
+`;
+function u0(t){
+  const temp=36+3*eo((t-0.6)/2.2);
+  document.getElementById('s0num').textContent=temp.toFixed(1).replace('.',',')+' °C';
+  const h=60+(temp-36)/3*440;
+  const m=document.getElementById('s0merc');m.setAttribute('y',1240-h);m.setAttribute('height',h);
+  const f=(temp-36)/3;
+  setBaby('bb0',{x:360,y:1000+Math.sin(t*3)*6,s:1.15,blink:blinkAt(t,[1.2,3.6]),flush:f,sad:f,drop:t>2.0?clamp((t-2.0)/1.4):-1});
+}
+
+// ---------- SCENE 1: shield vs viruses ----------
+function virus(i){return `<g id="vir${i}"><circle r="42" fill="#7BC67E"/>${[0,1,2,3,4,5,6,7].map(k=>{const a=k*Math.PI/4;return `<circle cx="${Math.cos(a)*54}" cy="${Math.sin(a)*54}" r="11" fill="#7BC67E"/>`}).join('')}<circle cx="-13" cy="-6" r="7" fill="${NAVY}"/><circle cx="13" cy="-6" r="7" fill="${NAVY}"/><path d="M-12 14 Q0 6 12 14" stroke="${NAVY}" stroke-width="5" fill="none" stroke-linecap="round"/></g>`}
+const VIR=[{a:-2.5,s:0.6},{a:-0.6,s:1.1},{a:2.6,s:1.6},{a:0.5,s:2.1},{a:-1.6,s:2.6}];
+const S1=`
+${A(0,txt(['Febre é um sinal de','defesa do corpo.'],{y:400,size:78}))}
+${A(0.2,`<circle id="shield" cx="540" cy="1080" r="300" fill="url(#shieldG)" stroke="${TEAL}" stroke-width="10" stroke-dasharray="30 18"/>`,'pop',540,1080)}
+${A(0.1,baby('bb1'),'pop',540,1080)}
+${VIR.map((_,i)=>virus(i)).join('')}
+${A(3.0,`<g><rect x="300" y="1440" width="480" height="104" rx="52" fill="${CORAL}"/><text x="540" y="1510" text-anchor="middle" class="b" font-size="52" fill="#fff">Não é uma doença</text></g>`,'pop',540,1492)}
+`;
+function u1(t){
+  setBaby('bb1',{x:540,y:1000+Math.sin(t*3)*5,s:0.9,blink:blinkAt(t,[2.2]),flush:0.25,sad:0});
+  let flash=0;
+  VIR.forEach((v,i)=>{
+    const g=document.getElementById('vir'+i);
+    const lt=t-v.s; const far=620, edge=355;
+    let r,op;
+    if(lt<0){op=0;r=far}
+    else if(lt<0.7){r=lerp(far,edge,ei(lt/0.7));op=clamp(lt/0.2)}
+    else {const q=(lt-0.7)/0.9;r=lerp(edge,far+120,eo(q));op=1-clamp(q);if(lt<0.85)flash=Math.max(flash,1-(lt-0.7)/0.15)}
+    const x=540+Math.cos(v.a)*r, y=1080+Math.sin(v.a)*r*0.95;
+    g.setAttribute('transform',`translate(${x} ${y}) rotate(${t*90+i*40}) scale(${0.9})`);
+    g.setAttribute('opacity',op);
+  });
+  const sh=document.getElementById('shield');
+  sh.setAttribute('stroke-width',10+flash*10);
+  sh.setAttribute('r',300+Math.sin(t*4)*6+flash*10);
+}
+
+// ---------- SCENE 2: chart ----------
+const X35=140, PX=800/6; const xT=c=>X35+(c-35)*PX;
+const tickLbl=[35,36,37,38,39,40,41].map(c=>`<line x1="${xT(c)}" x2="${xT(c)}" y1="1072" y2="1096" stroke="${MUTED}" stroke-width="4"/><text x="${xT(c)}" y="1146" text-anchor="middle" class="m" font-size="36" fill="${MUTED}">${c}°</text>`).join('');
+const S2=`
+${A(0,txt(['Pela SBP, febre é','a partir de'],{y:420,size:70}))}
+${A(0.3,`<text id="s2val" x="96" y="740" font-size="190" class="b" fill="${CORAL}">35,0 °C</text>`)}
+${A(0.2,`<g>
+  <rect x="140" y="980" width="800" height="80" rx="40" fill="#ECE0D4"/>
+  <g clip-path="url(#barclip)">
+    <rect x="140" y="980" width="${xT(37.5)-140}" height="80" fill="${TEAL}"/>
+    <rect x="${xT(37.5)}" y="980" width="${940-xT(37.5)}" height="80" fill="${CORAL}"/>
+  </g>
+  ${tickLbl}
+  <text x="${(140+xT(37.5))/2}" y="1035" text-anchor="middle" class="b" font-size="38" fill="#fff" id="lblN" opacity="0">normal</text>
+  <text x="${(xT(37.5)+940)/2}" y="1035" text-anchor="middle" class="b" font-size="38" fill="#fff" id="lblF" opacity="0">febre</text>
+  <g id="mark"><path d="M0 -22 L-26 -66 L26 -66Z" fill="${NAVY}"/><rect x="-4" y="-22" width="8" height="128" fill="${NAVY}"/></g>
+</g>`)}
+${A(3.0,`<g>${baby('bb2')}</g>`,'pop',540,1480)}
+`;
+function u2(t){
+  const w=800*eo((t-0.4)/1.2);
+  document.getElementById('barclipRect').setAttribute('width',w);
+  const c=35+2.5*eo((t-1.2)/1.6);
+  document.getElementById('mark').setAttribute('transform',`translate(${xT(c)} 980)`);
+  document.getElementById('mark').setAttribute('opacity',clamp((t-1.0)/0.3));
+  document.getElementById('s2val').textContent=c.toFixed(1).replace('.',',')+' °C';
+  document.getElementById('lblN').setAttribute('opacity',clamp((t-1.6)/0.4));
+  document.getElementById('lblF').setAttribute('opacity',clamp((t-2.0)/0.4));
+  setBaby('bb2',{x:540,y:1390+Math.sin(t*3)*5,s:0.55,blink:blinkAt(t,[4.0]),flush:0.5,sad:0.3});
+}
+
+// ---------- SCENE 3: behaviour ----------
+const S3=`
+${A(0,txt(['O que mais pesa é','o comportamento.'],{y:400,size:76}))}
+${A(0.3,baby('bb3'),'pop',380,1000)}
+${A(0.5,`<g id="ball"><circle r="70" fill="${CORAL}"/><path d="M-70 0 Q0 -40 70 0" stroke="#fff" stroke-width="10" fill="none"/><path d="M0 -70 Q-34 0 0 70" stroke="#FFD54F" stroke-width="10" fill="none"/></g>`,'pop',780,1200)}
+${A(0.5,`<ellipse id="ballShadow" cx="780" cy="1335" rx="70" ry="14" fill="${NAVY}" opacity=".12"/>`)}
+${A(2.2,`<g><rect x="96" y="1420" width="864" height="190" rx="40" fill="#fff" stroke="${TEAL}" stroke-width="6"/>
+  <circle cx="186" cy="1515" r="48" fill="${TEAL}"/><path d="M162 1516 L180 1534 L212 1498" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="262" y="1500" class="m" font-size="44" fill="${NAVY}">Febre baixou e ele brinca?</text>
+  <text x="262" y="1564" class="b" font-size="50" fill="${TEAL}">Bom sinal</text></g>`,'pop',528,1515)}
+`;
+function u3(t){
+  const ph=(t*1.6)%1; const hgt=Math.abs(Math.sin(ph*Math.PI))*260;
+  const sq=ph<0.08||ph>0.92?0.86:1;
+  document.getElementById('ball').setAttribute('transform',`translate(780 ${1265-hgt}) scale(${1/sq} ${sq})`);
+  document.getElementById('ballShadow').setAttribute('rx',70-hgt*0.12);
+  setBaby('bb3',{x:380,y:960+Math.sin(t*5)*8,s:1.0,blink:blinkAt(t,[1.4,4.2]),flush:0,sad:0,armWave:Math.max(0,Math.sin(t*6))});
+}
+
+// ---------- SCENE 4: warning grid ----------
+const CW=420, CH=290, GX=[96,540], GY=[540,860,1180];
+const ICONS=[
+  // 1 newborn swaddle + badge
+  (cx,cy)=>`<g id="ic0"><ellipse cx="${cx}" cy="${cy+18}" rx="54" ry="40" fill="#BFE3F5"/><circle cx="${cx}" cy="${cy-26}" r="34" fill="${SKIN}"/><path d="M${cx-12} ${cy-30} q4 4 8 0 M${cx+4} ${cy-30} q4 4 8 0" stroke="${NAVY}" stroke-width="4" fill="none"/><g id="ic0b"><circle cx="${cx+62}" cy="${cy-48}" r="36" fill="${CORAL}"/><text x="${cx+62}" y="${cy-39}" text-anchor="middle" class="b" font-size="24" fill="#fff">&lt;3m</text></g></g>`,
+  // 2 lungs
+  (cx,cy)=>`<g id="ic1"><path d="M${cx-8} ${cy-50} L${cx-8} ${cy-10} Q${cx-30} ${cy-40} ${cx-56} ${cy-20} Q${cx-80} ${cy+30} ${cx-58} ${cy+56} Q${cx-20} ${cy+60} ${cx-14} ${cy+10}Z" fill="${CORAL}"/><path d="M${cx+8} ${cy-50} L${cx+8} ${cy-10} Q${cx+30} ${cy-40} ${cx+56} ${cy-20} Q${cx+80} ${cy+30} ${cx+58} ${cy+56} Q${cx+20} ${cy+60} ${cx+14} ${cy+10}Z" fill="${CORAL}"/><rect x="${cx-6}" y="${cy-70}" width="12" height="30" rx="6" fill="${CORAL}"/></g>`,
+  // 3 skin with purple spots
+  (cx,cy)=>`<g><rect x="${cx-70}" y="${cy-46}" width="140" height="92" rx="40" fill="${SKIN}"/>${[[-38,-12],[-6,14],[24,-18],[44,18],[-30,24],[8,-30]].map(([dx,dy],k)=>`<circle class="spot" data-k="${k}" cx="${cx+dx}" cy="${cy+dy}" r="9" fill="${PURPLE}"/>`).join('')}</g>`,
+  // 4 sleepy face
+  (cx,cy)=>`<g><circle cx="${cx-10}" cy="${cy+6}" r="50" fill="${SKIN}"/><path d="M${cx-34} ${cy} q10 8 20 0 M${cx-4} ${cy} q10 8 20 0" stroke="${NAVY}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="${cx-10}" cy="${cy+28}" rx="8" ry="6" fill="${NAVY}"/><g id="zz">${[0,1,2].map(k=>`<text class="z b" data-k="${k}" x="${cx+40}" y="${cy-30}" font-size="${26+k*6}" fill="${TEAL}">z</text>`).join('')}</g></g>`,
+  // 5 cup + drop
+  (cx,cy)=>`<g><path d="M${cx-46} ${cy-46} L${cx+46} ${cy-46} L${cx+34} ${cy+54} L${cx-34} ${cy+54}Z" fill="#fff" stroke="${NAVY}" stroke-width="6"/><path d="M${cx-40} ${cy} L${cx+40} ${cy} L${cx+34} ${cy+50} L${cx-34} ${cy+50}Z" fill="#7CC6F2"/><g id="ic4x"><circle cx="${cx+50}" cy="${cy-50}" r="26" fill="${CORAL}"/><path d="M${cx+40} ${cy-60} l20 20 m0 -20 l-20 20" stroke="#fff" stroke-width="6" stroke-linecap="round"/></g></g>`,
+  // 6 alert / zap
+  (cx,cy)=>`<g id="ic5"><circle cx="${cx}" cy="${cy}" r="56" fill="#FFF1C2" stroke="#F2B705" stroke-width="6"/><path d="M${cx+8} ${cy-40} L${cx-22} ${cy+6} L${cx-2} ${cy+6} L${cx-10} ${cy+42} L${cx+24} ${cy-8} L${cx+4} ${cy-8}Z" fill="#F2B705"/></g>`,
+];
+const LBL=[['Bebê com menos','de 3 meses'],['Falta de ar'],['Manchas roxas','na pele'],['Muito sonolento,','difícil de acordar'],['Recusa líquidos,','pouco xixi'],['Convulsão']];
+let cards='';
+for(let i=0;i<6;i++){const gx=GX[i%2], gy=GY[Math.floor(i/2)], cx=gx+CW/2;
+  cards+=A(0.9+i*1.05,`<g><rect x="${gx}" y="${gy}" width="${CW}" height="${CH}" rx="36" fill="#fff" stroke="#F3D9CC" stroke-width="4"/>${ICONS[i](cx,gy+100)}${txt(LBL[i],{x:cx,y:gy+215,size:LBL[i].length>1?34:38,cls:'m',anchor:'middle',lh:1.15})}</g>`,'pop',cx,gy+CH/2);}
+const S4=`
+${A(0,txt(['Procure atendimento','já se:'],{y:380,size:70,fill:CORAL}))}
+${cards}
+`;
+function u4(t){
+  const b=document.getElementById('ic0b'); if(b)b.setAttribute('transform',`translate(0 ${-Math.abs(Math.sin(t*4))*8})`);
+  const l=document.getElementById('ic1'); if(l){const s=1+0.08*Math.sin(t*5);const cx=GX[1]+CW/2,cy=GY[0]+100;l.setAttribute('transform',`translate(${cx} ${cy}) scale(${s}) translate(${-cx} ${-cy})`)}
+  document.querySelectorAll('.spot').forEach(s=>{const k=+s.dataset.k;s.setAttribute('r',9*back(clamp((t-3.3-k*0.15)/0.3)))});
+  document.querySelectorAll('.z').forEach(z=>{const k=+z.dataset.k;const p=((t*0.7+k/3)%1);z.setAttribute('transform',`translate(${p*30} ${-p*50})`);z.setAttribute('opacity',Math.sin(p*Math.PI))});
+  const x=document.getElementById('ic4x'); if(x){x.setAttribute('opacity',0.6+0.4*Math.abs(Math.sin(t*3)))}
+  const z5=document.getElementById('ic5'); if(z5){const cx=GX[1]+CW/2,cy=GY[2]+100;const r=Math.sin(t*20)*(t>6.2&&t<7.2?6:1.5);z5.setAttribute('transform',`rotate(${r} ${cx} ${cy})`)}
+}
+
+// ---------- SCENE 5: phone ----------
+const S5=`
+${A(0,txt(['Na dúvida,','consulte o pediatra.'],{y:400,size:76}))}
+${A(0.2,`<g id="phone">
+  <rect x="440" y="640" width="200" height="380" rx="36" fill="${NAVY}"/>
+  <rect x="456" y="676" width="168" height="290" rx="16" fill="#DEF1EE"/>
+  <circle cx="540" cy="770" r="42" fill="${SKIN}"/><path d="M500 760 Q540 690 580 760" fill="#6B4430"/>
+  <circle cx="527" cy="772" r="5" fill="${NAVY}"/><circle cx="553" cy="772" r="5" fill="${NAVY}"/>
+  <path d="M528 790 Q540 800 552 790" stroke="${NAVY}" stroke-width="4" fill="none"/>
+  <path d="M506 812 Q540 860 574 812 L590 880 L490 880Z" fill="#fff"/>
+  <path d="M518 830 Q520 870 540 870" stroke="${TEAL}" stroke-width="5" fill="none"/>
+  <rect x="478" y="905" width="124" height="40" rx="20" fill="${TEAL}"/>
+  <circle cx="540" cy="992" r="12" fill="#fff" opacity=".6"/>
+</g>`,'pop',540,830)}
+<g id="waves">${[0,1,2].map(k=>`<path class="wv" data-k="${k}" d="" stroke="${CORAL}" stroke-width="8" fill="none" stroke-linecap="round"/>`).join('')}</g>
+${A(1.8,`<g><rect x="96" y="1080" width="864" height="190" rx="48" fill="${CORAL}"/>
+  <g id="plane"><path d="M150 1150 L250 1112 L222 1214 L196 1180Z" fill="#fff"/><path d="M196 1180 L250 1112 L188 1170Z" fill="#FFD2C8"/></g>
+  <text x="290" y="1162" class="b" font-size="46" fill="#fff">Envie para sua amiga</text>
+  <text x="290" y="1222" class="b" font-size="46" fill="#fff">que tem um bebê em casa</text></g>`,'pop',528,1175)}
+${A(2.8,`<g><g id="follow"><circle cx="150" cy="1360" r="50" fill="${TEAL}"/><path d="M150 1334 v52 M124 1360 h52" stroke="#fff" stroke-width="10" stroke-linecap="round"/></g>
+  <text x="228" y="1346" class="m" font-size="42" fill="${NAVY}">Siga <tspan class="b" fill="${TEAL}">@universo.pediatria</tspan></text>
+  <text x="228" y="1400" class="m" font-size="42" fill="${NAVY}">para aprender mais</text></g>`,'pop',528,1360)}
+${A(3.4,txt(['Fonte: Sociedade Brasileira de Pediatria.','Conteúdo educativo, não substitui consulta.'],{y:1478,size:32,cls:'r',fill:MUTED}))}
+`;
+function u5(t){
+  const ring=t>0.5&&t<2.6;
+  document.getElementById('phone').setAttribute('transform',`rotate(${ring?Math.sin(t*40)*6:0} 540 830)`);
+  document.querySelectorAll('.wv').forEach(w=>{const k=+w.dataset.k;const p=((t*1.2+k/3)%1);const r=140+p*90;
+    const side=k%2?1:-1; // alternate sides via two arcs
+    w.setAttribute('d',`M${540-r} ${830-r*0.6} A${r} ${r} 0 0 0 ${540-r} ${830+r*0.6} M${540+r} ${830-r*0.6} A${r} ${r} 0 0 1 ${540+r} ${830+r*0.6}`);
+    w.setAttribute('opacity',ring?(1-p)*0.8:0)});
+  const pl=document.getElementById('plane'); if(pl)pl.setAttribute('transform',`translate(${Math.sin(t*4)*6} ${-Math.abs(Math.sin(t*4))*8})`);
+  const fo=document.getElementById('follow'); if(fo){const k=1+0.08*Math.max(0,Math.sin((t-2.8)*6));fo.setAttribute('transform',`translate(150 1360) scale(${k}) translate(-150 -1360)`)}
+}
+
+
+// ---------- SCENE H: home care ----------
+function okBadge(x,y){return `<circle cx="${x}" cy="${y}" r="22" fill="${TEAL}"/><path d="M${x-10} ${y} l7 8 l13 -15" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`}
+function noBadge(x,y){return `<circle cx="${x}" cy="${y}" r="22" fill="${CORAL}"/><path d="M${x-8} ${y-8} l16 16 m0 -16 l-16 16" stroke="#fff" stroke-width="6" stroke-linecap="round"/>`}
+const HI=[
+  // bottle
+  (cx,cy)=>`<rect x="${cx-22}" y="${cy-18}" width="44" height="58" rx="14" fill="#fff" stroke="${NAVY}" stroke-width="5"/><rect x="${cx-22}" y="${cy+8}" width="44" height="32" rx="10" fill="#FFF7E0"/><rect x="${cx-26}" y="${cy-28}" width="52" height="14" rx="6" fill="${TEAL}"/><path d="M${cx-10} ${cy-28} Q${cx} ${cy-58} ${cx+10} ${cy-28}Z" fill="#F7C59F"/>`,
+  // t-shirt
+  (cx,cy)=>`<path d="M${cx-20} ${cy-36} L${cx-48} ${cy-22} L${cx-38} ${cy} L${cx-26} ${cy-6} L${cx-26} ${cy+38} L${cx+26} ${cy+38} L${cx+26} ${cy-6} L${cx+38} ${cy} L${cx+48} ${cy-22} L${cx+20} ${cy-36} Q${cx} ${cy-20} ${cx-20} ${cy-36}Z" fill="${ONESIE}" stroke="${NAVY}" stroke-width="4" stroke-linejoin="round"/>`,
+  // medicine bottle
+  (cx,cy)=>`<rect x="${cx-26}" y="${cy-20}" width="52" height="62" rx="10" fill="#FFB199" stroke="${NAVY}" stroke-width="5"/><rect x="${cx-20}" y="${cy-40}" width="40" height="20" rx="5" fill="#fff" stroke="${NAVY}" stroke-width="5"/><path d="M${cx} ${cy-2} v28 M${cx-14} ${cy+12} h28" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`,
+  // two pills swap
+  (cx,cy)=>`<rect x="${cx-46}" y="${cy-26}" width="40" height="20" rx="10" fill="${CORAL}" transform="rotate(-30 ${cx-26} ${cy-16})"/><rect x="${cx+6}" y="${cy+6}" width="40" height="20" rx="10" fill="#7CC6F2" transform="rotate(-30 ${cx+26} ${cy+16})"/><path d="M${cx-30} ${cy+18} Q${cx-30} ${cy+38} ${cx-6} ${cy+36}" stroke="${NAVY}" stroke-width="4" fill="none"/><path d="M${cx+30} ${cy-18} Q${cx+30} ${cy-38} ${cx+6} ${cy-36}" stroke="${NAVY}" stroke-width="4" fill="none"/>`,
+  // ice cube + drop
+  (cx,cy)=>`<rect x="${cx-40}" y="${cy-20}" width="44" height="44" rx="10" fill="#CFEAF8" stroke="#7CC6F2" stroke-width="4" transform="rotate(-12 ${cx-18} ${cy+2})"/><path d="M${cx+24} ${cy-30} Q${cx+44} ${cy} ${cx+24} ${cy+14} Q${cx+4} ${cy} ${cx+24} ${cy-30}Z" fill="#7CC6F2"/>`,
+  // calendar 3 days
+  (cx,cy)=>`<rect x="${cx-38}" y="${cy-30}" width="76" height="68" rx="12" fill="#fff" stroke="${NAVY}" stroke-width="5"/><rect x="${cx-38}" y="${cy-30}" width="76" height="20" rx="8" fill="${CORAL}"/><text x="${cx}" y="${cy+30}" text-anchor="middle" class="b" font-size="24" fill="${NAVY}">72h</text>`,
+];
+const HL=[['Ofereça leite e água','com frequência',1],['Roupa leve e','ambiente arejado',1],['Antitérmico só na dose','indicada pelo pediatra',1],['Não alterne remédios','por conta própria',0],['Nada de banho gelado','nem álcool na pele',0],['Febre por mais de 72 horas?','Consulte o pediatra',2]];
+let hrows='';
+HL.forEach((r,i)=>{const y=560+i*150, cx=160, cy=y+60;
+  hrows+=A(0.6+i*1.15,`<g><circle cx="${cx}" cy="${cy}" r="62" fill="${r[2]===0?'#FDE4DE':(r[2]===2?'#FFF1C2':'#DEF1EE')}"/>${HI[i](cx,cy)}${r[2]===1?okBadge(cx+48,cy-46):(r[2]===0?noBadge(cx+48,cy-46):'')}
+  <text x="252" y="${cy-8}" class="b" font-size="42" fill="${NAVY}">${r[0]}</text><text x="252" y="${cy+44}" class="m" font-size="38" fill="${r[2]===0?CORAL:(r[2]===2?'#B98300':TEAL)}">${r[1]}</text></g>`,'pop',cx,cy);});
+const SH=`
+${A(0,txt(['Deu febre?','O que fazer em casa:'],{y:380,size:70}))}
+${hrows}
+`;
+function uH(t){}
+
+// ---------- SCENE R: bad behaviour ----------
+const RB=[['Mole, largadinho,','sem reagir'],['Irritado, com choro','que não passa'],['Não quer mamar','nem beber']];
+let rch='';
+RB.forEach((r,i)=>{const y=1000+i*150;
+  rch+=A(1.4+i*0.9,`<g><rect x="96" y="${y}" width="864" height="128" rx="34" fill="#fff" stroke="#F3D9CC" stroke-width="4"/><circle cx="166" cy="${y+64}" r="34" fill="#FDE4DE"/><text x="166" y="${y+80}" text-anchor="middle" class="b" font-size="44" fill="${CORAL}">!</text>
+  <text x="228" y="${y+56}" class="b" font-size="40" fill="${NAVY}">${r[0]}</text><text x="228" y="${y+104}" class="m" font-size="38" fill="${NAVY}">${r[1]}</text></g>`,'pop',528,y+64);});
+const SR=`
+${A(0,txt(['E o comportamento','ruim? É quando,'],{y:380,size:70}))}
+${A(0.5,txt(['mesmo com a febre baixa, ele fica:'],{y:560,size:44,cls:'m',fill:MUTED}))}
+${A(0.6,baby('bbR'),'pop',540,800)}
+${rch}
+${A(4.4,`<g><rect x="96" y="1460" width="864" height="104" rx="52" fill="${CORAL}"/><text x="528" y="1528" text-anchor="middle" class="b" font-size="46" fill="#fff">Isso pede avaliação médica</text></g>`,'pop',528,1512)}
+`;
+function uR(t){
+  setBaby('bbR',{x:540,y:740+Math.sin(t*1.5)*4,s:0.62,blink:0.65,flush:0.6,sad:1,drop:-1});
+}
+
+const SC=[S0,S1,S2,SH,S3,SR,S4,S5], UP=[u0,u1,u2,uH,u3,uR,u4,u5];
+let cur=-1;
+function seek(si,t){
+  if(si!==cur){document.getElementById('scenes').innerHTML=SC[si];cur=si;const N=(window.NARR||[])[si];if(N&&N.t0){const els=[...document.querySelectorAll('#scenes .anim')];for(const k in N.t0)if(els[k])els[k].dataset.t0=N.t0[k];}}
+  const before=DUR.slice(0,si).reduce((a,b)=>a+b,0);
+  document.getElementById('prog').setAttribute('width',Math.max(8,864*(before+t)/TOTAL));
+  UP[si](t);
+  const out=eo((DUR[si]-t)/0.3);
+  document.querySelectorAll('#scenes .anim').forEach(g=>{
+    const t0=+g.dataset.t0, k=g.dataset.k;
+    if(k==='pop'){const p=clamp((t-t0)/0.5);const s=back(p);const cx=+g.dataset.cx,cy=+g.dataset.cy;
+      g.setAttribute('transform',`translate(${cx} ${cy}) scale(${Math.max(0.001,s)}) translate(${-cx} ${-cy})`);g.setAttribute('opacity',clamp(p*3)*out);}
+    else{const p=eo((t-t0)/0.45);g.setAttribute('transform',`translate(0 ${46*(1-p)})`);g.setAttribute('opacity',p*out);}
+  });
+  // viruses live outside .anim; fade with scene
+  document.querySelectorAll('[id^=vir]').forEach(v=>v.setAttribute('opacity',(+v.getAttribute('opacity')||0)*out));
+}
+window.seek=seek; window.DUR=DUR;
+</script>
+</body></html>

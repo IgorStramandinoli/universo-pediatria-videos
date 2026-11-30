@@ -1,0 +1,6 @@
+PAGE = '/home/claude/reels/v2_engasgo.html'
+OUT = '/home/claude/final/v2_engasgo.mp4'
+FILM = '/home/claude/audio/film_narr.py'
+VOICE_FILE = '/home/claude/voice_in/lv_v2.mp3'
+SCENES = [[('Seu bebê engasgou, e não chora, não tosse.', None), ('Você tem segundos.', 2)], [('Se ele tosse ou chora com força,', None), ('deixe tossir e observe. A tosse é a melhor defesa.', 2)], [('Não sai som e ele não respira?', None), ('Peça para alguém ligar cento e noventa e dois e comece já.', 2)], [('Primeiro: de bruços no seu antebraço, apoiando o queixo, com a cabeça mais baixa.', None), ('Cinco tapas firmes entre as escápulas.', 4)], [('Depois, vire o bebê de barriga para cima.', None), ('Cinco compressões no centro do peito.', 3)], [('Repita: cinco tapas e cinco compressões, até o objeto sair.', None), ('Saiu? Leve ao médico mesmo assim.', 2)], [('E atenção:', None), ('não aperte a barriga de bebê menor de um ano.', 1), ('Não tente tirar com o dedo o que você não está vendo.', 2), ('Se ele desmaiar, ligue cento e noventa e dois e inicie a reanimação.', 3), ('E treine antes de precisar.', 4)], [('Salve o cento e noventa e dois e treine a manobra.', None), ('Envie para uma amiga que tem um bebê em casa,', 2), ('e siga o Universo Pediatria.', 3)]]
+HOLD = {3: (4, 4.0), 4: (3, 4.0)}
