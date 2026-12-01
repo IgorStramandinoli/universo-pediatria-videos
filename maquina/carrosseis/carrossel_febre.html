@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<script src="lib.js"></script>
+<script>
+const W=1080,H=1350,N=7;
+function frame(i,inner){
+  return `<svg id="root" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Poppins,sans-serif">
+<style>.b{font-weight:700}.m{font-weight:500}.r{font-weight:400}</style>
+<rect width="${W}" height="${H}" fill="${CREAM}"/>
+<circle cx="1010" cy="60" r="300" fill="${PEACH}"/><circle cx="40" cy="1320" r="260" fill="${MINT}"/>
+${inner}
+<text x="96" y="1290" font-size="30" class="b" fill="${MUTED}">@universo.pediatria</text>
+<text x="984" y="1290" font-size="30" class="b" fill="${MUTED}" text-anchor="end">${i+1}/${N}</text>
+</svg>`;}
+function row(y,icon,lines,kind,{size=40,bg=MINT}={}){
+  const cx=170,cy=y;
+  return `<circle cx="${cx}" cy="${cy}" r="62" fill="${bg}"/>${icon(cx,cy)}${kind==='ok'?okBadge(cx+48,cy-46):(kind==='no'?noBadge(cx+48,cy-46):'')}`+
+    txt(lines,{x:270,y:cy-(lines.length-1)*size*0.6+size*0.35,size,cls:'m'});
+}
+const dot=(n)=>(cx,cy)=>`<text x="${cx}" y="${cy+20}" text-anchor="middle" class="b" font-size="56" fill="${CORAL}">${n}</text>`;
+const SLIDES=[
+ // 1 capa
+ ()=>[frame(0,
+   pill(96,120,420,78,'FEBRE NO BEBÊ',{size:40})+
+   txt(['Quando correr','para o pronto-','socorro?'],{y:330,size:92})+
+   baby('t1')+
+   `<g transform="translate(800 640) rotate(18)">${IC.thermo(0,0)}</g>`+
+   txt(['O Tutu perguntou.','A pediatra responde.'],{y:1130,size:42,cls:'m',fill:TEAL})+
+   pill(640,1150,344,74,'Arraste →',{fill:NAVY,size:36})
+ ),()=>setBaby('t1',{x:520,y:720,s:0.95,flush:0.55,blink:0,sad:0.4,drop:1})],
+ // 2 definição
+ ()=>[frame(1,
+   txt(['Febre é a partir de'],{y:300,size:56,cls:'m'})+
+   txt(['37,5 °C'],{y:470,size:190,fill:CORAL})+
+   txt(['Para a Sociedade Brasileira','de Pediatria.'],{y:590,size:42,cls:'m',fill:MUTED})+
+   `<rect x="96" y="720" width="888" height="300" rx="40" fill="#fff"/>`+
+   `<circle cx="220" cy="870" r="80" fill="${ROSE}"/>${IC.thermo(220,870)}`+
+   txt(['A febre é um sinal','de defesa do corpo.','Não é uma doença.'],{x:340,y:810,size:46})
+ )],
+ // 3 em casa
+ ()=>[frame(2,
+   txt(['Deu febre?','Em casa:'],{y:260,size:84})+
+   row(520,IC.bottle,['Ofereça leite e água','com frequência.'],'ok')+
+   row(680,IC.tshirt,['Roupa leve e','ambiente arejado.'],'ok')+
+   row(840,IC.thermo,['Antitérmico, só na dose','indicada pelo pediatra.'],'ok')+
+   row(1000,IC.finger,['Não alterne remédios','por conta própria.'],'no',{bg:ROSE})+
+   row(1160,IC.blanket,['Nada de banho gelado','nem álcool na pele.'],'no',{bg:ROSE})
+ )],
+ // 4 comportamento
+ ()=>[frame(3,
+   txt(['O que mais pesa é','o comportamento.'],{y:250,size:70})+
+   `<rect x="96" y="380" width="888" height="300" rx="40" fill="${MINT}"/>`+baby('g4')+
+   txt(['Quando a febre baixa,','brinca e mama?'],{x:400,y:490,size:44})+
+   txt(['Bom sinal.'],{x:400,y:610,size:52,fill:TEAL})+
+   `<rect x="96" y="720" width="888" height="480" rx="40" fill="${ROSE}"/>`+baby('b4')+
+   txt(['Mesmo com a febre baixa:'],{x:400,y:800,size:40})+
+   txt(['• mole, largadinho, sem reagir','• irritado, choro que não passa','• não quer mamar nem beber'],{x:400,y:870,size:34,cls:'m',lh:1.45})+
+   txt(['Pede avaliação médica.'],{x:400,y:1140,size:42,fill:CORAL})
+ ),()=>{setBaby('g4',{x:250,y:445,s:0.5,blink:0,sad:0});setBaby('b4',{x:250,y:860,s:0.5,blink:0.65,flush:0.6,sad:1});}],
+ // 5 pronto-socorro
+ ()=>[frame(4,
+   pill(96,110,560,78,'PRONTO-SOCORRO NA HORA',{size:36})+
+   txt(['Procure atendimento','imediato se:'],{y:300,size:64})+
+   row(500,IC.calendar(3),['Bebê com menos de','três meses com febre'],null,{bg:ROSE,size:38})+
+   row(640,IC.lungs,['Falta de ar'],null,{bg:ROSE,size:38})+
+   row(780,IC.blood,['Manchas roxas na pele'],null,{bg:ROSE,size:38})+
+   row(920,IC.sleepy,['Muito sonolento,','difícil de acordar'],null,{bg:ROSE,size:38})+
+   row(1060,IC.diaper,['Recusa líquidos ou','faz pouco xixi'],null,{bg:ROSE,size:38})+
+   row(1200,dot('!'),['Convulsão'],null,{bg:ROSE,size:38})
+ )],
+ // 6 72h
+ ()=>[frame(5,
+   `<circle cx="540" cy="420" r="170" fill="${PEACH}"/>`+
+   txt(['72h'],{x:540,y:470,size:150,fill:CORAL,anchor:'middle'})+
+   txt(['Febre por mais de','72 horas?'],{x:540,y:730,size:72,anchor:'middle'})+
+   txt(['Consulte o pediatra.'],{x:540,y:930,size:64,fill:CORAL,anchor:'middle'})+
+   `<rect x="146" y="1030" width="788" height="140" rx="70" fill="${MINT}"/>`+
+   txt(['Na dúvida, consulte o pediatra.'],{x:540,y:1115,size:42,fill:TEAL,anchor:'middle'})
+ )],
+ // 7 CTA
+ ()=>[frame(6,
+   txt(['Envie para uma amiga','que tem um bebê','em casa 💛'],{y:230,size:68})+
+   baby('t7')+
+   `<rect x="96" y="1030" width="888" height="110" rx="55" fill="${NAVY}"/>`+
+   txt(['Siga @universo.pediatria'],{x:540,y:1100,size:44,fill:'#fff',anchor:'middle'})+
+   txt(['Fonte: Sociedade Brasileira de Pediatria.','Conteúdo educativo, não substitui consulta.'],{x:540,y:1195,size:28,cls:'m',fill:MUTED,anchor:'middle'})
+ ),()=>setBaby('t7',{x:540,y:620,s:0.8,blink:0,sad:0,armWave:1})],
+];
+function render(i){const [svg,after]=SLIDES[i]();document.body.innerHTML=svg;document.body.style.margin='0';if(after)after();}
+render(0);
+</script></body></html>
