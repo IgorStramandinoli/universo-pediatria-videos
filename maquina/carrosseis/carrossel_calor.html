@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
 <script src="lib.js"></script>
 <script>
-// Carrossel "7 coisas que uma pediatra NÃO faz com bebê no calor"
+// Carrossel "7 coisas que você NÃO deve fazer com seu bebê no calor"
 // Molde: lista "o que pediatras NÃO fazem" (be.a.ba.da.pediatria, 5,3×) + guia prático "como agir em casa" (soymamaypediatra, 9,3×).
 const W=1080,H=1350,N=10;
 function frame(i,inner,{bg=CREAM}={}){
@@ -39,9 +39,9 @@ const SLIDES=[
  // 1 capa
  ()=>[frame(0,
    pill(96,120,460,78,'BEBÊ NO CALOR',{size:40})+
-   txt(['7 coisas que uma'],{y:330,size:80})+
-   `<text x="96" y="440" class="b" font-size="80" fill="${NAVY}">pediatra <tspan fill="${CORAL}">NÃO</tspan> faz</text>`+
-   txt(['com bebê no calor'],{y:550,size:80})+
+   txt(['7 coisas que você'],{y:330,size:78})+
+   `<text x="96" y="438" class="b" font-size="78" fill="${NAVY}"><tspan fill="${CORAL}">NÃO</tspan> deve fazer com</text>`+
+   txt(['seu bebê no calor'],{y:546,size:78})+
    baby('t1')+
    `<g transform="translate(830 700)">${IC.sun(0,0)}</g>`+
    pill(640,1150,344,74,'Arraste →',{fill:NAVY,size:36})
@@ -59,7 +59,7 @@ const SLIDES=[
    txt(['Esperar piorar se','aparecer sinal de','desidratação'],{y:400,size:66})+
    `<rect x="96" y="640" width="888" height="450" rx="40" fill="${ROSE}"/>`+
    txt(['Procure atendimento se:'],{y:710,size:42,fill:CORAL})+
-   txt(['• xixi pouco e mais escuro','• boca e pele secas','• olhos fundos','• moleira afundada','• bebê mais irritado'],{y:790,size:42,cls:'m',lh:1.42})+
+   txt(['• xixi em menor quantidade e mais escuro','• boca e pele secas','• olhos fundos','• moleira afundada','• bebê mais irritado'],{y:790,size:40,cls:'m',lh:1.45})+
    txt(['Fonte: Sociedade Brasileira de Pediatria'],{y:1225,size:26,cls:'m',fill:MUTED})
  )],
  // 9 resumo para salvar
