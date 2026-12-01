@@ -1,0 +1,85 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body>
+<script src="lib.js"></script>
+<script>
+// Série "Vó disse, pediatra responde" · molde: frase de vó com ✕ + "o que se sabe hoje" + fonte (ref.: @patriciacmoura_nutricionista, 463 envios)
+const W=1080,H=1350,N=9;
+const BG='#FBF4EC', CARD='#FFFDFA', TXT='#3E3A4A';
+function frame(i,inner){
+  return `<svg id="root" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Poppins,sans-serif">
+<style>.b{font-weight:700}.s{font-weight:600}.m{font-weight:500}.r{font-weight:400}</style>
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#6b4a2b" flood-opacity=".10"/></filter>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${BG}"/><stop offset="1" stop-color="#F6EADF"/></linearGradient></defs>
+<rect width="${W}" height="${H}" fill="url(#bg)"/>
+<rect x="926" y="40" width="114" height="60" rx="30" fill="${NAVY}" opacity=".75"/><text x="983" y="80" text-anchor="middle" class="m" font-size="28" fill="#fff">${i+1}/${N}</text>
+${inner}
+<text x="540" y="1300" text-anchor="middle" class="m" font-size="28" fill="${MUTED}" opacity=".8">@universo.pediatria</text>
+</svg>`;}
+function center(lines,{y,size,cls='b',fill=TXT,lh=1.22}){return lines.map((l,k)=>`<text x="540" y="${y+k*size*lh}" text-anchor="middle" class="${cls}" font-size="${size}" fill="${fill}">${l}</text>`).join('')}
+// vovó em vetor (cabelo grisalho em coque, óculos, cardigã)
+function vovo(cx,cy,s=1){return `<g transform="translate(${cx} ${cy}) scale(${s})">
+  <path d="M-150 330 Q-160 140 -40 110 L40 110 Q160 140 150 330Z" fill="#E98C7A"/>
+  <path d="M-40 110 L0 190 L40 110Z" fill="#fff"/>
+  <circle cx="0" cy="-60" r="40" fill="#D9D4DA"/>
+  <ellipse cx="0" cy="20" rx="92" ry="100" fill="#D9D4DA"/>
+  <ellipse cx="0" cy="36" rx="76" ry="84" fill="${SKIN}"/>
+  <path d="M-80 0 Q-60 -64 0 -60 Q60 -64 80 0 Q50 -30 0 -28 Q-50 -30 -80 0Z" fill="#D9D4DA"/>
+  <circle cx="-30" cy="34" r="22" fill="none" stroke="#8A6E5A" stroke-width="5"/><circle cx="30" cy="34" r="22" fill="none" stroke="#8A6E5A" stroke-width="5"/><path d="M-8 34 h16" stroke="#8A6E5A" stroke-width="5"/>
+  <circle cx="-30" cy="36" r="5" fill="${NAVY}"/><circle cx="30" cy="36" r="5" fill="${NAVY}"/>
+  <circle cx="-50" cy="70" r="12" fill="#F4A9A0" opacity=".6"/><circle cx="50" cy="70" r="12" fill="#F4A9A0" opacity=".6"/>
+  <path d="M-18 80 Q0 96 18 80" stroke="${NAVY}" stroke-width="5" fill="none" stroke-linecap="round"/>
+</g>`}
+function mito(i,n,frase,resposta,fonte,{fs=54,rs=40}={}){
+  const fh=frase.length*fs*1.22+90, rh=resposta.length*rs*1.32+80, tot=92+58+fh+90+rh+90, y0=Math.max(120,(1260-tot)/2+20);
+  const fy=y0+150, ry=fy+fh+90;
+  return [frame(i,
+    pill(380,y0,320,92,`A vó disse ${n}`,{size:44,fill:NAVY})+
+    `<rect x="90" y="${fy}" width="900" height="${fh}" rx="44" fill="${CARD}" filter="url(#sh)"/>`+
+    `<path d="M148 ${fy+fh/2-22} l44 44 m0 -44 l-44 44" stroke="${CORAL}" stroke-width="9" stroke-linecap="round"/>`+
+    txt(frase,{x:236,y:fy+60+fs*0.85,size:fs,fill:TXT,lh:1.22})+
+    `<text x="540" y="${ry-24}" text-anchor="middle" class="s" font-size="30" fill="${TEAL}" letter-spacing="2">O QUE SE SABE HOJE</text>`+
+    `<rect x="90" y="${ry}" width="900" height="${rh}" rx="44" fill="${CARD}" filter="url(#sh)"/>`+
+    center(resposta,{y:ry+40+rs*0.95,size:rs,cls:'m',lh:1.32})+
+    `<text x="540" y="${ry+rh+64}" text-anchor="middle" class="m" font-size="28" fill="${MUTED}">${fonte}</text>`
+  )];
+}
+const SLIDES=[
+ // 1 capa
+ ()=>[frame(0,
+   pill(250,150,580,82,'VÓ DISSE, PEDIATRA RESPONDE',{size:34,fill:CORAL})+
+   center(['5 conselhos de vó','que hoje a pediatria','não recomenda'],{y:350,size:76})+
+   vovo(430,760,1.05)+baby('t1')
+ ),()=>setBaby('t1',{x:640,y:960,s:0.62,blink:0,sad:0})],
+ // 2 enquadramento carinhoso
+ ()=>[frame(1,
+   vovo(420,290,0.95)+baby('t2')+
+   center(['Dito com todo o carinho'],{y:770,size:62})+
+   center(['Os conselhos das avós vêm de muito amor.','Mas a ciência aprendeu muito nos','últimos anos, e algumas coisas mudaram.'],{y:870,size:38,cls:'m',fill:MUTED,lh:1.4})+
+   center(['Vamos ver o que se sabe hoje? →'],{y:1120,size:42,cls:'s',fill:TEAL})
+ ),()=>setBaby('t2',{x:620,y:490,s:0.55,blink:0,sad:0})],
+ ()=>mito(2,1,['“Dá um chazinho','pra cólica.”'],['Até os 6 meses, só leite materno:','sem água, chá ou suco.','O leite já tem toda a água','de que o bebê precisa.'],'Fonte: Ministério da Saúde, Guia Alimentar'),
+ ()=>mito(3,2,['“Põe um pouquinho de','mel na chupeta,','que acalma.”'],['Mel, nada antes de 1 ano:','pode ter esporos que causam','botulismo, uma doença grave.','O Guia recomenda evitar até os 2 anos.'],'Fonte: Ministério da Saúde, Guia Alimentar',{rs:38}),
+ ()=>mito(4,3,['“Deita de ladinho,','que se vomitar','não engasga.”'],['Barriga para cima, sempre,','até 1 ano. De lado o risco é','parecido com o de bruços.','Se vomitar, o bebê tosse e avisa.'],'Fonte: Sociedade Brasileira de Pediatria',{rs:38}),
+ ()=>mito(5,4,['“Põe no andador,','que ele anda','mais rápido.”'],['O andador não ajuda a andar','e causa quedas graves.','A SBP não recomenda.','Quando estiver pronto,','o bebê anda sozinho.'],'Fonte: Sociedade Brasileira de Pediatria',{rs:38}),
+ ()=>mito(6,5,['“Tem que raspar','o prato.”'],['O bebê sabe quando está','satisfeito. Ofereça e pare','quando ele não quiser mais.','Forçar atrapalha o controle','do apetite.'],'Fonte: Ministério da Saúde, Guia Alimentar',{rs:38}),
+ // 8 resumo para salvar
+ ()=>[frame(7,
+   pill(330,150,420,82,'SALVE ESTE RESUMO',{size:36,fill:TEAL})+
+   center(['O que vale hoje'],{y:340,size:72})+
+   `<rect x="90" y="400" width="900" height="700" rx="44" fill="${CARD}" filter="url(#sh)"/>`+
+   [['Só leite materno até os 6 meses'],['Nada de mel antes de 1 ano'],['Dormir sempre de barriga para cima'],['Sem andador: chão seguro'],['Respeitar o “não quero mais”']]
+     .map((l,k)=>okBadge(160,490+k*128)+txt(l,{x:212,y:504+k*128,size:38,cls:'m',fill:TXT})).join('')+
+   center(['Na dúvida, consulte o pediatra.'],{y:1180,size:42,cls:'s',fill:TEAL})
+ )],
+ // 9 final
+ ()=>[frame(8,
+   center(['Qual dessas você','já ouviu? 👇'],{y:250,size:74})+
+   center(['Envie para a vovó, com carinho 💛,','ou para uma amiga que vai precisar.'],{y:470,size:42,cls:'m',fill:TEAL,lh:1.35})+
+   baby('t9')+
+   `<rect x="96" y="1000" width="888" height="110" rx="55" fill="${NAVY}"/>`+
+   center(['Siga @universo.pediatria'],{y:1070,size:44,fill:'#fff'})+
+   center(['Fontes: Ministério da Saúde e Sociedade Brasileira de Pediatria.','Conteúdo educativo, não substitui consulta.'],{y:1165,size:26,cls:'m',fill:MUTED,lh:1.4})
+ ),()=>setBaby('t9',{x:540,y:760,s:0.75,blink:0,sad:0,armWave:1})],
+];
+function render(i){const [svg,after]=SLIDES[i]();document.body.innerHTML=svg;document.body.style.margin='0';if(after)after();}
+render(0);
+</script></body></html>
