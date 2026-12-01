@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0">
+<script src="lib.js"></script>
+<script>
+// Post isolado "A evolução das texturas na introdução alimentar" (molde: infográfico em colunas com utensílios)
+const W=1080,H=1350;
+const FOOD='#F2B04E', FOOD_D='#D98E2B', FOOD_L='#FFD58A', METAL='#C9CED6', METAL_D='#9AA2AE', GREEN_D='#2A7F73';
+function shadow(cx,y,rx){return `<ellipse cx="${cx}" cy="${y}" rx="${rx}" ry="14" fill="#000" opacity=".07"/>`}
+function spoon(cx,top,handle,bowl){ // colher de silicone: concha + cabo
+  return shadow(cx+8,top+560,70)+
+  `<rect x="${cx-34}" y="${top+170}" width="68" height="390" rx="34" fill="${handle}"/>
+   <rect x="${cx-22}" y="${top+150}" width="44" height="90" rx="18" fill="${bowl}"/>
+   <ellipse cx="${cx}" cy="${top+95}" rx="82" ry="112" fill="${bowl}"/>
+   <ellipse cx="${cx}" cy="${top+92}" rx="68" ry="96" fill="#8CC7BC"/>
+   <rect x="${cx-22}" y="${top+200}" width="10" height="320" rx="5" fill="#fff" opacity=".35"/>`;
+}
+function fork(cx,top,handle){
+  let t='';for(let k=0;k<4;k++){const x=cx-42+k*28;t+=`<rect x="${x-6}" y="${top}" width="12" height="120" rx="6" fill="${METAL}"/><rect x="${x-6}" y="${top}" width="5" height="120" rx="2.5" fill="#fff" opacity=".5"/>`;}
+  return shadow(cx+8,top+560,70)+t+
+  `<path d="M${cx-48} ${top+110} Q${cx-48} ${top+175} ${cx-14} ${top+190} L${cx+14} ${top+190} Q${cx+48} ${top+175} ${cx+48} ${top+110}Z" fill="${METAL}"/>
+   <rect x="${cx-14}" y="${top+185}" width="28" height="70" fill="${METAL_D}"/>
+   <rect x="${cx-40}" y="${top+240}" width="80" height="320" rx="40" fill="${handle}"/>
+   <rect x="${cx-26}" y="${top+262}" width="12" height="270" rx="6" fill="#fff" opacity=".35"/>`;
+}
+// comidas
+function mash(cx,cy){ // amassado com garfo: purê grosso, superfície irregular
+  return `<path d="M${cx-58} ${cy+10} Q${cx-64} ${cy-40} ${cx-30} ${cy-62} Q${cx} ${cy-78} ${cx+30} ${cy-62} Q${cx+66} ${cy-40} ${cx+58} ${cy+12} Q${cx+50} ${cy+62} ${cx} ${cy+70} Q${cx-52} ${cy+60} ${cx-58} ${cy+10}Z" fill="${FOOD}"/>`+
+  [[-24,-30],[14,-40],[30,-6],[-34,10],[-4,8],[22,30],[-18,40]].map(([x,y])=>`<path d="M${cx+x-12} ${cy+y} q12 -10 24 0" stroke="${FOOD_D}" stroke-width="4" fill="none" stroke-linecap="round" opacity=".7"/>`).join('')+
+  [[-10,-50],[36,14],[-40,-14]].map(([x,y])=>`<circle cx="${cx+x}" cy="${cy+y}" r="6" fill="${FOOD_L}"/>`).join('');
+}
+function lumpy(cx,cy){ // purê rústico com pedacinhos
+  let s=mash(cx,cy);
+  [[-28,-34,16],[18,-44,14],[30,4,17],[-30,18,15],[0,-6,15],[12,38,14],[-10,44,12]].forEach(([x,y,r])=>{
+    s+=`<rect x="${cx+x-r}" y="${cy+y-r}" width="${2*r}" height="${2*r}" rx="7" fill="${FOOD}" stroke="${FOOD_D}" stroke-width="3" transform="rotate(${(x*7)%40} ${cx+x} ${cy+y})"/><rect x="${cx+x-r+4}" y="${cy+y-r+4}" width="${r}" height="${r*0.6}" rx="4" fill="${FOOD_L}" opacity=".8" transform="rotate(${(x*7)%40} ${cx+x} ${cy+y})"/>`;
+  });
+  return s;
+}
+function cube(x,y,s,rot=0){return `<g transform="rotate(${rot} ${x} ${y})"><rect x="${x-s/2}" y="${y-s/2}" width="${s}" height="${s}" rx="${s*0.18}" fill="${FOOD}" stroke="${FOOD_D}" stroke-width="3"/><rect x="${x-s/2+5}" y="${y-s/2+5}" width="${s*0.45}" height="${s*0.28}" rx="4" fill="${FOOD_L}"/></g>`}
+function cubes(cx,cy){return [[-40,8,34,-10],[-4,-6,36,8],[34,6,34,-6],[-22,-34,32,14],[18,-38,32,-12],[0,24,32,4]].map(([x,y,s,r])=>cube(cx+x,cy+y,s,r)).join('')}
+function piece(cx,cy){return `<g transform="rotate(-6 ${cx} ${cy})"><rect x="${cx-56}" y="${cy-34}" width="112" height="68" rx="16" fill="${FOOD}" stroke="${FOOD_D}" stroke-width="3"/><rect x="${cx-46}" y="${cy-26}" width="50" height="18" rx="8" fill="${FOOD_L}"/><path d="M${cx-30} ${cy+14} h60" stroke="${FOOD_D}" stroke-width="3" opacity=".5" stroke-linecap="round"/></g>`}
+
+const COLS=[
+ {x:150,age:['6 meses'],card:['Amassado','com garfo','(purê grosso)'],u:(cx)=>spoon(cx,720,'#F1D7B5','#A9D8CF')+mash(cx,812)},
+ {x:410,age:['7 a 8','meses'],card:['Purê rústico,','com','pedacinhos'],u:(cx)=>spoon(cx,720,'#F7C3A6','#A9D8CF')+lumpy(cx,812)},
+ {x:670,age:['9 a 11','meses'],card:['Pedaços','pequenos','e macios'],u:(cx)=>fork(cx,700,'#A9D8CF')+cubes(cx,760)},
+ {x:930,age:['12 meses','ou mais'],card:['Comida','da família,','em pedaços'],u:(cx)=>fork(cx,700,'#F7C3A6')+piece(cx,770)},
+];
+let svg=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="display:block;font-family:Poppins,sans-serif">
+<style>.b{font-weight:700}.m{font-weight:600}</style>
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#000" flood-opacity=".07"/></filter></defs>
+<rect width="${W}" height="${H}" fill="${CREAM}"/>
+<path d="M968 58 l12 -40 M1002 82 l30 -28 M1018 122 l40 -8" stroke="${CORAL}" stroke-width="9" stroke-linecap="round"/>
+<rect x="56" y="84" width="968" height="132" rx="66" fill="#fff" filter="url(#sh)"/>
+<text x="540" y="176" text-anchor="middle" class="b" font-size="66" fill="${NAVY}">A evolução das texturas</text>
+<rect x="120" y="226" width="840" height="104" rx="52" fill="${CORAL}" filter="url(#sh)"/>
+<text x="540" y="298" text-anchor="middle" class="b" font-size="54" fill="#fff">na introdução alimentar</text>`;
+COLS.forEach(c=>{
+  const two=c.age.length>1;
+  svg+=`<rect x="${c.x-108}" y="380" width="216" height="${two?112:86}" rx="40" fill="${MINT}"/>`;
+  c.age.forEach((l,k)=>svg+=`<text x="${c.x}" y="${two?426+k*46:436}" text-anchor="middle" class="b" font-size="40" fill="${GREEN_D}">${l}</text>`);
+  svg+=`<path d="M${c.x} 506 v34 m-14 -14 l14 14 l14 -14" stroke="${CORAL}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  svg+=`<rect x="${c.x-116}" y="552" width="232" height="140" rx="32" fill="#fff" filter="url(#sh)"/>`;
+  const n=c.card.length, y0=622-(n-1)*17;
+  c.card.forEach((l,k)=>svg+=`<text x="${c.x}" y="${y0+k*36}" text-anchor="middle" class="m" font-size="29" fill="${NAVY}">${l}</text>`);
+  svg+=c.u(c.x);
+});
+svg+=`<path d="M0 1218 Q270 1168 540 1196 T1080 1178 L1080 1350 L0 1350Z" fill="${TEAL}"/>
+<text x="540" y="1262" text-anchor="middle" class="b" font-size="34" fill="#fff">Não bata no liquidificador nem passe na peneira.</text>
+<text x="540" y="1304" text-anchor="middle" class="m" font-size="25" fill="#fff" opacity=".92">Na dúvida, consulte o pediatra · Fonte: Ministério da Saúde</text>
+<text x="540" y="1336" text-anchor="middle" class="b" font-size="24" fill="#fff" opacity=".85">@universo.pediatria</text>
+</svg>`;
+document.body.innerHTML=svg;
+function render(){}
+</script></body></html>
