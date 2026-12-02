@@ -10,3 +10,4 @@ _T = [['O berço mais lindo do Pinterest pode ser o menos seguro.', 'Berço segu
  ['E se ele já rola sozinho?', 'Coloque de barriga para cima e deixe.', 'Tem refluxo? Barriga para cima também.', 'Dormiu no colo ou no sofá? Leve para o berço.'],
  ['Na dúvida, consulte o pediatra.', 'Envie para uma amiga que tem um bebê em casa,', 'e siga o Universo Pediatria.']]
 SCENES = [[(x, k) for k, x in enumerate(s)] for s in _T]
+MUSIC = 'lullaby'

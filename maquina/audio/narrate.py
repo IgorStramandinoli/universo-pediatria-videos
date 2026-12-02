@@ -4,7 +4,7 @@ Usage: narrate.py <spec_module> ; spec defines PAGE, OUT, FILM (film script path
 import sys, os, json, subprocess, importlib.util, wave
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
-from music import make_music, make_pad, make_warm
+from music import make_music, make_pad, make_warm, make_bright, make_lullaby, make_focus
 
 SR = 48000
 VOICE = "/home/claude/tts/pt-br-edresson-low.onnx"
@@ -85,7 +85,8 @@ for st, a in clips:
 voice = voice[:int(total * SR)]
 voice /= (np.max(np.abs(voice)) + 1e-9); voice *= 0.92
 # music with ducking
-mus = make_warm(total, SR) * 0.13
+_trk = getattr(spec, 'MUSIC', 'warm')  # warm | bright | lullaby | focus, same loudness under the voice
+mus = {'warm': make_warm, 'bright': make_bright, 'lullaby': make_lullaby, 'focus': make_focus}[_trk](total, SR) * {'warm': 0.13, 'bright': 0.116, 'lullaby': 0.080, 'focus': 0.106}[_trk]
 env = np.convolve((np.abs(voice) > 0.02).astype(np.float32), np.ones(int(0.25 * SR)) / int(0.25 * SR), mode="same")
 duck = 1 - 0.45 * np.clip(env * 3, 0, 1)
 mix = voice + mus * duck

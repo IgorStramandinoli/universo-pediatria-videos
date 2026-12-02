@@ -12,3 +12,4 @@ _T = [['Um pouquinho de mel na papinha do bebê?', 'Pode ser perigoso.'],
  ['Quando falar com o pediatra?', 'Se depois de um alimento novo aparecerem manchas ou coceira,', 'vômitos ou diarreia.', 'Inchaço no rosto ou falta de ar é emergência.'],
  ['Na dúvida, consulte o pediatra.', 'Envie para uma amiga que tem um bebê em casa,', 'e siga o Universo Pediatria.']]
 SCENES = [[(x, k) for k, x in enumerate(s)] for s in _T]
+MUSIC = 'bright'

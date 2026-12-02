@@ -11,3 +11,4 @@ _T = [['Todo dia, no mesmo horário, ele chora e nada acalma.', 'É cólica?'],
  ['E cuide de quem cuida.', 'Cólica cansa a família inteira. Reveze e peça ajuda.'],
  ['Na dúvida, consulte o pediatra.', 'Envie para uma amiga que tem um bebê em casa,', 'e siga o Universo Pediatria.']]
 SCENES = [[(x, k) for k, x in enumerate(s)] for s in _T]
+MUSIC = 'lullaby'

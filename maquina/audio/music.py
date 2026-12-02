@@ -123,3 +123,119 @@ def make_warm(seconds, sr=48000, bpm=90):
     fi, fo = int(0.8 * sr), int(2.2 * sr)
     mix[:fi] *= np.linspace(0, 1, fi); mix[-fo:] *= np.linspace(1, 0, fo)
     return (mix / (np.max(np.abs(mix)) + 1e-9)).astype(np.float32)
+
+def make_bright(seconds, sr=48000, bpm=112):
+    """Upbeat, light bed (02/12/2026): bouncy staccato piano on every beat, soft plucked 8th-note arpeggio,
+    glockenspiel melody, light shaker and round bass. Major key, cheerful, still soft under the voice."""
+    note = lambda m: 440 * 2 ** ((m - 69) / 12)
+    beat = 60 / bpm; bar = 4 * beat
+    N = int(seconds * sr); mix = np.zeros(N + int(4 * sr))
+    def add(sig, t):
+        st = int(t * sr)
+        if st >= len(mix) or st < 0: return
+        e = min(len(mix), st + len(sig)); mix[st:e] += sig[:e - st]
+    def stab(m, vel):
+        n = int(0.32 * sr); tt = np.arange(n) / sr; f = note(m)
+        env = np.minimum(1, tt / 0.006) * np.exp(-tt * 9)
+        return vel * env * (np.sin(2*np.pi*f*tt) + 0.3*np.sin(4*np.pi*f*tt))
+    def glock(m, vel):
+        n = int(1.0 * sr); tt = np.arange(n) / sr; f = note(m)
+        env = np.minimum(1, tt / 0.002) * np.exp(-tt * 4.5)
+        return vel * env * (np.sin(2*np.pi*f*tt) + 0.3*np.sin(2*np.pi*2.76*f*tt)*np.exp(-tt*9))
+    def bassn(m, d, vel):
+        n = int(d * sr); tt = np.arange(n) / sr
+        return vel * np.sin(2*np.pi*note(m)*tt) * np.minimum(1, tt/0.01) * np.exp(-tt * 4)
+    cache = {}
+    def pluck(m, seed):
+        k = (m, seed % 2)
+        if k not in cache: cache[k] = _ks(note(m), beat * 0.9, sr, decay=0.992, bright=0.35, seed=seed) * _env(int(beat * 0.9 * sr), sr, r=0.06)
+        return cache[k]
+    chords = [[60, 64, 67], [55, 59, 62], [57, 60, 64], [53, 57, 60]]  # C G Am F
+    bass = [36, 43, 45, 41]
+    mel = [[(0,76),(1.5,79),(2,81),(3,79)], [(0,79),(1,77),(2,74)], [(0,76),(1,72),(1.5,74),(2,76)], [(0,77),(2,76),(3,74)],
+           [(0,76),(1.5,79),(2,84),(3,81)], [(0,79),(1,81),(2,79)], [(0,76),(1,79),(2,81),(3,84)], [(0,81),(1,79),(2,77),(3,76)]]
+    arp = [0, 1, 2, 1, 0, 1, 2, 1]
+    t = 0.0; b = 0
+    while t < seconds:
+        c = chords[b % 4]
+        for k in range(4):
+            for m in c: add(stab(m + 12, 0.10 if k % 2 else 0.14), t + k * beat)
+        for j, idx in enumerate(arp): add(pluck(c[idx] + 12, b * 8 + j) * 0.22, t + j * beat / 2)
+        for k in (0, 2): add(bassn(bass[b % 4], beat * 1.4, 0.38), t + k * beat)
+        add(bassn(bass[b % 4] + 7, beat * 0.6, 0.22), t + 3.5 * beat)
+        for off, m in mel[b % 8]: add(glock(m, 0.20), t + off * beat)
+        for k in range(4):
+            d = int(0.05 * sr); s = np.random.default_rng(b * 4 + k).normal(0, 1, d) * np.linspace(1, 0, d) ** 2 * 0.035
+            add(np.diff(np.concatenate([[0], s])), t + k * beat + beat / 2)
+        t += bar; b += 1
+    mix = mix[:N]
+    k = int(sr / 6000); mix = np.convolve(mix, np.ones(k) / k, mode="same")
+    fi, fo = int(0.6 * sr), int(2.0 * sr)
+    mix[:fi] *= np.linspace(0, 1, fi); mix[-fo:] *= np.linspace(1, 0, fo)
+    return (mix / (np.max(np.abs(mix)) + 1e-9)).astype(np.float32)
+
+def make_lullaby(seconds, sr=48000, bpm=66):
+    """Lullaby bed (02/12/2026) for night / nursery / sleep themes: slow music-box arpeggios in 3/4 over a
+    very soft warm pad. Major key, tender, never sad."""
+    note = lambda m: 440 * 2 ** ((m - 69) / 12)
+    beat = 60 / bpm; bar = 3 * beat
+    N = int(seconds * sr); mix = np.zeros(N + int(6 * sr))
+    def add(sig, t):
+        st = int(t * sr)
+        if st >= len(mix): return
+        e = min(len(mix), st + len(sig)); mix[st:e] += sig[:e - st]
+    def box(m, vel):
+        n = int(2.2 * sr); tt = np.arange(n) / sr; f = note(m)
+        env = np.minimum(1, tt / 0.003) * np.exp(-tt * 2.2)
+        return vel * env * (np.sin(2*np.pi*f*tt) + 0.25*np.sin(2*np.pi*3*f*tt)*np.exp(-tt*6) + 0.1*np.sin(2*np.pi*5.4*f*tt)*np.exp(-tt*10))
+    def pad(ms, dur, vel):
+        n = int(dur * sr); tt = np.arange(n) / sr
+        env = np.minimum(1, tt / 0.8) * np.minimum(1, (dur - tt) / 0.8)
+        return vel * env * sum(np.sin(2*np.pi*note(m)*tt) + 0.2*np.sin(4*np.pi*note(m)*tt) for m in ms) / len(ms)
+    chords = [[60, 64, 67], [57, 60, 64], [53, 57, 60], [55, 59, 62]]  # C Am F G
+    mel = [[(0,76),(1,79),(2,84)], [(0,81),(1,76),(2,72)], [(0,77),(1,81),(2,84)], [(0,83),(1,79),(2,74)]]
+    t = 0.0; b = 0
+    while t < seconds:
+        c = chords[b % 4]
+        add(pad([m - 12 for m in c], bar + 0.8, 0.22), t)
+        for off, m in mel[b % 4]: add(box(m, 0.28 if off == 0 else 0.2), t + off * beat)
+        if b % 2: add(box(c[0] + 24, 0.09), t + 2.5 * beat)
+        t += bar; b += 1
+    mix = mix[:N]
+    k = int(sr / 3500); mix = np.convolve(mix, np.ones(k) / k, mode="same")
+    fi, fo = int(1.2 * sr), int(2.5 * sr)
+    mix[:fi] *= np.linspace(0, 1, fi); mix[-fo:] *= np.linspace(1, 0, fo)
+    return (mix / (np.max(np.abs(mix)) + 1e-9)).astype(np.float32)
+
+def make_focus(seconds, sr=48000, bpm=96):
+    """Focused, steady bed (02/12/2026) for first-aid / urgent themes: soft muted piano pulse in 8ths, round bass,
+    no melody hooks. Serious and calm, not dark, so the step-by-step voice stays in front."""
+    note = lambda m: 440 * 2 ** ((m - 69) / 12)
+    beat = 60 / bpm; bar = 4 * beat
+    N = int(seconds * sr); mix = np.zeros(N + int(4 * sr))
+    def add(sig, t):
+        st = int(t * sr)
+        if st >= len(mix): return
+        e = min(len(mix), st + len(sig)); mix[st:e] += sig[:e - st]
+    def mute(m, vel):
+        n = int(0.45 * sr); tt = np.arange(n) / sr; f = note(m)
+        env = np.minimum(1, tt / 0.005) * np.exp(-tt * 7)
+        return vel * env * (np.sin(2*np.pi*f*tt) + 0.2*np.sin(4*np.pi*f*tt))
+    def bassn(m, d, vel):
+        n = int(d * sr); tt = np.arange(n) / sr
+        return vel * np.sin(2*np.pi*note(m)*tt) * np.minimum(1, tt/0.01) * np.exp(-tt * 2.5)
+    chords = [[57, 64, 69], [53, 60, 65], [48, 55, 64], [55, 62, 67]]  # Am F C G (sus voicings)
+    bass = [45, 41, 36, 43]
+    t = 0.0; b = 0
+    while t < seconds:
+        c = chords[b % 4]
+        for j in range(8):
+            add(mute(c[j % 3] + 12, 0.16 if j % 2 == 0 else 0.10), t + j * beat / 2)
+        add(bassn(bass[b % 4], bar, 0.34), t)
+        for m in c: add(mute(m, 0.10), t + 2 * beat)
+        t += bar; b += 1
+    mix = mix[:N]
+    k = int(sr / 3000); mix = np.convolve(mix, np.ones(k) / k, mode="same")
+    fi, fo = int(0.8 * sr), int(2.0 * sr)
+    mix[:fi] *= np.linspace(0, 1, fi); mix[-fo:] *= np.linspace(1, 0, fo)
+    return (mix / (np.max(np.abs(mix)) + 1e-9)).astype(np.float32)
