@@ -1,0 +1,10 @@
+// ESTILO AQUARELA: tinta clara e transparente em camadas, bordas que vazam e acumulam pigmento, papel de aquarela branco e marcado.
+jit=a=>(RR()*2-1)*a*1.6;
+mapPal((c,n)=>n==='INK'?'#3B3F52':mixC(satC(c,.95),'#FFFFFF',.22));
+WALL='#D7E3EC';WALL2='#C9D8E3';FLOOR='#E3CDB0';PLANK='#D6BC98';
+C=(d,fill,ex='',sh=1)=>`<path d="${d}" fill="${fill}" opacity=".62" ${ex}/><path d="${d}" fill="url(#wcG)" ${ex}/><path d="${d}" fill="${fill}" opacity=".35" transform="translate(${6*sh} ${-5*sh}) " ${ex}/><path d="${d}" fill="none" stroke="${mixC(fill,'#3B2F2F',.45)}" stroke-width="5" opacity=".42" ${ex}/>`;
+window.LIMB_FN=(d,w,c)=>`<path d="${d}" stroke="${mixC(c,'#3B2F2F',.45)}" stroke-opacity=".4" stroke-width="${w+7}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${c}" stroke-opacity=".8" stroke-width="${w}" fill="none" stroke-linecap="round"/><path d="${d}" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="${w*.35}" fill="none" stroke-linecap="round"/>`;
+window.STYLE_AFTER=()=>{document.querySelector('defs').insertAdjacentHTML('beforeend',`<radialGradient id="wcG" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".65" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#5a4a3a" stop-opacity=".22"/></radialGradient><filter id="wc" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="18"/></filter>`);
+  $('cam').setAttribute('filter','url(#wc)');$('overlay').setAttribute('filter','url(#wc)');$('gr1').setAttribute('style','mix-blend-mode:multiply');$('gr1').setAttribute('opacity','.38');$('gr2').setAttribute('opacity','.55');$('vigR').setAttribute('opacity','.15');$('dim').setAttribute('fill','#F6F1E7');
+  $('root').insertAdjacentHTML('afterbegin','<rect width="1080" height="1920" fill="#FBF8F1"/>')};
+window.STYLE_CAP=(chunk,a)=>capCustom(chunk,a,{font:'Lora',weight:700,fs:62,lh:78,fill:'#FFFFFF',stroke:'#3B3F52',sw:12,key:'#F2B84B',warn:'#E9765F'});
