@@ -97,9 +97,10 @@ with wave.open(wav_path, "w") as w:
 # film with overrides
 env_js = "window.NARR=" + json.dumps(narr) + ";"
 silent = os.path.join(work, "silent.mp4"); stamp = os.path.join(work, "filmed.json")
-if not (os.path.exists(silent) and os.path.exists(stamp) and open(stamp).read() == env_js):
+import hashlib; page_sig = env_js + "/*" + hashlib.sha1(open(spec.PAGE, "rb").read()).hexdigest() + "*/"
+if not (os.path.exists(silent) and os.path.exists(stamp) and open(stamp).read() == page_sig):
     subprocess.run([sys.executable, spec.FILM, spec.PAGE, work, env_js], check=True)
-    open(stamp, "w").write(env_js)
+    open(stamp, "w").write(page_sig)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav_path, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", spec.OUT], check=True)
 subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "capa.py"), spec.OUT, str(getattr(spec, "COVER_T", 3.5))], check=True)
 print("OK", spec.OUT, round(total, 1), "s")

@@ -13,6 +13,9 @@ Cada página é um arquivo único (motor + cenário + cenas) que usa `grain.png`
 | `ict_papel.html` | quarto (com bebê amarelado) | Icterícia |
 | `alim_papel.html` | cozinha (prateleira com potes, cadeirão, mãe dando papinha) | Introdução alimentar |
 | `engasgo_papel.html` | cozinha + painel de demonstração (tapas nas costas, compressões) | Engasgo |
+| `v8_vacinas_papel.html` | sala de vacinação do posto (mural, carrinho, profissional de saúde, mãe com o bebê no colo) | Vacinas |
+
+O cenário segue o tema: assunto de posto, consulta ou vacina vai para a sala de vacinação, e não para o quarto (pedido do Igor em 02/12).
 
 ## Como fazer um vídeo novo
 
