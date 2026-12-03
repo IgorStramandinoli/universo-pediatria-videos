@@ -11,6 +11,7 @@ Como pedir: "faz no estilo <nome>". Sem dizer nada, vale o padrão.
 | giz | em teste | giz de cera: cores vivas de desenho de criança, preenchimento riscado com falhas de cera, contorno grosso e tremido, papel branco, legenda manuscrita | `ficha_giz.jpg` |
 | massinha | em teste | massinha de modelar: formas lisas e gordinhas com brilho em cima e sombra embaixo, sombra macia, sem textura de papel | `ficha_massinha.jpg` |
 | aquarela | em teste | aquarela: tinta clara e transparente em camadas, bordas que vazam e acumulam pigmento, papel de aquarela, legenda com serifa | `ficha_aquarela.jpg` |
+| traco | em teste (Igor gostou, 03/12/2026) | traço limpo: ilustração vetorial chapada, contorno escuro uniforme, paleta curta (verde-petróleo, menta, salmão, creme), sem textura nem sombra, fundo verde-petróleo com poeirinha de estrelas; letra arredondada Nunito; legenda em pílula clara com a palavra-chave numa caixinha salmão. Referência: @conscious.parent.lessons. Precisa da fonte Nunito (`fontes/`, instalada pelo `setup.sh`) | `ficha_traco.jpg` |
 
 ## Como aplicar
 
@@ -26,6 +27,7 @@ Crie `estilo_<nome>.js` nesta pasta. Ele pode trocar:
 - o desenho de cada peça, com `C(d, fill, ex, sh)`;
 - os braços e as pernas do bebê grande, com `window.LIMB_FN`;
 - a textura, a vinheta e os filtros, com `window.STYLE_AFTER`;
-- a legenda, com `window.STYLE_CAP` (use `capCustom`).
+- a legenda, com `window.STYLE_CAP` (use `capCustom`);
+- a pele do bebê grande, com `window.STYLE_BB` (roda logo depois de `BSK` ser definido).
 
 Teste num trecho, olhe as fotos de conferência e acrescente uma linha nesta tabela.

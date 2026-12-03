@@ -12,4 +12,5 @@ cp "$R"/video1/* /home/claude/video2/
 python3 -c "import numpy, PIL, playwright" 2>/dev/null || pip install --break-system-packages -q numpy pillow playwright
 command -v ffmpeg >/dev/null || { echo "FALTA ffmpeg"; exit 1; }
 [ -x /usr/bin/google-chrome ] || { echo "FALTA /usr/bin/google-chrome"; exit 1; }
+mkdir -p ~/.fonts && cp "$R"/estilos/fontes/*.ttf ~/.fonts/ 2>/dev/null && fc-cache -f >/dev/null 2>&1 || true
 echo "Pronto: código em /home/claude/{papel,reels,audio,video2} (papel = formato atual); coloque os MP3 em /home/claude/voice_in; vídeos saem em /home/claude/final"

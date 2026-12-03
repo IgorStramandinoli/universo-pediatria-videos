@@ -26,6 +26,8 @@ rep("function capSVG(chunk,a){", "function capSVG(chunk,a){if(window.STYLE_CAP)r
 rep("let BSK=", "let BSK=", need=False)
 if "const BSK='" in h:
     h = h.replace("const BSK='", "let BSK='", 1)
+    j = h.find("let BSK='"); j = h.find(";", j) + 1
+    if "STYLE_BB" not in h: h = h[:j] + "if(window.STYLE_BB)STYLE_BB();" + h[j:]
 lim = "const limb=(d,w,c,ex='')=>`<path"
 if lim in h:
     h = h.replace(lim, "const limb=(d,w,c,ex='')=>(window.LIMB_FN&&!ex.includes('translate')&&c!==YEL3)?LIMB_FN(d,w,c):`<path", 1)
