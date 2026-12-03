@@ -7,10 +7,6 @@ Como pedir: "faz no estilo <nome>". Sem dizer nada, vale o padrão.
 | Estilo | Status | Como é | Ficha |
 |---|---|---|---|
 | **papel** | **padrão** (desde 02/12/2026) | papel recortado: bordas de tesoura, sombra de colagem, textura de cartolina, cores apagadas, vinheta | `ficha_papel.jpg` |
-| revista | em teste | recorte de revista: borda branca grossa de tesoura, retícula de impressão, sombra dura, fundo pardo, legenda em "carta de sequestro" (cada palavra num papel e numa fonte) | `ficha_revista.jpg` |
-| giz | em teste | giz de cera: cores vivas de desenho de criança, preenchimento riscado com falhas de cera, contorno grosso e tremido, papel branco, legenda manuscrita | `ficha_giz.jpg` |
-| massinha | em teste | massinha de modelar: formas lisas e gordinhas com brilho em cima e sombra embaixo, sombra macia, sem textura de papel | `ficha_massinha.jpg` |
-| aquarela | em teste | aquarela: tinta clara e transparente em camadas, bordas que vazam e acumulam pigmento, papel de aquarela, legenda com serifa | `ficha_aquarela.jpg` |
 | traco | em teste (Igor gostou, 03/12/2026) | traço limpo: ilustração vetorial chapada, contorno escuro uniforme, paleta curta (verde-petróleo, menta, salmão, creme), sem textura nem sombra, fundo verde-petróleo com poeirinha de estrelas; letra arredondada Nunito; legenda em pílula clara com a palavra-chave numa caixinha salmão. Referência: @conscious.parent.lessons. Precisa da fonte Nunito (`fontes/`, instalada pelo `setup.sh`) | `ficha_traco.jpg` |
 
 ## Como aplicar

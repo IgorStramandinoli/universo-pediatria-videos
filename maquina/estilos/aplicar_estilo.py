@@ -1,6 +1,6 @@
 """Aplica um estilo do catálogo a qualquer página do motor papel.
 Uso: python3 aplicar_estilo.py <pagina_papel.html> <estilo> [saida.html]
-Estilos: papel (padrão, sem mudança), revista, giz, massinha, aquarela. A textura grain.png precisa estar na mesma pasta da saída."""
+Estilos: papel (padrão, sem mudança) e traco. A textura grain.png precisa estar na mesma pasta da saída."""
 import sys, os
 here = os.path.dirname(os.path.abspath(__file__))
 src, nome = sys.argv[1], sys.argv[2]
