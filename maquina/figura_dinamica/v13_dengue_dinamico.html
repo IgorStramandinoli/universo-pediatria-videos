@@ -207,15 +207,29 @@ const SC=[
   s+=PG(t,w(12),800,1010,iconCard(IC.diaperDown(),'menos xixi',105,{ring:K.CORAL,ls:34,is:.8}),{bob:.8,bobA:5});
   return s},
  cam:tickCam(c=>[[0,540,900,1.0],[c.w(0,2),480,800,1.07,.18],[c.w(0,4),600,800,1.07,.2],[c.w(0,8),480,1000,1.07,.2],[c.w(0,12),600,1000,1.07,.2]],c=>({shakes:[[c.w(0,2),12],[c.w(0,4),12],[c.w(0,8),12],[c.w(0,12),12]]}))},
-// 17 · Final
-{caps:['A ~dengue~ está forte na sua cidade? Comente para alertar outras mães.'],inDir:'L',
- draw(t,c){const w=i=>c.w(0,i);let s=room({t});
-  s+=PG(t,.05,540,620,G('translate(-540 -620)',city(140,250,800,640,t)),{d:.3});
-  if(t>=w(1)-.1)[[300,420,0],[620,520,2],[800,380,4]].forEach(([x,y,ph],i)=>{if(t>=w(1)+i*.08)s+=G(`translate(${f1(x+Math.sin(t*2+ph)*70)} ${f1(y+Math.cos(t*3+ph)*30)}) scale(.75)`,IC.mosquito(t+ph))});
-  s+=PG(t,w(7),540,1120,G('scale(2.2)',IC.comment()+[-40,0,40].map((x,i)=>F(circ(x,-8+Math.sin(t*10-i)*5,10),K.INK)).join('')),{rot:-3});
-  [[220,1010,0],[860,1020,1],[540,860,2]].forEach(([x,y,i])=>{s+=PG(t,w(10)+i*.07,x,y,S(circ(0,0,80),K.MINT)+G('translate(0 14)',momHead(50))+G('translate(54 -54) scale(.3)',IC.heart())+'')});
+// 17 · Final (CTA de comentário pedido pelo Igor em 04/12)
+{caps:['A ~dengue~ está forte na sua cidade? Comenta ~Dengue~ que te mando tudo que você precisa saber pra proteger o seu bebê.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);const cut=w(7)-.06;let s=room({t});
+  if(t<cut){
+   s+=PG(t,.05,540,620,G('translate(-540 -620)',city(140,250,800,640,t)),{d:.3});
+   if(t>=w(1)-.1)[[300,420,0],[620,520,2],[800,380,4]].forEach(([x,y,ph],i)=>{if(t>=w(1)+i*.08)s+=G(`translate(${f1(x+Math.sin(t*2+ph)*70)} ${f1(y+Math.cos(t*3+ph)*30)}) scale(.75)`,IC.mosquito(t+ph))});
+   if(t>=w(6))s+=PG(t,w(6),540,1010,TX(0,0,'?',150,K.CORAL),{bob:1.2});
+   return s}
+  // celular com o comentário "Dengue" sendo digitado
+  let ph=S(rrp(-290,-450,580,900,70),K.NAVY)+S(rrp(-262,-410,524,830,44),K.WHITE)+F(rrp(-60,-436,120,14,7),K.GREY);
+  ph+=Ln('M-230 -330H230',K.STRIPE,4)+TX(-230,-350,'Comentários',34,K.NAVY,'start');
+  ph+=G('translate(-195 -240)',S(circ(0,0,48),K.MINT)+G('translate(0 10) scale(.72)',momHead(46)));
+  const nL=Math.round(clamp((t-w(8)+.05)/.42)*6),cur=(t>=w(7)&&Math.floor(t*4)%2)?'|':'';
+  ph+=PG(t,w(7),60,-240,S(rrp(-190,-52,380,104,40),K.CREAM)+TX(-160,20,'DENGUE'.slice(0,nL)+cur,58,K.CORAL,'start'),{d:.25});
+  if(t>=w(8)+.45)ph+=PG(t,w(8)+.45,224,-196,IC.heart(),{s:.32});
+  ph+=PG(t,w(11),0,20,S(rrp(-220,-90,440,180,30),K.SKY)+G('translate(-140 0) scale(.75)',S(rrp(-60,-42,120,84,10),K.WHITE)+Ln('M-60 -42L0 6L60 -42',K.INK,5))+Ln('M-50 -20H170M-50 20H120',K.WHITE,16)+Ln('M-50 -20H170M-50 20H120',K.INK,4,'opacity=".25"'),{d:.3});
+  ph+=PG(t,w(12),-140,230,G('scale(.62)',iconCard(IC.mosquito(t),'',90)))+PG(t,w(12)+.08,0,230,G('scale(.62)',iconCard(IC.thermo(.8),'',90)))+PG(t,w(12)+.16,140,230,G('scale(.62)',iconCard(IC.drop(K.SKY),'',90)));
+  s+=PG(t,cut,540,820,ph,{d:.3});
+  if(t>=w(10)&&t<w(11)+.1){const k=eo((t-w(10))/Math.max(.2,w(11)-w(10)));s+=G(`translate(${f1(lerp(980,560,k))} ${f1(lerp(260,800,k)-Math.sin(k*Math.PI)*120)}) rotate(${f1(lerp(-20,10,k))}) scale(.9)`,IC.send())}
+  s+=PG(t,w(18),860,360,S('M0 -96L84 -66Q84 48 0 100Q-84 48 -84 -66Z',K.MINT)+babyHead(0,4,44,'smile',t),{rot:8});
+  if(t>=w(18))s+=sparkle(740,250,1,t)+sparkle(960,470,.9,t,2)+sparkle(200,420,1.1,t,4);
   return s},
- cam:tickCam(c=>[[0,540,800,1.0],[c.w(0,1),540,600,1.12,.25],[c.w(0,7),540,1000,1.08,.22]],c=>({kicks:[c.w(0,7),c.w(0,10)]}))},
+ cam:tickCam(c=>[[0,540,800,1.0],[c.w(0,1),540,600,1.12,.25],[c.w(0,7)-.06,540,820,1.0,.01],[c.w(0,8),560,620,1.32,.2],[c.w(0,11),540,820,1.04,.25],[c.w(0,18),640,680,1.1,.25]],c=>({kicks:[c.w(0,12),c.w(0,18)],shakes:[[c.w(0,7)-.06,8]]}))},
 // 18
 {caps:['Na dúvida, consulte o pediatra.'],inDir:'R',
  draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:1000}});
