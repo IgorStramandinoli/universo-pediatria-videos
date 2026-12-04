@@ -29,12 +29,15 @@ def tts(text, path):
     return a[max(0, idx[0] - int(0.02 * SR)): idx[-1] + int(0.04 * SR)] if len(idx) else a
 
 def split_voice(path, n):
-    src = path
+    # acha as pausas no áudio original (as pausas de 1 s do ElevenLabs ficam longas e as pausas entre frases internas, curtas)
+    # e corta o áudio acelerado nos mesmos pontos (tempo / SPEED)
+    a0 = load(path); win = int(0.02 * SR); fr = np.sqrt(np.convolve(a0 * a0, np.ones(win) / win, mode="same"))[::win]
+    a = a0
     if SPEED != 1.0:
         src = os.path.join(work, "voice_fast.wav")
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-af", f"atempo={SPEED}", "-ac", "1", "-ar", str(SR), src], check=True)
-    a = load(src); win = int(0.02 * SR); fr = np.sqrt(np.convolve(a * a, np.ones(win) / win, mode="same"))[::win]
-    for min_gap in (0.75 / SPEED, 0.65 / SPEED, 0.55 / SPEED, 0.85 / SPEED, 0.45 / SPEED):
+        a = load(src)
+    for min_gap in (1.05, 0.95, 1.15, 0.85, 0.75, 0.65, 0.55, 0.45):
         for thr in (0.012, 0.008, 0.018, 0.005, 0.025):
             voiced = fr > thr; segs = []; start = None; quiet = 0
             for i, v in enumerate(voiced):
@@ -47,7 +50,8 @@ def split_voice(path, n):
             if start is not None: segs.append((start, end))
             segs = [s for s in segs if (s[1] - s[0]) * 0.02 > 0.25]
             if len(segs) == n:
-                return [a[max(0, s0 * win - int(0.03 * SR)): (s1 + 1) * win + int(0.05 * SR)] for s0, s1 in segs]
+                k = win / SPEED
+                return [a[max(0, int(s0 * k) - int(0.03 * SR)): int((s1 + 1) * k) + int(0.05 * SR)] for s0, s1 in segs]
     raise SystemExit(f"split failed: could not find {n} phrases (last try found {len(segs)})")
 
 from playwright.sync_api import sync_playwright

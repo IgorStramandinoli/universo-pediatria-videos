@@ -1,0 +1,7 @@
+PAGE = '/home/claude/dyn/v4_alimentacao_dinamico.html'
+OUT = '/home/claude/final/v4_alimentacao_novo.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_alimentacao.mp3'
+SPEED = 1.18   # voz da Lívia acelerada para o ritmo do modelo da Dengue
+MUSIC = 'bright'
+COVER_T = 2.0
+SCENES = [[('Um pouquinho de mel na papinha do bebê?', 0)], [('Pode ser perigoso.', 0)], [('Erro um: mel antes de um ano.', 0)], [('Tem risco de botulismo, uma doença grave.', 0)], [('Nem um pouquinho.', 0)], [('Erro dois: açúcar antes dos dois anos.', 0)], [('Isso inclui bolacha recheada, suco adoçado e doces.', 0)], [('O paladar dele está se formando agora.', 0)], [('Erro três: sal na papinha.', 0)], [('Tempere com cheiro-verde, alho, cebola e ervas.', 0)], [('A linha do tempo:', 0)], [('até seis meses, só leite materno.', 0)], [('Aos seis meses, começa a comida de verdade.', 0)], [('Com um ano, o mel está liberado.', 0)], [('Depois dos dois anos, doces só de vez em quando.', 0)], [('O que fazer:', 0)], [('comida de verdade, amassada, sem liquidificador.', 0)], [('O leite materno continua.', 0)], [('Recusou? É normal. Ofereça de novo outro dia.', 0)], [('E nada de ultraprocessados até os dois anos.', 0)], [('Quando falar com o pediatra?', 0)], [('Se depois de um alimento novo aparecerem manchas ou coceira,', 0)], [('vômitos ou diarreia.', 0)], [('Inchaço no rosto ou falta de ar é emergência.', 0)], [('Na dúvida, consulte o pediatra.', 0)], [('Envie para uma amiga que tem um bebê em casa,', 0), ('e siga o Universo Pediatria.', 0)]]

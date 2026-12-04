@@ -1,0 +1,210 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script>
+// ===== Reel Alimentação (mel, açúcar e sal) · modelo da Dengue: Estilo Figura Dinâmica com acabamento papel =====
+// Uma frase por cena. Texto = roteiro aprovado, sem mudança.
+function iconCard(icon,label,r=100,o={}){return S(circ(4,8,r),K.INK,'opacity=".16" stroke="none"')+S(circ(0,0,r),K.WHITE)+(o.ring?S(circ(0,0,r-10),'none',`stroke="${o.ring}" stroke-width="8"`):'')+G(`scale(${o.is||.95})`,icon)+(label?G(`translate(0 ${r+46})`,pill(label,o.ls||38)):'')}
+function badge(txt,fill=K.CORAL){const w=measure(txt,70)+90;return S(rrp(-w/2+6,-58,w,116,30),K.INK,'opacity=".2" stroke="none"')+S(rrp(-w/2,-64,w,116,30),fill)+TX(0,20,txt,70,K.WHITE)}
+function alertTint(t){return `<rect x="-1200" y="-900" width="3500" height="4100" fill="${K.CORAL}" opacity="${(.10+.07*Math.sin(t*9)).toFixed(3)}"/>`}
+const CX=730;
+function chairBaby(t,o={}){const sy=FY-520;const rot=o.turn?Math.sin(clamp(o.turn)*Math.PI/2)*-16:0;
+  return highChair(CX,FY,G(`translate(${CX} ${sy}) scale(.9) rotate(${rot.toFixed(1)} 0 -300)`,babySit({t,face:o.face||'calm',spots:o.spots,flush:o.flush,arms:o.arms})),G(`translate(${CX-70} ${sy-60}) scale(.9)`,IC.bowl(o.food||K.SAL)))}
+function feedMom(t,face='calm',pose='feed'){let s=G(`translate(330 ${FY})`,mom({t,pose,face}));if(pose==='feed')s+=G(`translate(580 ${FY-600}) rotate(-8)`,IC.spoon());return s}
+function timeline(t,stage,t0){let s=room({t,clock:{x:900,y:260}});const X=[150,390,640,900],Y=1000;
+  s+=PG(t,.04,540,940,card(1000,640,''),{d:.3});
+  s+=Ln(`M${X[0]} ${Y}H${X[3]+40}`,K.INK,26)+Ln(`M${X[0]} ${Y}H${X[3]+40}`,K.STRIPE,14);
+  if(stage>=1){const k=stage===1?eo((t-t0)/.5):1;s+=Ln(`M${X[0]} ${Y}H${f1(lerp(X[0],X[1],k))}`,K.SAL,14)}
+  if(stage>=2)s+=Ln(`M${X[1]} ${Y}H${stage===2?f1(lerp(X[1],X[2],eo((t-t0)/.5))):X[2]}`,K.GREEN,14);
+  if(stage>=3)s+=Ln(`M${X[2]} ${Y}H${stage===3?f1(lerp(X[2],X[3],eo((t-t0)/.5))):X[3]}`,K.YEL,14);
+  if(stage>=4)s+=Ln(`M${X[3]} ${Y}H${stage===4?f1(lerp(X[3],X[3]+40,eo((t-t0)/.5))):X[3]+40}`,K.PINK,14);
+  const lab=['nasceu','6 meses','1 ano','2 anos'];X.forEach((x,i)=>{s+=S(circ(x,Y,22),i<stage?K.CORAL:K.WHITE)+TX(x,Y+80,lab[i],40)});
+  const ic=[[IC.milk(),'só leite materno'],[IC.plate(),'comida de verdade'],[IC.honey(),'mel liberado'],[IC.candy(),'de vez em quando']];
+  const pos=[(X[0]+X[1])/2,X[1],X[2],X[3]];
+  for(let i=0;i<4;i++){if(stage>i){const tt=stage===i+1?t0:-9;s+=PG(t,tt,pos[i],760,iconCard(ic[i][0],'',88,{is:.8}),{bob:.6,bobA:5})+(stage===i+1?PG(t,t0+.15,pos[i],640,pill(ic[i][1],34)):'')}}
+  return s}
+const XT=[150,390,640,900];
+function tlCam(stage){return tickCam(c=>{const x=stage===1?270:XT[stage-1];return [[0,540,940,1.0],[c.P(0)+.2,clamp(x,380,700),900,1.18,.3]]})}
+
+const SC=[
+// 0 · Gancho
+{caps:['Um pouquinho de ~mel~ na papinha do bebê?'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});s+=chairBaby(t,{face:'smile'});s+=feedMom(t,'smile');
+  s+=PG(t,w(3),560,560,iconCard(IC.honey(),'',95),{bob:.7,bobA:6});
+  if(t>=w(3)+.2){const k=((t-w(3))*1.4)%1;s+=S(`M600 ${f1(860+k*40)}q10 14 0 22q-10 -8 0 -22Z`,K.YEL,'stroke-width="3"')}
+  s+=PG(t,w(5),CX-70,FY-610,sparkle(0,0,1,t));return s},
+ cam:tickCam(c=>[[0,540,1000,1.0],[c.w(0,3),600,820,1.25,.25],[c.w(0,5),650,880,1.18,.25]])},
+// 1
+{caps:['Pode ser ~perigoso~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});s+=chairBaby(t,{face:'calm'});s+=feedMom(t,t>=w(3)?'shock':'calm',t>=w(3)?'shock':'feed');
+  s+=G('translate(560 560)',iconCard(IC.honey(),'',95));if(t>=w(3)){const p=((t-w(3))*2)%1;s+=S(circ(560,560,100+p*80),'none',`stroke="${K.CORAL}" stroke-width="12" opacity="${1-p}"`)+burst(330,760,120,12,t)}
+  s+=PG(t,w(3),820,420,spiky(110,t),{spin:20});return s},
+ cam:tickCam(c=>[[0,520,840,1.15],[c.w(0,3),460,700,1.3,.12]]),inDirShake:1,
+ },
+// 2 · Erro 1
+{caps:['Erro um: ~mel~ antes de um ano.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,clock:{x:900,y:260}});
+  s+=PG(t,w(0),540,360,badge('ERRO 1'),{spin:-8});
+  s+=PG(t,w(2),300,820,card(340,340,G('scale(1.6)',IC.honey())));
+  s+=PG(t,w(4),780,820,card(340,340,G('scale(1.5)',IC.cal('1')))+G('translate(0 130)',pill('ano',36)));
+  s+=PG(t,w(3),540,820,S(circ(0,0,60),K.WHITE)+TX(0,22,'<',80,K.CORAL));
+  s+=PG(t,w(5)+.05,440,660,cross(46));return s},
+ cam:tickCam(c=>[[0,540,800,1.0]],c=>({kicks:[c.w(0,0),c.w(0,2),c.w(0,4)]}))},
+// 3
+{caps:['Tem risco de ~botulismo~, uma doença ~grave~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,clock:{x:180,y:260}});
+  s+=G('translate(540 1000) scale(1.2)',iconCard(IC.honey(),'',140));
+  s+=PG(t,w(3),540,1000,G('scale(1.25)',S(circ(0,0,150),'none','stroke-width="30"')+Ln('M106 106L190 190',K.INK,30)+F(circ(0,0,136),K.WHITE,'opacity=".25"')+G('scale(1.3)',IC.bacteria())),{d:.3});
+  if(t>=w(6)){s+=alertTint(t)+burst(540,1000,230,16,t,K.CORAL,40)}
+  s+=PG(t,w(6),540,560,pill('doença grave',60,K.CORAL,K.WHITE),{rot:-3});return s},
+ cam:tickCam(c=>[[0,540,960,1.0],[c.w(0,3),540,1000,1.2,.2],[c.w(0,6),540,840,1.05,.15]],c=>({shakes:[[c.w(0,6),24]]}))},
+// 4
+{caps:['Nem um pouquinho.'],inDir:'D',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});s+=chairBaby(t,{face:'calm'});
+  s+=PG(t,.05,540,700,G('scale(2.4) rotate(10)',IC.spoon()+F(circ(86,-44,7),K.YEL)));
+  s+=PG(t,w(1),700,620,bigX(150),{spin:-45,d:.26});return s},
+ cam:tickCam(c=>[[0,620,760,1.2]],c=>({shakes:[[c.w(0,1),24]]}))},
+// 5 · Erro 2
+{caps:['Erro dois: ~açúcar~ antes dos dois anos.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,clock:{x:900,y:260}});
+  s+=PG(t,w(0),540,360,badge('ERRO 2'),{spin:8});
+  s+=PG(t,w(2),300,820,card(340,340,G('scale(1.5)',IC.sugar())));
+  s+=PG(t,w(3),540,820,S(circ(0,0,60),K.WHITE)+TX(0,22,'<',80,K.CORAL));
+  s+=PG(t,w(5),780,820,card(340,340,G('scale(1.5)',IC.cal('2')))+G('translate(0 130)',pill('anos',36)));
+  s+=PG(t,w(6)+.05,440,660,cross(46));return s},
+ cam:tickCam(c=>[[0,540,800,1.0]],c=>({kicks:[c.w(0,0),c.w(0,2),c.w(0,5)]}))},
+// 6
+{caps:['Isso inclui bolacha recheada, suco adoçado e doces.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:390,y:250,w:300,h:300}});
+  s+=PG(t,w(2),220,800,iconCard(IC.cookie(),'bolacha recheada',110,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(4),540,620,iconCard(IC.juice(),'suco adoçado',110,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(7),860,800,iconCard(IC.candy(),'doces',110),{bob:.7,bobA:5});
+  if(t>=w(7)+.25)[[300,700],[620,520],[940,700]].forEach(([x,y],i)=>{s+=PG(t,w(7)+.25+i*.06,x,y,cross(30))});
+  return s},
+ cam:tickCam(c=>[[0,540,800,1.0]],c=>({kicks:[c.w(0,2),c.w(0,4),c.w(0,7)]}))},
+// 7
+{caps:['O paladar dele está se formando agora.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});s+=chairBaby(t,{face:'smile'});
+  s+=PG(t,w(1),360,560,iconCard(IC.tongue(),'paladar',100),{bob:.7,bobA:6});
+  if(t>=w(4))s+=sparkle(600,640,1.2,t)+sparkle(860,620,1,t,2)+sparkle(760,520,.9,t,4)+PG(t,w(4),900,700,IC.heart(),{s:.4,bob:1});
+  return s},
+ cam:tickCam(c=>[[0,700,820,1.25],[c.w(0,4),660,780,1.35,.3]])},
+// 8 · Erro 3
+{caps:['Erro três: ~sal~ na papinha.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,clock:{x:900,y:260}});
+  s+=PG(t,w(0),540,360,badge('ERRO 3'),{spin:-8});
+  s+=G('translate(540 1020) scale(1.6)',IC.bowl());
+  const k=t<w(2)?0:Math.sin((t-w(2))*22)*12;
+  s+=PG(t,w(2),540,760,G(`rotate(${(160+k).toFixed(1)})`,G('scale(1.5)',IC.salt(1))));
+  if(t>=w(2)+.1)for(let i=0;i<8;i++){const p=((t-w(2))*1.6+i/8)%1;s+=F(circ(520+(i%4-1.5)*14,860+p*120,5),K.WHITE,`opacity="${1-p}"`)}
+  s+=PG(t,w(4),760,980,cross(52));return s},
+ cam:tickCam(c=>[[0,540,800,1.0],[c.w(0,2),540,880,1.15,.25]],c=>({kicks:[c.w(0,0),c.w(0,4)]}))},
+// 9
+{caps:['Tempere com cheiro-verde, alho, cebola e ervas.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});
+  s+=PG(t,w(2),250,640,iconCard(IC.herbs(),'cheiro-verde',100,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(3),830,640,iconCard(IC.garlic(),'alho',100),{bob:.7,bobA:5});
+  s+=PG(t,w(4),250,1000,iconCard(IC.onion(),'cebola',100),{bob:.7,bobA:5});
+  s+=PG(t,w(6),830,1000,iconCard(IC.herbs(),'ervas',100),{bob:.7,bobA:5});
+  s+=PG(t,w(6)+.2,540,820,check(56));return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({kicks:[c.w(0,2),c.w(0,3),c.w(0,4),c.w(0,6)]}))},
+// 10 · Linha do tempo
+{caps:['A linha do tempo:'],inDir:'U',draw(t,c){return timeline(t,0,0)+PG(t,c.w(0,1),540,520,pill('linha do tempo',54,K.CORAL,K.WHITE))},cam:tickCam(c=>[[0,540,940,1.0]],c=>({kicks:[c.w(0,1)]}))},
+{caps:['até seis meses, só leite materno.'],inDir:'R',draw(t,c){return timeline(t,1,c.w(0,0))},cam:tlCam(1)},
+{caps:['Aos seis meses, começa a comida de verdade.'],inDir:'R',draw(t,c){return timeline(t,2,c.w(0,1))},cam:tlCam(2)},
+{caps:['Com um ano, o ~mel~ está liberado.'],inDir:'R',draw(t,c){return timeline(t,3,c.w(0,1))+PG(t,c.w(0,5),760,700,check(40))},cam:tlCam(3)},
+{caps:['Depois dos dois anos, doces só de vez em quando.'],inDir:'R',draw(t,c){return timeline(t,4,c.w(0,2))},cam:tlCam(4)},
+// 15 · O que fazer
+{caps:['O que fazer:'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});s+=chairBaby(t,{face:'calm'});s+=feedMom(t,'think','chin');
+  s+=PG(t,w(0),540,330,bubble(520,190,TX(0,30,'O que fazer?',80)),{rot:-3});return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,0),c.w(0,2)]}))},
+// 16
+{caps:['comida de verdade, amassada, sem ~liquidificador~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});
+  s+=PG(t,w(0),330,760,card(380,380,G('scale(1.7)',IC.plate())));
+  s+=PG(t,w(3),330,1010,pill('amassada',42));
+  s+=PG(t,w(3)+.15,480,600,check(46));
+  s+=PG(t,w(5),780,760,card(340,340,G('scale(1.6)',IC.blender())));
+  s+=PG(t,w(5)+.15,780,760,bigX(110),{spin:-40,d:.26});return s},
+ cam:tickCam(c=>[[0,330,800,1.2],[c.w(0,5),760,800,1.2,.2]],c=>({shakes:[[c.w(0,5)+.15,14]]}))},
+// 17
+{caps:['O leite materno continua.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:620,y:300,w:300,h:320}});
+  s+=G(`translate(400 ${FY})`,mom({t,pose:'hold',face:'smile',bface:'smile'}));
+  s+=PG(t,w(1),790,640,iconCard(IC.milk(),'leite materno',110,{ls:34}),{bob:.7,bobA:6});
+  s+=PG(t,w(3),900,520,check(44));
+  if(t>=w(3))s+=PG(t,w(3),300,560,IC.heart(),{s:.5,bob:.8})+sparkle(560,520,1,t);return s},
+ cam:tickCam(c=>[[0,520,860,1.08]],c=>({kicks:[c.w(0,1),c.w(0,3)]}))},
+// 18
+{caps:['Recusou? É normal. Ofereça de novo outro dia.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});const turn=t<w(0)?0:t<w(2)?clamp((t-w(0))/.25):1-clamp((t-w(4))/.3);
+  s+=chairBaby(t,{face:'calm',turn});s+=feedMom(t,t>=w(1)?'smile':'calm');
+  s+=PG(t,w(0),900,520,TX(0,0,'?',140,K.CORAL),{rot:12});
+  s+=PG(t,w(2),260,420,pill('é normal',52),{rot:-4});
+  s+=PG(t,w(5),560,440,G('scale(1.2)',IC.cal('↻',K.TEAL)));return s},
+ cam:tickCam(c=>[[0,600,820,1.15],[c.w(0,2),520,760,1.05,.25]],c=>({kicks:[c.w(0,0),c.w(0,5)]}))},
+// 19
+{caps:['E nada de ~ultraprocessados~ até os dois anos.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,clock:{x:900,y:260}});
+  s+=PG(t,w(3),330,800,card(320,320,G('scale(1.5)',IC.snack())));
+  s+=PG(t,w(3)+.08,750,800,card(320,320,G('scale(1.5)',IC.soda())));
+  s+=PG(t,w(3)+.3,540,800,bigX(220),{spin:-45,d:.26});
+  s+=PG(t,w(6),540,1100,pill('até 2 anos',50,K.CORAL,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({shakes:[[c.w(0,3)+.3,24]],kicks:[c.w(0,6)]}))},
+// 20 · Quando falar com o pediatra
+{caps:['Quando falar com o pediatra?'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:110,y:330,w:300,h:340}});
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:'think',bface:'calm'}));
+  s+=PG(t,w(2),790,640,card(320,320,G('scale(1.5)',IC.steth())));
+  s+=PG(t,w(3),930,470,TX(0,0,'?',140,K.CORAL),{rot:10,bob:1});return s},
+ cam:tickCam(c=>[[0,520,860,1.05],[c.w(0,2),660,780,1.12,.25]],c=>({kicks:[c.w(0,2)]}))},
+// 21
+{caps:['Se depois de um alimento novo aparecerem ~manchas~ ou ~coceira~,'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});const sp=clamp((t-w(7))/.6);
+  s+=chairBaby(t,{face:t>=w(7)?'sick':'calm',spots:sp,flush:t>=w(7)});
+  s+=PG(t,w(4),240,560,iconCard(IC.plate(),'alimento novo',95,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(7),240,900,iconCard(IC.spots(),'manchas',90),{bob:.7,bobA:5});
+  s+=PG(t,w(9),960,600,iconCard(IC.itch(),'coceira',90,{is:.8}),{bob:.7,bobA:5});
+  if(t>=w(9))s+=burstArc(CX,760,150,-170,-10,8,t);return s},
+ cam:tickCam(c=>[[0,600,820,1.05],[c.w(0,7),600,800,1.1,.25]],c=>({kicks:[c.w(0,4)],shakes:[[c.w(0,9),12]]}))},
+// 22
+{caps:['~vômitos~ ou ~diarreia~.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=kitchen({t});s+=chairBaby(t,{face:'sick',spots:1,flush:true});
+  s+=PG(t,w(0),250,540,iconCard(IC.vomit(),'vômitos',100,{ring:K.CORAL}),{bob:.7,bobA:5});
+  s+=PG(t,w(2),250,880,iconCard(IC.diaper(),'diarreia',100,{ring:K.CORAL}),{bob:.7,bobA:5});return s},
+ cam:tickCam(c=>[[0,520,840,1.08]],c=>({shakes:[[c.w(0,0),12],[c.w(0,2),12]]}))},
+// 23
+{caps:['Inchaço no rosto ou falta de ar é ~emergência~.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t})+alertTint(t);
+  s+=PG(t,w(0),280,700,iconCard(IC.swollen(),'inchaço no rosto',110,{ring:K.CORAL,ls:34}),{bob:.8,bobA:5});
+  s+=PG(t,w(4),800,700,iconCard(IC.lungs(),'falta de ar',110,{ring:K.CORAL,ls:34,is:.8}),{bob:.8,bobA:5});
+  s+=PG(t,w(7),540,360,G('scale(1.4)',IC.hospital()),{spin:-10});
+  if(t>=w(7))s+=burst(540,360,250,16,t,K.CORAL,40);return s},
+ cam:tickCam(c=>[[0,540,800,1.0],[c.w(0,7),540,600,1.06,.14]],c=>({shakes:[[c.w(0,0),10],[c.w(0,4),10],[c.w(0,7),30]]}))},
+// 24
+{caps:['Na dúvida, consulte o pediatra.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:1000}});
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:t>=w(2)?'smile':'think',bface:'smile'}));
+  s+=PG(t,w(1),560,520,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1});
+  s+=PG(t,w(2),790,640,card(320,320,G('scale(1.5)',IC.steth())));
+  s+=PG(t,w(4),930,500,check(46));
+  if(t>=w(4))s+=sparkle(640,420,1.1,t)+sparkle(950,760,.9,t,2)+PG(t,w(4)+.1,250,560,IC.heart(),{s:.5,bob:.8});
+  return s},
+ cam:tickCam(c=>[[0,480,900,1.05],[c.w(0,2),660,820,1.12,.25]],c=>({kicks:[c.w(0,1),c.w(0,4)]}))},
+// 25 · Final
+{caps:['Envie para uma amiga que tem um bebê em casa,','e siga o Universo Pediatria.'],inDir:'U',hold:2.4,
+ draw(t,c){const w=(p,i)=>c.w(p,i);let s=room({t});
+  s+=PG(t,.05,540,800,card(880,620,''),{d:.3});
+  s+=PG(t,.18,540,640,S(circ(0,0,124),K.TEAL)+S(circ(0,0,104),K.CREAM)+babyHead(0,16,72,'smile',t,{blink:true}));
+  s+=PG(t,.3,540,840,TX(0,0,'Universo Pediatria',70)+TX(0,58,'@universo.pediatria',38,K.GREY));
+  const btn=(x,t0,icon,lab,fill)=>{const tap=t0+.32;const pk=t>=tap?1-.12*Math.sin(clamp((t-tap)/.25)*Math.PI):1;return PG(t,t0,x,1010,G(`scale(${pk.toFixed(3)})`,S(rrp(-120,-54,240,108,54),fill)+G('translate(-62 0) scale(.42)',icon)+TX(26,15,lab,42,K.WHITE)))};
+  s+=btn(400,w(0,0),IC.send(),'Envie',K.TEALD)+btn(680,w(1,1),IC.plus(),'Siga',K.TEAL);
+  if(t>=w(1,3))s+=sparkle(170,560,1.2,t)+sparkle(910,580,1,t,2)+sparkle(860,1180,.9,t,4)+sparkle(220,1160,.8,t,1);
+  s+=PG(t,.4,540,1180,pill('Fontes: SBP e Guia Alimentar para Menores de 2 Anos (Ministério da Saúde)',24));
+  return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,0),c.w(1,1)],push:.008}))},
+];
+start();
+</script></body></html>
