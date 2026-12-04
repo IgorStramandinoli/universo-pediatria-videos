@@ -32,3 +32,39 @@ function highChair(x,fy,baby='',tray=''){let s='';const sy=fy-520;
   s+=baby;
   s+=S(rrp(x-190,sy-70,380,56,24),K.CREAM)+tray;return s}
 if(typeof tickCam==='undefined')var tickCam=(keys,o)=>(t,c)=>camAt(t,keys(c),o?o(c):{});
+Object.assign(IC,{
+  snow(){let s='';for(let i=0;i<3;i++){const a=i*60;s+=Ln(`M0 -60V60M-10 -48L0 -36L10 -48M-10 48L0 36L10 48`,K.SKY,10,`transform="rotate(${a})"`)}return Ln('M0 -60V60',K.INK,1,'opacity="0"')+s+S(circ(0,0,12),K.WHITE)},
+  sun(){let s='';for(let i=0;i<8;i++){const a=i*Math.PI/4;s+=Ln(`M${f1(Math.cos(a)*52)} ${f1(Math.sin(a)*52)}L${f1(Math.cos(a)*72)} ${f1(Math.sin(a)*72)}`,K.SAL,10)}return s+S(circ(0,0,40),K.YEL)},
+  phone(){return S(rrp(-40,-70,80,140,16),K.NAVY)+S(rrp(-32,-56,64,104,8),K.SKY)+F(circ(0,58,5),K.WHITE)},
+  door(open=0){return S(rrp(-70,-130,140,260,8),K.WOOD2)+S(`M-60 -120L${f1(-60+100*(1-open*.6))} ${f1(-120+open*10)}V${f1(120-open*10)}L-60 120Z`,K.WOOD)+F(circ(-60+100*(1-open*.6)-16,0,8),K.YEL)},
+  battery(level=1){const c=level>.5?K.GREEN:level>.2?K.YEL:K.CORAL;return S(rrp(-70,-36,140,72,12),K.WHITE)+S(rrp(70,-14,14,28,4),K.WHITE)+F(rrp(-60,-26,Math.max(4,120*level),52,6),c)},
+  digital(txt='3:00'){return S(rrp(-120,-60,240,120,20),K.NAVY)+TX(0,26,txt,72,K.CORAL)},
+  voiceLow(){return S('M-60 -24H-30L0 -52V52L-30 24H-60Z',K.SKY)+Ln('M20 -16Q34 0 20 16',K.INK,6)},
+  breath(){return S(circ(0,0,56),K.MINT)+Ln('M-30 0Q-15 -18 0 0Q15 18 30 0',K.TEAL,8)},
+  timer(p=0){return S(circ(0,0,70),K.WHITE)+`<path d="M0 0L0 -60A60 60 0 ${p>.5?1:0} 1 ${f1(Math.sin(p*6.283)*60)} ${f1(-Math.cos(p*6.283)*60)}Z" fill="${K.MINT}"/>`+S(rrp(-12,-92,24,18,6),K.GREY)+Ln(`M0 0L${f1(Math.sin(p*6.283)*50)} ${f1(-Math.cos(p*6.283)*50)}`,K.INK,6)},
+  shield(){return S('M0 -96L84 -66Q84 48 0 100Q-84 48 -84 -66Z',K.MINT)},
+  cloud(){return S('M-90 30Q-120 30 -110 0Q-110 -40 -60 -40Q-40 -80 10 -70Q60 -90 80 -40Q120 -40 112 0Q120 30 90 30Z',K.GREY)}
+});
+function nightTint(){return `<rect x="-1200" y="-900" width="3500" height="4100" fill="#0B1222" opacity=".38"/>`}
+function momHead(r=60){return S(circ(0,-r*1.15,r*.5),K.HAIR)+S(circ(0,0,r),K.SKIN)+S(`M${-r*1.05} ${r*.08}Q${-r*1.15} ${-r*1.12} 0 ${-r*1.15}Q${r*1.15} ${-r*1.12} ${r*1.05} ${r*.08}Q${r*.9} ${-r*.5} ${r*.4} ${-r*.6}Q0 ${-r*.4} ${-r*.58} ${-r*.66}Q${-r*.9} ${-r*.4} ${-r*1.05} ${r*.08}Z`,K.HAIR)+F(circ(-r*.35,r*.06,r*.09),K.INK)+F(circ(r*.35,r*.06,r*.09),K.INK)+Ln(`M${-r*.18} ${r*.42}Q0 ${r*.56} ${r*.18} ${r*.42}`,K.INK,4)}
+Object.assign(IC,{
+  towel(){return S(rrp(-70,-60,140,120,14),K.SAL)+Ln('M-70 30H70',K.WHITE,10)+Ln('M-70 44H70',K.SAL2,6)},
+  onesie(){return S('M-40 -60H40L70 -30L50 -10L40 -20V60Q0 70 -40 60V-20L-50 -10L-70 -30Z',K.MINT)+F(ell(0,-58,16,8),K.WHITE)},
+  ruler(lv=0){let s=S(rrp(-30,-110,60,220,8),K.YEL);for(let i=0;i<10;i++)s+=Ln(`M-30 ${-90+i*20}H${i%2?-14:0}`,K.INK,4);return s},
+  mute(){return IC.voiceLow()+Ln('M20 -24L52 24M52 -24L20 24',K.CORAL,9)},
+  neckFloat(){return S(circ(0,0,62),K.YEL)+S(circ(0,0,30),K.CREAM)+Ln('M-62 0H-30M30 0H62',K.SAL,10)},
+  cushion(){return S('M-80 20Q-80 -40 -20 -40Q40 -50 80 -10Q90 40 30 50H-50Q-80 50 -80 20Z',K.PINK)+Ln('M-50 0Q0 -20 50 0',K.WHITE,6)},
+  bucket(){return S('M-56 -40H56L44 70H-44Z',K.TEAL)+S(ell(0,-40,56,14),K.SKY)+Ln('M-56 -40Q0 -110 56 -40',K.INK,6)},
+  basin(){return S('M-90 -10Q-80 50 0 54Q80 50 90 -10Z',K.SAL)+S(ell(0,-10,90,20),K.SKY)},
+  tub(){return S('M-200 -60Q-190 80 0 90Q190 80 200 -60Z',K.WHITE)+S(rrp(-210,-76,420,30,14),K.WHITE)}
+});
+function bathroom(o={}){let s=room(Object.assign({wall:K.SKY,stripe:'rgba(255,255,255,.25)'},o));const fy=o.fy||FY;
+  let g='';for(let y=fy-640;y<fy;y+=80)g+=`M-1200 ${y}H2300`;for(let x=-1200;x<2300;x+=80)g+=`M${x} ${fy-640}V${fy}`;s+=F(`M-1200 ${fy-640}H2300V${fy}H-1200Z`,K.WHITE,'opacity=".55"')+Ln(g,K.STRIPE,3);
+  s+=S(rrp(860,500,180,14,7),K.GREY)+G('translate(950 580) scale(.9)',IC.towel());return s}
+function tubStand(x,fy,baby='',water=.5,t=0){let s='';const ty=fy-430;
+  s+=Ln(`M${x-150} ${fy}L${x-110} ${ty+40}M${x+150} ${fy}L${x+110} ${ty+40}`,K.INK,22)+Ln(`M${x-150} ${fy}L${x-110} ${ty+40}M${x+150} ${fy}L${x+110} ${ty+40}`,K.GREY,12);
+  s+=S(`M${x-200} ${ty-60}Q${x-190} ${ty+80} ${x} ${ty+90}Q${x+190} ${ty+80} ${x+200} ${ty-60}Z`,K.WHITE);
+  s+=baby;
+  const wy=ty+40-water*120;s+=F(`M${x-185} ${wy}Q${x-90} ${f1(wy-10+Math.sin(t*3)*6)} ${x} ${wy}Q${x+90} ${f1(wy+10-Math.sin(t*3)*6)} ${x+185} ${wy}L${x+170} ${ty+60}Q${x} ${ty+86} ${x-170} ${ty+60}Z`,K.SKY,'opacity=".8"');
+  for(let i=0;i<5;i++){const p=(t*.4+i/5)%1;s+=S(circ(x-150+i*70,wy-10-p*60,8+i%3*3),K.WHITE,`opacity="${1-p}" stroke-width="3"`)}
+  s+=S(rrp(x-210,ty-76,420,30,14),K.WHITE);return s}

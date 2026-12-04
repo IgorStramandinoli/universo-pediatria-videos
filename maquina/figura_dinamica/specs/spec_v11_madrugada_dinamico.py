@@ -1,0 +1,7 @@
+PAGE = '/home/claude/dyn/v11_madrugada_dinamico.html'
+OUT = '/home/claude/final/v11_madrugada_novo.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_madrugada.mp3'
+SPEED = 1.18
+MUSIC = 'lullaby'
+COVER_T = 1.6
+SCENES = [[('Seu bebê chora às três da manhã? Entenda!', 0)], [('Ele chora de novo, e você já tentou de tudo.', 0)], [('Aí a sua voz sai tremendo.', 0)], [('E vem a culpa: será que eu estou fazendo algo errado?', 0)], [('Não está. O choro é normal para o bebê.', 0)], [('É o jeito dele de pedir: fome, frio, calor, fralda… ou só colo.', 0)], [('E tem um detalhe que muda tudo.', 0)], [('O bebê ainda não consegue se acalmar sozinho.', 0)], [('Ele se acalma no seu colo, no seu peito, com você.', 0)], [('Por isso, a sua calma faz parte do cuidado.', 0)], [('Voz baixa, respiração lenta, colo.', 0)], [('Mas tem noite em que a paciência acaba. E isso não faz de você uma mãe ruim.', 0)], [('Coloque o bebê no berço, de barriga para cima, sem nada solto.', 0)], [('Saia do quarto, respire, ligue para alguém.', 0)], [('Uns dez a quinze minutos, e ele fica seguro ali.', 0)], [('Nunca sacuda o bebê: pode machucar o cérebro dele.', 0)], [('Mais calma, volte e pegue ele de novo.', 0)], [('Comente aqui o horário da noite em que o seu bebê sempre acorda.', 0)], [('Se o choro não passar ou parecer diferente do normal, consulte o pediatra.', 0)], [('Curta, manda para quem está passando as madrugadas com um bebê, e siga o Universo Pediatria.', 0)]]

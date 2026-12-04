@@ -1,0 +1,7 @@
+PAGE = '/home/claude/dyn/v12_banho_dinamico.html'
+OUT = '/home/claude/final/v12_banho_novo.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_banho.mp3'
+SPEED = 1.18
+MUSIC = 'warm'
+COVER_T = 1.8
+SCENES = [[('Tem um perigo escondido na hora do banho do seu bebê?', 0)], [('Água pronta, bebê na banheira.', 0)], [('Aí você lembra da toalha.', 0)], [('É só um minutinho, ali do lado.', 0)], [('É nesse minutinho que mora o perigo.', 0)], [('A Sociedade Brasileira de Pediatria alerta:', 0)], [('Uma criança pode se afogar em cinco a oito centímetros de água.', 0)], [('Em apenas trinta segundos.', 0)], [('E sem barulho: o bebê não consegue gritar.', 0)], [('Antes, deixe tudo à mão: toalha, fralda e roupa.', 0)], [('Meça a água: trinta e sete a trinta e sete e meio graus.', 0)], [('Água só até a cintura do bebê.', 0)], [('Fique a um braço de distância.', 0)], [('Nunca deixe o bebê sozinho, nem por um instante.', 0)], [('Boia de pescoço e almofada de banho?', 0)], [('Não há evidência a favor: evite.', 0)], [('Balde e bacia com água: fora do alcance.', 0)], [('Se acontecer um acidente, peça ajuda e ligue cento e noventa e dois, o Samu.', 0)], [('Ou cento e noventa e três, os Bombeiros.', 0)], [('Tem algum objeto que você acha perigoso na hora do banho? Comente aqui para ajudar outras mães.', 0)], [('Na dúvida, consulte o pediatra.', 0)], [('Curta, envie este vídeo para uma amiga que tem um bebê em casa, e siga o Universo Pediatria para aprender mais.', 0)]]

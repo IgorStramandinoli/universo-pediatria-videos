@@ -1,0 +1,153 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script>
+// ===== Reel Banho · modelo da Dengue: Estilo Figura Dinâmica com acabamento papel =====
+// Uma frase por cena. Texto = roteiro aprovado, sem mudança.
+function iconCard(icon,label,r=100,o={}){return S(circ(4,8,r),K.INK,'opacity=".16" stroke="none"')+S(circ(0,0,r),K.WHITE)+(o.ring?S(circ(0,0,r-10),'none',`stroke="${o.ring}" stroke-width="8"`):'')+G(`scale(${o.is||.95})`,icon)+(label?G(`translate(0 ${r+46})`,pill(label,o.ls||38)):'')}
+function badge(txt,fill=K.CORAL,size=64){const w=measure(txt,size)+90;return S(rrp(-w/2+6,-52,w,110,30),K.INK,'opacity=".2" stroke="none"')+S(rrp(-w/2,-58,w,110,30),fill)+TX(0,size*.32,txt,size,K.WHITE)}
+function alertTint(t){return `<rect x="-1200" y="-900" width="3500" height="4100" fill="${K.CORAL}" opacity="${(.10+.07*Math.sin(t*9)).toFixed(3)}"/>`}
+const TX0=620;
+function tubBaby(t,o={}){return tubStand(TX0,FY,G(`translate(${TX0} ${FY-370}) scale(.85)`,babySit({t,face:o.face||'smile',arms:o.arms})),o.water??.5,t)}
+function phoneCmt(t,rows){let ph=S(rrp(-290,-450,580,900,70),K.NAVY)+S(rrp(-262,-410,524,830,44),K.WHITE)+F(rrp(-60,-436,120,14,7),K.GREY)+Ln('M-230 -330H230',K.STRIPE,4)+TX(-230,-350,'Comentários',34,K.NAVY,'start');
+  rows.forEach(([icon,t0],i)=>{ph+=PG(t,t0,0,-230+i*170,G('translate(-195 0)',S(circ(0,0,46),K.MINT)+G('translate(0 10) scale(.7)',momHead(46)))+S(rrp(-140,-52,330,104,36),K.CREAM)+G('translate(20 0) scale(.6)',icon))});return ph}
+
+const SC=[
+// 0
+{caps:['Tem um ~perigo~ escondido na hora do banho do seu bebê?'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t);
+  s+=PG(t,w(3),300,560,G('scale(1.1)',S(circ(0,0,150),'none','stroke-width="30"')+Ln('M106 106L190 190',K.INK,30)+F(circ(0,0,136),K.WHITE,'opacity=".25"')+TX(0,46,'?',150,K.CORAL)),{d:.3});
+  s+=PG(t,w(2),860,420,spiky(80,t,'!'),{spin:20});return s},
+ cam:tickCam(c=>[[0,620,1040,1.15],[c.w(0,3),480,760,1.08,.25]],c=>({kicks:[c.w(0,2)]}))},
+// 1
+{caps:['Água pronta, bebê na banheira.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t,{water:clamp((t-.1)/.8)*.5});
+  s+=PG(t,w(1),900,700,check(46));return s},
+ cam:tickCam(c=>[[0,620,1000,1.1]],c=>({kicks:[c.w(0,1),c.w(0,3)]}))},
+// 2
+{caps:['Aí você lembra da ~toalha~.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t);s+=G(`translate(250 ${FY})`,mom({t,pose:'chin',face:'think'}));
+  s+=PG(t,w(4),330,420,thought(260,210,G('scale(1.05)',IC.towel()),-1));if(t>=w(4))s+=burstArc(250,760,120,-160,-20,7,t);return s},
+ cam:tickCam(c=>[[0,460,900,1.0],[c.w(0,4),360,640,1.18,.2]],c=>({kicks:[c.w(0,4)]}))},
+// 3
+{caps:['É só um minutinho, ali do lado.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t);const k=eo((t-w(3))/.9);s+=G(`translate(${f1(lerp(250,-220,k))} ${FY})`,mom({t,pose:'stand',face:'calm'}));
+  s+=PG(t,w(2),300,420,G('scale(1.1)',IC.timer(clamp((t-w(2))/2)*.2))+G('translate(0 110)',pill('1 minutinho',40)));return s},
+ cam:tickCam(c=>[[0,480,900,1.0]],c=>({kicks:[c.w(0,2)]}))},
+// 4
+{caps:['É nesse minutinho que mora o ~perigo~.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t,{face:'calm'});if(t>=w(5)){s+=alertTint(t)+burst(TX0,820,190,14,t,K.CORAL,40)}
+  s+=PG(t,w(5),860,420,spiky(110,t),{spin:20});s+=PG(t,w(1),260,500,G('scale(.9)',IC.timer(.25)));return s},
+ cam:tickCam(c=>[[0,620,980,1.15],[c.w(0,5),620,880,1.3,.12]],c=>({shakes:[[c.w(0,5),28]]}))},
+// 5
+{caps:['A Sociedade Brasileira de Pediatria alerta:'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,w(1),540,760,card(760,420,TX(0,-40,'SBP',140,K.TEALD)+TX(0,60,'Sociedade Brasileira de Pediatria',36)));
+  s+=PG(t,w(5),540,480,badge('ALERTA'),{spin:-8});return s},
+ cam:tickCam(c=>[[0,540,720,1.0]],c=>({kicks:[c.w(0,1)],shakes:[[c.w(0,5),16]]}))},
+// 6
+{caps:['Uma criança pode se afogar em cinco a oito centímetros de água.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubStand(TX0,FY,'',.18,t);
+  s+=PG(t,w(6),300,820,G('scale(1.6)',IC.ruler())+G('translate(90 30)',pill('5 a 8 cm',44,K.CORAL,K.WHITE)));
+  if(t>=w(6)){const k=clamp((t-w(6))/.6);s+=Ln(`M380 ${f1(lerp(1000,920,k))}H${TX0+170}`,K.CORAL,8,'stroke-dasharray="18 12"')}
+  s+=PG(t,w(4),860,520,spiky(80,t,'!'),{spin:20});return s},
+ cam:tickCam(c=>[[0,560,900,1.05],[c.w(0,6),480,900,1.2,.2]],c=>({shakes:[[c.w(0,4),12]]}))},
+// 7
+{caps:['Em apenas trinta segundos.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});const p=clamp((t-w(2))/1.4)*.5;
+  s+=PG(t,w(2),540,720,G('scale(2.2)',IC.timer(p))+G('translate(0 230)',pill('30 segundos',56,K.CORAL,K.WHITE)));return s},
+ cam:tickCam(c=>[[0,540,800,1.0]],c=>({shakes:[[c.w(0,2),14]]}))},
+// 8
+{caps:['E sem barulho: o bebê não consegue gritar.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t,{face:'shock'});
+  s+=PG(t,w(2),280,540,iconCard(IC.mute(),'sem barulho',110,{ring:K.CORAL,ls:36}),{bob:.7,bobA:6});
+  s+=PG(t,w(7),860,520,bubble(200,150,G('scale(.7)',IC.mute())),{rot:6});return s},
+ cam:tickCam(c=>[[0,560,880,1.05],[c.w(0,7),640,800,1.2,.2]],c=>({kicks:[c.w(0,2),c.w(0,7)]}))},
+// 9
+{caps:['Antes, deixe tudo à mão: toalha, fralda e roupa.'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});
+  s+=PG(t,w(5),230,760,iconCard(IC.towel(),'toalha',100),{bob:.7,bobA:5});
+  s+=PG(t,w(6),540,620,iconCard(IC.diaper(),'fralda',100),{bob:.7,bobA:5});
+  s+=PG(t,w(8),850,760,iconCard(IC.onesie(),'roupa',100),{bob:.7,bobA:5});
+  s+=PG(t,w(8)+.2,540,940,check(52));return s},
+ cam:tickCam(c=>[[0,540,800,1.0]],c=>({kicks:[c.w(0,5),c.w(0,6),c.w(0,8)]}))},
+// 10
+{caps:['Meça a água: trinta e sete a trinta e sete e meio graus.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubStand(TX0,FY,'',.5,t);
+  s+=PG(t,w(1),TX0,700,G('rotate(18) scale(1.4)',IC.thermo(.55,K.SAL)));
+  s+=PG(t,w(3),300,520,pill('37 a 37,5 °C',62,K.TEAL,K.WHITE),{rot:-4});return s},
+ cam:tickCam(c=>[[0,560,880,1.05]],c=>({kicks:[c.w(0,1),c.w(0,3)]}))},
+// 11
+{caps:['Água só até a cintura do bebê.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t,{water:.45});
+  s+=PG(t,w(4),TX0+260,FY-500,Ln('M0 0H-90',K.CORAL,8)+pill('cintura',40,K.CORAL,K.WHITE));s+=PG(t,w(4)+.15,TX0+260,FY-620,check(40));return s},
+ cam:tickCam(c=>[[0,640,1000,1.2]],c=>({kicks:[c.w(0,4)]}))},
+// 12
+{caps:['Fique a um braço de distância.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});s+=tubBaby(t);s+=G(`translate(260 ${FY})`,mom({t,pose:'point',face:'smile'}));
+  s+=PG(t,w(3),330,560,pill('1 braço',48,K.TEAL,K.WHITE));s+=PG(t,w(5),480,480,check(40));return s},
+ cam:tickCam(c=>[[0,480,900,1.0]],c=>({kicks:[c.w(0,3),c.w(0,5)]}))},
+// 13
+{caps:['~Nunca~ deixe o bebê sozinho, nem por um instante.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t})+alertTint(t);s+=tubBaby(t,{face:'calm'});
+  s+=PG(t,w(0),540,420,badge('NUNCA SOZINHO'),{spin:-10,d:.26});if(t>=w(0))s+=burst(540,420,300,16,t,K.CORAL,40);return s},
+ cam:tickCam(c=>[[0,560,800,1.05]],c=>({shakes:[[c.w(0,0),28]]}))},
+// 14
+{caps:['Boia de pescoço e almofada de banho?'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});
+  s+=PG(t,w(0),300,760,iconCard(IC.neckFloat(),'boia de pescoço',110,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(4),800,760,iconCard(IC.cushion(),'almofada de banho',110,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(5),550,520,TX(0,0,'?',160,K.CORAL),{bob:1});return s},
+ cam:tickCam(c=>[[0,540,780,1.0]],c=>({kicks:[c.w(0,0),c.w(0,4)]}))},
+// 15
+{caps:['Não há evidência a favor: ~evite~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});
+  s+=G('translate(300 760)',iconCard(IC.neckFloat(),'boia de pescoço',110,{ls:34}))+G('translate(800 760)',iconCard(IC.cushion(),'almofada de banho',110,{ls:34}));
+  s+=PG(t,w(5),550,760,bigX(260),{spin:-40,d:.26});s+=PG(t,w(5)+.1,550,470,pill('evite',60,K.CORAL,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,780,1.0]],c=>({shakes:[[c.w(0,5),26]]}))},
+// 16
+{caps:['Balde e bacia com água: fora do alcance.'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});const up=t<w(5)?0:eo((t-w(5))/.5);
+  s+=PG(t,w(0),300,f1(1250-up*500),G('scale(1.3)',IC.bucket()));s+=PG(t,w(2),780,f1(1300-up*500),G('scale(1.2)',IC.basin()));
+  if(t>=w(5))s+=S(rrp(160,f1(1340-up*500),760,24,10),K.WOOD2)+PG(t,w(6),540,f1(1500-up*500),pill('fora do alcance',46,K.TEAL,K.WHITE));
+  s+=G(`translate(540 ${FY}) scale(.7)`,babySit({t,face:'calm'}));return s},
+ cam:tickCam(c=>[[0,540,960,1.0]],c=>({kicks:[c.w(0,0),c.w(0,2),c.w(0,5)]}))},
+// 17
+{caps:['Se acontecer um acidente, peça ajuda e ligue cento e noventa e dois, o Samu.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t})+alertTint(t);
+  s+=PG(t,w(5),300,700,iconCard(IC.phone(),'peça ajuda',110,{ring:K.CORAL}),{bob:.8,bobA:5});
+  s+=PG(t,w(8),720,620,badge('192 · SAMU'),{spin:-8});if(t>=w(8))s+=burst(720,620,260,14,t,K.CORAL,36);return s},
+ cam:tickCam(c=>[[0,540,760,1.0],[c.w(0,8),640,700,1.1,.15]],c=>({shakes:[[c.w(0,8),24]]}))},
+// 18
+{caps:['Ou cento e noventa e três, os Bombeiros.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t})+alertTint(t);
+  s+=G('translate(720 520) scale(.8)',badge('192 · SAMU'));s+=PG(t,w(1),540,820,badge('193 · BOMBEIROS',K.RED),{spin:8});return s},
+ cam:tickCam(c=>[[0,540,700,1.0]],c=>({shakes:[[c.w(0,1),20]]}))},
+// 19
+{caps:['Tem algum objeto que você acha perigoso na hora do banho? Comente aqui para ajudar outras mães.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=bathroom({t});
+  s+=PG(t,.05,540,820,phoneCmt(t,[[IC.neckFloat(),w(12)],[IC.bucket(),w(13)+.1],[IC.cushion(),w(15)]]),{d:.3});
+  s+=PG(t,w(5),860,330,TX(0,0,'?',130,K.CORAL),{rot:10,bob:1});return s},
+ cam:tickCam(c=>[[0,540,800,1.0],[c.w(0,12),540,760,1.1,.25]],c=>({kicks:[c.w(0,12),c.w(0,13)]}))},
+// 20
+{caps:['Na dúvida, consulte o pediatra.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:1000}});
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:t>=w(2)?'smile':'think',bface:'smile'}));
+  s+=PG(t,w(1),560,520,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1});s+=PG(t,w(2),790,640,card(320,320,G('scale(1.5)',IC.steth())));s+=PG(t,w(4),930,500,check(46));
+  if(t>=w(4))s+=sparkle(640,420,1.1,t)+sparkle(950,760,.9,t,2);return s},
+ cam:tickCam(c=>[[0,480,900,1.05],[c.w(0,2),660,820,1.12,.25]],c=>({kicks:[c.w(0,1),c.w(0,4)]}))},
+// 21 · Final
+{caps:['Curta, envie este vídeo para uma amiga que tem um bebê em casa, e siga o Universo Pediatria para aprender mais.'],inDir:'U',hold:2.2,
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,.05,540,800,card(880,620,''),{d:.3});
+  s+=PG(t,.18,540,640,S(circ(0,0,124),K.TEAL)+S(circ(0,0,104),K.CREAM)+babyHead(0,16,72,'smile',t,{blink:true}));
+  s+=PG(t,.3,540,840,TX(0,0,'Universo Pediatria',70)+TX(0,58,'@universo.pediatria',38,K.GREY));
+  const btn=(x,t0,icon,lab,fill)=>{const tap=t0+.32;const pk=t>=tap?1-.12*Math.sin(clamp((t-tap)/.25)*Math.PI):1;return PG(t,t0,x,1010,G(`scale(${pk.toFixed(3)})`,S(rrp(-120,-54,240,108,54),fill)+G('translate(-62 0) scale(.42)',icon)+TX(26,15,lab,42,K.WHITE)))};
+  s+=btn(290,w(0),IC.heart(K.WHITE),'Curta',K.CORAL)+btn(540,w(1),IC.send(),'Envie',K.TEALD)+btn(790,w(14),IC.plus(),'Siga',K.TEAL);
+  if(t>=w(16))s+=sparkle(170,560,1.2,t)+sparkle(910,580,1,t,2)+sparkle(860,1180,.9,t,4)+sparkle(220,1160,.8,t,1);
+  s+=PG(t,.4,540,1180,pill('Fonte: Sociedade Brasileira de Pediatria',28));return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,0),c.w(0,1),c.w(0,14)],push:.008}))},
+];
+start();
+</script></body></html>
