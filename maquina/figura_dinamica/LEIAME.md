@@ -1,0 +1,24 @@
+# Estilo Figura Dinâmica
+
+Nome dado pelo Igor em 04/12/2026. Aprovado no Reel da Dengue (`v13_dengue_dinamico.html`).
+Referência de ritmo e acabamento: Reels de @conscious.parent.lessons. Os personagens são os nossos (a mãe de coque e o Tutu).
+
+É um motor próprio (`motor_dinamico.js`), não uma camada sobre o papel: o ritmo e a câmera fazem parte do estilo.
+
+## Como é
+- Ilustração vetorial chapada com contorno escuro, fundo creme com listras verticais, chão de madeira; paleta teal, salmão, rosa, creme e azul-marinho.
+- Uma frase do roteiro por cena: corte a cada 2–4 s, com chicote desfocado (`inDir`: R, L, U, D ou Z de zoom) e flash curto no corte.
+- Legenda karaokê: 2–3 palavras por vez numa pílula branca; a palavra falada acende numa caixinha salmão. Palavras entre `~til~` ficam em coral (alerta).
+- Câmera viva: empurra devagar o tempo todo, dá punch-in no que está sendo falado (`keys`), treme nos alertas (`shakes`) e dá um soquinho de zoom em cada coisa que entra (`kicks`).
+- Tudo que entra pula com overshoot (`PG`), com balões de "?" e "!!!", linhas de ênfase (`burst`), brilhos (`sparkle`) e personagens que balançam.
+- Som: whoosh nos cortes, pop em cada coisa que entra, "tum" nas tremidas, gerados automaticamente a partir da página.
+- Fala rápida: pausas de 0,12 s entre as frases e voz acelerada (`SPEED = 1.12`, vale também para a voz da Lívia).
+
+## Como fazer um vídeo novo
+1. `bash maquina/setup.sh` (copia esta pasta para `/home/claude/dyn`).
+2. Copie `v13_dengue_dinamico.html` para `/home/claude/dyn/<slug>_figura.html` e troque o array `SC`: uma cena por frase, com `caps` (a frase exata do roteiro), `draw(t,c)` e `cam`. `c.w(0,i)` é o instante da palavra `i` da frase, para sincronizar o que entra com o que é falado.
+3. Fotos de conferência: `python3 shoot.py <página> /tmp/folha.jpg 0:1.5 3:2.0 ...` (cena:segundo).
+4. Spec em `specs/` (veja `spec_v13_dengue_dinamico.py`): `SCENES` = uma frase por cena, `VOICE_FILE` com o MP3 da Lívia (frases separadas por ~1 s de pausa), `SPEED`, `MUSIC`, `COVER_T`.
+5. `python3 narrate_dyn.py specs/spec_<slug>.py` (usa `film_narr.py`, `music.py` e `capa.py` de `/home/claude/audio`). Sem `VOICE_FILE`, sai uma prévia com voz sintética.
+
+Peças prontas no motor: `mom` (poses stand, relief, shock, chin, hold, point, wave; `sit:true` na poltrona), `babySit`, `babyLie`, `bundle`, `room`, `crib`, `armchair`, ícones em `IC` (termômetro, mosquito, vírus, gota, vômito, fralda, manchas, tubo de exame, copo, remédio, calendário, posto, PS, sono, barriga, pulmões, coração, estetoscópio etc.), `card`, `pill`, `bubble`, `thought`, `spiky`, `check`, `cross`, `bigX`.
