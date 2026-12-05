@@ -1,0 +1,153 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script>
+// ===== Reel Cólica · modelo da Dengue: Estilo Figura Dinâmica com acabamento papel =====
+// Uma frase por cena. Texto = roteiro aprovado, sem mudança.
+function iconCard(icon,label,r=100,o={}){return S(circ(4,8,r),K.INK,'opacity=".16" stroke="none"')+S(circ(0,0,r),K.WHITE)+(o.ring?S(circ(0,0,r-10),'none',`stroke="${o.ring}" stroke-width="8"`):'')+G(`scale(${o.is||.95})`,icon)+(label?G(`translate(0 ${r+46})`,pill(label,o.ls||38)):'')}
+function badge(txt,fill=K.CORAL,size=64){const w=measure(txt,size)+90;return S(rrp(-w/2+6,-52,w,110,30),K.INK,'opacity=".2" stroke="none"')+S(rrp(-w/2,-58,w,110,30),fill)+TX(0,size*.32,txt,size,K.WHITE)}
+function alertTint(t){return `<rect x="-1200" y="-900" width="3500" height="4100" fill="${K.CORAL}" opacity="${(.10+.07*Math.sin(t*9)).toFixed(3)}"/>`}
+function dusk(t,o={}){return room(Object.assign({window:{x:110,y:330,w:300,h:340,night:true},t},o))+`<rect x="-1200" y="-900" width="3500" height="4100" fill="#0B1222" opacity=".2"/>`}
+const IC3={dropper(){return S(rrp(-30,-20,60,100,14),K.SAL)+S(rrp(-20,-70,40,54,10),K.CORAL)+Ln('M0 80V110',K.INK,8)+F('M0 116q10 14 0 22q-10 -8 0 -22Z',K.SKY)},
+  scale(){return S(rrp(-90,-10,180,70,16),K.WHITE)+S(circ(0,24,24),K.CREAM)+Ln('M0 24L12 12',K.CORAL,5)+S('M-80 -10Q0 -60 80 -10Z',K.MINT)},
+  dad(r=50){return S(circ(0,0,r),K.SKIN)+S(`M${-r} ${-r*.1}Q${-r*.9} ${-r*1.1} 0 ${-r*1.05}Q${r*.9} ${-r*1.1} ${r} ${-r*.1}Q${r*.5} ${-r*.6} 0 ${-r*.55}Q${-r*.5} ${-r*.6} ${-r} ${-r*.1}Z`,K.HAIR2)+F(circ(-r*.35,r*.06,r*.09),K.INK)+F(circ(r*.35,r*.06,r*.09),K.INK)+Ln(`M${-r*.18} ${r*.42}Q0 ${r*.56} ${r*.18} ${r*.42}`,K.INK,4)}};
+// gráfico do choro: sobe nas primeiras semanas, pico ~6 semanas, cai até 3–4 meses
+function cryChart(t,stage,t0){let s=room({t,clock:{x:900,y:260}});s+=PG(t,.04,540,880,card(980,700,''),{d:.3});
+  const x0=120,x1=960,yb=1120,yt=640;s+=Ln(`M${x0} ${yb}H${x1}M${x0} ${yb}V${yt-20}`,K.INK,6);
+  const f=u=>{const w=u*16;return w<6?yb-(yb-yt)*Math.pow(w/6,1.3):yb-(yb-yt)*Math.max(.12,1-(w-6)/9)};
+  const lim=[0,6/16,6/16+.08,14/16][stage];const kk=stage===0?0:clamp((t-t0)/.7);const lo=stage>1?[0,6/16,6/16,6/16][stage-1]:0;const up=lerp(lo,lim,kk);
+  if(stage>=1){const pts=[];for(let i=0;i<=80;i++){const u=i/80*up;pts.push(`${f1(x0+u*(x1-x0))} ${f1(f(u))}`)}s+=Ln('M'+pts.join('L'),K.INK,20)+Ln('M'+pts.join('L'),K.CORAL,10)}
+  s+=TX(x0+10,yb+60,'nascimento',34,K.INK,'start');
+  if(stage>=2){const px=x0+6/16*(x1-x0);s+=PG(t,stage===2?t0:-9,px,yt-60,pill('pico · 6 semanas',40,K.CORAL,K.WHITE))+Ln(`M${f1(px)} ${yt}V${yb}`,K.CORAL,4,'stroke-dasharray="12 10"')}
+  if(stage>=3){const px=x0+14/16*(x1-x0);s+=PG(t,t0,px-40,f(14/16)-90,pill('3 a 4 meses',40,K.TEAL,K.WHITE))+PG(t,t0+.4,px+40,f(14/16)-180,check(36))}
+  return s}
+
+const SC=[
+// 0
+{caps:['Todo dia, no mesmo horário, ele chora e nada acalma.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=dusk(t,{clock:{x:880,y:300}});s+=G(`translate(540 ${FY})`,mom({t,pose:'hold',face:'worry',bface:'cry'}));
+  s+=PG(t,w(3),860,320,iconCard(S(circ(0,0,62),K.WHITE)+Ln('M0 0V-40M0 0L28 12',K.INK,8),'mesmo horário',90,{ls:34}),{spin:-6});s+=PG(t,w(2),220,520,G('scale(1.1)',IC.cal('↻',K.SAL)));
+  if(t>=w(6))s+=burstArc(540,690,130,-160,-20,8,t);s+=PG(t,w(8),820,640,cross(36));return s},
+ cam:tickCam(c=>[[0,540,840,1.12],[c.w(0,3),640,640,1.08,.2],[c.w(0,6),540,800,1.15,.2]],c=>({kicks:[c.w(0,8)]}))},
+// 1
+{caps:['É cólica?'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=dusk(t);s+=G(`translate(540 ${FY+100}) scale(1.15)`,babySit({t,face:'cry'}));
+  s+=PG(t,w(1),540,520,iconCard(IC.belly(),'',120),{bob:.7,bobA:6});s+=PG(t,w(1)+.1,760,400,TX(0,0,'?',170,K.CORAL),{rot:12});return s},
+ cam:tickCam(c=>[[0,540,900,1.05]],c=>({shakes:[[c.w(0,1),14]]}))},
+// 2-4 · gráfico
+{caps:['O choro do bebê aumenta nas primeiras semanas,'],inDir:'L',draw(t,c){return cryChart(t,1,c.w(0,3))},cam:tickCam(c=>[[0,540,880,1.0],[c.w(0,3),400,900,1.15,.3]])},
+{caps:['tem pico por volta de seis semanas,'],inDir:'R',draw(t,c){return cryChart(t,2,c.w(0,1))},cam:tickCam(c=>[[0,440,820,1.15]],c=>({kicks:[c.w(0,1)]}))},
+{caps:['e costuma passar até os três ou quatro meses.'],inDir:'R',draw(t,c){return cryChart(t,3,c.w(0,2))},cam:tickCam(c=>[[0,540,880,1.0]],c=>({kicks:[c.w(0,2)]}))},
+// 5
+{caps:['A regra dos três:'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});s+=PG(t,w(1),540,760,badge('REGRA DOS 3',K.TEAL,80),{spin:-8});
+  s+=sparkle(250,600,1.2,t)+sparkle(860,900,1,t,2);return s},
+ cam:tickCam(c=>[[0,540,800,1.0]],c=>({kicks:[c.w(0,1),c.w(0,3)]}))},
+// 6
+{caps:['três horas de choro por dia,'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});s+=PG(t,w(0),540,700,G('scale(2)',IC.timer(.25))+G('translate(0 200)',pill('3 horas por dia',52,K.CORAL,K.WHITE)));return s},
+ cam:tickCam(c=>[[0,540,780,1.0]],c=>({kicks:[c.w(0,0)]}))},
+// 7
+{caps:['três dias na semana,'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});const D=['S','T','Q','Q','S','S','D'];
+  D.forEach((d,i)=>{const hi=[1,3,5].includes(i)&&t>=w(0)+i*.06;s+=PG(t,.05+i*.05,138+i*134,760,S(rrp(-58,-58,116,116,20),hi?K.SAL:K.WHITE)+TX(0,20,d,52))});
+  s+=PG(t,w(1),540,560,pill('3 dias na semana',52,K.CORAL,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,760,1.0]],c=>({kicks:[c.w(0,0)]}))},
+// 8
+{caps:['por três semanas.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});[0,1,2].forEach(i=>{s+=PG(t,w(1)+i*.1,280+i*260,760,G('scale(1.3)',IC.cal(String(i+1),K.SAL)))});
+  s+=PG(t,w(2),540,1000,pill('por 3 semanas',52,K.CORAL,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,840,1.0]],c=>({kicks:[c.w(0,1),c.w(0,2)]}))},
+// 9
+{caps:['Mas nem todo choro forte é cólica: o pediatra precisa avaliar.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:1000}});
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:'think',bface:'cry'}));
+  s+=PG(t,w(1),600,460,TX(0,0,'?',160,K.CORAL),{rot:10,bob:1});
+  s+=PG(t,w(8),790,640,card(320,320,G('scale(1.5)',IC.steth())));s+=PG(t,w(10),930,500,check(46));return s},
+ cam:tickCam(c=>[[0,480,900,1.05],[c.w(0,8),660,820,1.12,.25]],c=>({shakes:[[c.w(0,1),12]],kicks:[c.w(0,10)]}))},
+// 10
+{caps:['O que ajuda:'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=dusk(t);s+=G(`translate(540 ${FY})`,mom({t,pose:'hold',face:'think',bface:'calm'}));
+  s+=PG(t,w(0),560,330,bubble(480,180,TX(0,28,'O que ajuda?',76)),{rot:-3});return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({kicks:[c.w(0,0),c.w(0,2)]}))},
+// 11
+{caps:['descarte o básico: fome, fralda, frio ou calor.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  [[IC.bottle(),'fome',230,560,3],[IC.diaper(),'fralda',850,560,4],[IC.snow(),'frio',230,960,5],[IC.sun(),'calor',850,960,7]].forEach(([g,l,x,y,i])=>{s+=PG(t,w(i),x,y,iconCard(g,l,95,{is:.85}),{bob:.7,bobA:5})+PG(t,w(i)+.15,x+66,y-66,check(28))});
+  s+=PG(t,w(1),540,760,pill('o básico',50,K.TEAL,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,760,1.0]],c=>({kicks:[c.w(0,3),c.w(0,4),c.w(0,5),c.w(0,7)]}))},
+// 12
+{caps:['Colo, balanço suave e ambiente calmo.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=dusk(t);const sw=t>=w(1)?Math.sin(t*2.2)*5:0;
+  s+=G(`rotate(${sw.toFixed(2)} 540 ${FY})`,G(`translate(540 ${FY})`,mom({t,pose:'hold',face:'smile',bface:t>=w(3)?'sleep':'calm'})));
+  s+=PG(t,w(0),260,560,IC.heart(K.PINK),{s:.6,bob:.8});if(t>=w(1))s+=Ln(`M380 1200Q540 ${f1(1260+sw*4)} 700 1200`,K.WHITE,6,'opacity=".6"');
+  s+=PG(t,w(4),840,480,G('scale(.9)',IC.voiceLow()));if(t>=w(4))s+=sparkle(820,700,1,t)+sparkle(240,820,.9,t,2);return s},
+ cam:tickCam(c=>[[0,540,860,1.05]],c=>({kicks:[c.w(0,0),c.w(0,4)]}))},
+// 13
+{caps:['Gotinhas ou dieta nova, só com orientação do pediatra.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,w(0),260,700,iconCard(IC3.dropper(),'gotinhas',110,{is:.85}),{bob:.7,bobA:5});
+  s+=PG(t,w(2),820,700,iconCard(IC.plate(),'dieta nova',110,{is:.85}),{bob:.7,bobA:5});
+  s+=PG(t,w(7),540,1000,card(300,260,G('scale(1.2)',IC.steth())));s+=PG(t,w(7)+.2,660,900,check(40));
+  s+=PG(t,w(4),540,500,pill('só com orientação',48,K.CORAL,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,760,1.0],[c.w(0,7),540,880,1.08,.25]],c=>({kicks:[c.w(0,0),c.w(0,2),c.w(0,7)]}))},
+// 14
+{caps:['E se você estiver no limite, ~nunca sacuda~ o bebê. Deixe ele seguro no berço e respire.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);const part=t>=w(10);let s=dusk(t);
+  if(!part){s+=PG(t,w(5),280,500,G('scale(1.4)',IC.battery(.08))+G('translate(0 80)',pill('no limite',40)));
+    s+=PG(t,w(6),600,820,G('rotate(-4)',S(rrp(-330,-90,660,180,24),K.CORAL)+TX(0,30,'NUNCA SACUDA',86,K.WHITE)),{spin:-20,d:.26});if(t>=w(6))s+=burst(600,820,370,18,t,K.CORAL,40)}
+  else{s+=crib(540,FY,G('translate(570 1300)',babyLie({t,face:'calm'})))+PG(t,w(13),860,900,check(40))+PG(t,w(16),260,560,iconCard(G(`scale(${(1+.18*Math.sin(t*2.4)).toFixed(3)})`,IC.breath()),'respire',100),{bob:.6,bobA:5})}
+  return s},
+ cam:tickCam(c=>[[0,540,760,1.0],[c.w(0,10),540,980,1.08,.01]],c=>({shakes:[[c.w(0,6),30]],kicks:[c.w(0,10)]}))},
+// 15
+{caps:['Procure o pediatra se, além do choro, ele tiver ~febre~,'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t})+alertTint(t);s+=G(`translate(540 ${FY+80}) scale(1.1)`,babySit({t,face:'sick',flush:true,sweat:true}));
+  s+=PG(t,w(8),820,560,iconCard(IC.thermo(.95),'febre',110,{ring:K.CORAL}),{bob:.8,bobA:5});s+=PG(t,w(1),250,520,G('scale(1.1)',IC.steth()));return s},
+ cam:tickCam(c=>[[0,540,860,1.05]],c=>({shakes:[[c.w(0,8),14]]}))},
+// 16
+{caps:['~vômitos~ ou ~sangue nas fezes~,'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t})+alertTint(t);
+  s+=PG(t,w(0),280,720,iconCard(IC.vomit(),'vômitos',110,{ring:K.CORAL}),{bob:.8,bobA:5});
+  s+=PG(t,w(2),800,720,iconCard(IC.diaper()+G('translate(0 -10) scale(.35)',IC.drop(K.RED)),'sangue nas fezes',110,{ring:K.CORAL,ls:34}),{bob:.8,bobA:5});return s},
+ cam:tickCam(c=>[[0,540,780,1.0]],c=>({shakes:[[c.w(0,0),12],[c.w(0,2),14]]}))},
+// 17
+{caps:['ou recusar mamar e não ganhar peso.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t})+alertTint(t);
+  s+=PG(t,w(1),280,720,iconCard(IC.bottle()+G('translate(48 52)',cross(28)),'recusar mamar',110,{ring:K.CORAL,ls:34}),{bob:.8,bobA:5});
+  s+=PG(t,w(5),800,720,iconCard(IC3.scale(),'não ganhar peso',110,{ring:K.CORAL,ls:34,is:.85}),{bob:.8,bobA:5});return s},
+ cam:tickCam(c=>[[0,540,780,1.0]],c=>({shakes:[[c.w(0,1),12],[c.w(0,5),12]]}))},
+// 18
+{caps:['E cuide de quem cuida.'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:620,y:300,w:300,h:320}});s+=G(`translate(420 ${FY})`,mom({t,pose:'relief',face:'relief'}));
+  s+=PG(t,w(1),760,620,iconCard(IC.heart(K.PINK),'quem cuida',120,{is:1.2}),{bob:.8,bobA:6});if(t>=w(1))s+=sparkle(300,520,1.1,t)+sparkle(880,860,1,t,2);return s},
+ cam:tickCam(c=>[[0,540,860,1.05]],c=>({kicks:[c.w(0,1)]}))},
+// 19
+{caps:['Cólica cansa a família inteira. Reveze e peça ajuda.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,w(3),540,520,pill('a família inteira',50,K.CORAL,K.WHITE));
+  s+=PG(t,w(5),280,820,iconCard(G('translate(0 16) scale(1.1)',momHead(50)),'',110));s+=PG(t,w(5)+.1,800,820,iconCard(G('translate(0 10) scale(1.1)',IC3.dad(50)),'',110));
+  if(t>=w(5)){const k=(t-w(5))*1.4%1;s+=Ln('M400 780Q540 700 680 780',K.TEAL,10)+Ln('M680 860Q540 940 400 860',K.TEAL,10)+G(`translate(${f1(lerp(400,680,k))} ${f1(780-Math.sin(k*Math.PI)*80)}) scale(.5)`,bundle({t}))}
+  s+=PG(t,w(7),540,1060,iconCard(IC.phone(),'peça ajuda',90));return s},
+ cam:tickCam(c=>[[0,540,800,1.0]],c=>({kicks:[c.w(0,5),c.w(0,7)]}))},
+// 20
+{caps:['Na dúvida, consulte o pediatra.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:1000}});
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:t>=w(2)?'smile':'think',bface:'smile'}));
+  s+=PG(t,w(1),560,520,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1});s+=PG(t,w(2),790,640,card(320,320,G('scale(1.5)',IC.steth())));s+=PG(t,w(4),930,500,check(46));
+  if(t>=w(4))s+=sparkle(640,420,1.1,t)+sparkle(950,760,.9,t,2);return s},
+ cam:tickCam(c=>[[0,480,900,1.05],[c.w(0,2),660,820,1.12,.25]],c=>({kicks:[c.w(0,1),c.w(0,4)]}))},
+// 21 · Final
+{caps:['Envie para uma amiga que tem um bebê em casa,','e siga o Universo Pediatria.'],inDir:'U',hold:2.4,
+ draw(t,c){const w=(p,i)=>c.w(p,i);let s=room({t});
+  s+=PG(t,.05,540,800,card(880,620,''),{d:.3});
+  s+=PG(t,.18,540,640,S(circ(0,0,124),K.TEAL)+S(circ(0,0,104),K.CREAM)+babyHead(0,16,72,'smile',t,{blink:true}));
+  s+=PG(t,.3,540,840,TX(0,0,'Universo Pediatria',70)+TX(0,58,'@universo.pediatria',38,K.GREY));
+  const btn=(x,t0,icon,lab,fill)=>{const tap=t0+.32;const pk=t>=tap?1-.12*Math.sin(clamp((t-tap)/.25)*Math.PI):1;return PG(t,t0,x,1010,G(`scale(${pk.toFixed(3)})`,S(rrp(-120,-54,240,108,54),fill)+G('translate(-62 0) scale(.42)',icon)+TX(26,15,lab,42,K.WHITE)))};
+  s+=btn(400,w(0,0),IC.send(),'Envie',K.TEALD)+btn(680,w(1,1),IC.plus(),'Siga',K.TEAL);
+  if(t>=w(1,3))s+=sparkle(170,560,1.2,t)+sparkle(910,580,1,t,2)+sparkle(860,1180,.9,t,4)+sparkle(220,1160,.8,t,1);
+  s+=PG(t,.4,540,1180,pill('Fonte: Sociedade Brasileira de Pediatria',28));return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,0),c.w(1,1)],push:.008}))},
+];
+start();
+</script></body></html>

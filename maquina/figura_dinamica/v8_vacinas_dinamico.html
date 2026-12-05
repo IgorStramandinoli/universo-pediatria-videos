@@ -1,0 +1,136 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script>
+// ===== Reel Vacinas · modelo da Dengue: Estilo Figura Dinâmica com acabamento papel =====
+// Uma frase por cena. Texto = roteiro aprovado, sem mudança.
+function iconCard(icon,label,r=100,o={}){return S(circ(4,8,r),K.INK,'opacity=".16" stroke="none"')+S(circ(0,0,r),K.WHITE)+(o.ring?S(circ(0,0,r-10),'none',`stroke="${o.ring}" stroke-width="8"`):'')+G(`scale(${o.is||.95})`,icon)+(label?G(`translate(0 ${r+46})`,pill(label,o.ls||38)):'')}
+function badge(txt,fill=K.CORAL,size=64){const w=measure(txt,size)+90;return S(rrp(-w/2+6,-52,w,110,30),K.INK,'opacity=".2" stroke="none"')+S(rrp(-w/2,-58,w,110,30),fill)+TX(0,size*.32,txt,size,K.WHITE)}
+const IV={syringe(){return G('rotate(-35)',S(rrp(-20,-80,40,120,8),K.WHITE)+F(rrp(-14,-40,28,74,4),K.SKY)+S(rrp(-30,-92,60,14,6),K.GREY)+Ln('M0 -92V-120',K.INK,8)+S(rrp(-22,-128,44,12,5),K.GREY)+Ln('M0 40V84',K.INK,4))},
+  drop(){return S(rrp(-26,-40,52,90,14),K.MINT)+S(rrp(-18,-74,36,38,10),K.SAL)+F('M0 72q10 14 0 22q-10 -8 0 -22Z',K.PINK)},
+  medal(){return S('M-30 -90L-10 -20H10L30 -90Z',K.CORAL)+S(circ(0,20,52),K.YEL)+S(circ(0,20,36),'none','stroke-width="6"')+TX(0,36,'★',40,K.SAL2)},
+  virus(c){let s='';for(let i=0;i<8;i++){const a=i/8*Math.PI*2;s+=Ln(`M${f1(Math.cos(a)*40)} ${f1(Math.sin(a)*40)}L${f1(Math.cos(a)*58)} ${f1(Math.sin(a)*58)}`,K.INK,7)+S(circ(Math.cos(a)*60,Math.sin(a)*60,9),c)}return s+S(circ(0,0,44),c)}};
+function clinic(o={}){let s=room(Object.assign({wall:'#DCE8E4',stripe:'#D2E0DB',t:o.t},o));
+  s+=S(rrp(60,260,480,120,16),K.WHITE)+TX(270,338,'Posto de Saúde',40,K.TEALD)+F('M480 290H500V310H520V330H500V350H480V330H460V310H480Z',K.CORAL,'transform="translate(0 0)"');
+  s+=S(rrp(700,300,220,300,10),K.WHITE)+Ln('M720 360H900M720 410H880M720 460H900M720 510H860',K.STRIPE,8);return s}
+function lapBaby(t,o={}){return G(`translate(${o.x||400} ${FY})`,mom({t,pose:'hold',face:o.face||'calm',bface:o.bface||'calm'}))}
+function phoneCmt(t,rows){let ph=S(rrp(-290,-450,580,900,70),K.NAVY)+S(rrp(-262,-410,524,830,44),K.WHITE)+F(rrp(-60,-436,120,14,7),K.GREY)+Ln('M-230 -330H230',K.STRIPE,4)+TX(-230,-350,'Comentários',34,K.NAVY,'start');
+  rows.forEach(([txt,t0],i)=>{ph+=PG(t,t0,0,-230+i*170,G('translate(-195 0)',S(circ(0,0,46),K.MINT)+G('translate(0 10) scale(.7)',momHead(46)))+S(rrp(-140,-52,330,104,36),K.CREAM)+G('translate(-100 0) scale(.45)',IV.syringe())+TX(-50,16,txt,40,K.CORAL,'start'))});return ph}
+
+const SC=[
+// 0
+{caps:['Existe um jeito de fazer a vacina do seu bebê doer menos.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=lapBaby(t,{face:'smile'});
+  s+=PG(t,w(5),780,700,iconCard(IV.syringe(),'',100),{spin:-20});
+  s+=PG(t,w(9),780,900,pill('doer menos',46,K.TEAL,K.WHITE))+PG(t,w(9)+.1,930,860,G('scale(.5)',IC.arrowDown(K.TEAL)));return s},
+ cam:tickCam(c=>[[0,540,900,1.1],[c.w(0,5),640,800,1.12,.25]],c=>({kicks:[c.w(0,5),c.w(0,9)]}))},
+// 1
+{caps:['E ele já está com você.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=lapBaby(t,{x:540,face:'smile',bface:'smile'});
+  if(t>=w(3)){const p=((t-w(3))*1.5)%1;s+=S(circ(540,FY-560,110+p*70),'none',`stroke="${K.YEL}" stroke-width="10" opacity="${1-p}"`)}
+  s+=PG(t,w(4),760,520,TX(0,0,'?',140,K.CORAL),{rot:10,bob:1})+sparkle(330,700,1,t)+sparkle(760,800,.8,t,2);return s},
+ cam:tickCam(c=>[[0,540,880,1.12]],c=>({kicks:[c.w(0,3)]}))},
+// 2
+{caps:['Já te conto. Antes, a dúvida de sempre no posto:'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=lapBaby(t,{face:'think'});
+  s+=PG(t,w(0),700,560,bubble(320,140,TX(0,22,'já te conto',48)),{rot:4});
+  s+=PG(t,w(5),290,320,'');if(t>=w(8))s+=burstArc(290,320,180,-170,-10,8,t);return s},
+ cam:tickCam(c=>[[0,560,760,1.0],[c.w(0,8),360,520,1.15,.25]])},
+// 3
+{caps:['Tudo isso no mesmo dia? Não é demais pra ele?'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=lapBaby(t,{x:330,face:'worry',bface:'calm'});
+  [[700,640],[860,760],[700,880],[860,1000]].forEach(([x,y],i)=>{s+=PG(t,w(1)+i*.1,x,y,G('scale(.8)',iconCard(IV.syringe(),'',80)))});
+  s+=PG(t,w(5),780,460,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1})+PG(t,w(8),560,420,TX(0,0,'?',110,K.CORAL),{rot:-10,bob:1});return s},
+ cam:tickCam(c=>[[0,560,820,1.0]],c=>({kicks:[c.w(0,1),c.w(0,8)]}))},
+// 4
+{caps:['Não é. Pelo Ministério da Saúde, duas ou mais vacinas no mesmo dia não fazem mal.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=lapBaby(t,{x:330,face:t>=w(1)?'relief':'worry',bface:'smile'});
+  s+=PG(t,w(0),700,520,G('rotate(-8)',S(rrp(-200,-70,400,140,20),K.WHITE)+S(rrp(-186,-56,372,112,14),'none','stroke-width="8" stroke="'+K.GREEN+'"')+TX(0,26,'NÃO É',76,K.GREEN)),{spin:-25,d:.26});
+  s+=PG(t,w(4),760,800,pill('Ministério da Saúde',42,K.TEAL,K.WHITE));
+  s+=PG(t,w(8),660,1000,G('scale(.7)',iconCard(IV.syringe(),'',80)))+PG(t,w(8)+.1,860,1000,G('scale(.7)',iconCard(IV.syringe(),'',80)))+PG(t,w(13),960,920,check(40));return s},
+ cam:tickCam(c=>[[0,560,760,1.0],[c.w(0,8),680,880,1.1,.25]],c=>({shakes:[[c.w(0,0),16]],kicks:[c.w(0,13)]}))},
+// 5
+{caps:['E sabe por que vale cada picada?'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=PG(t,w(2),540,760,spiky(150,t,'?'),{spin:20});
+  s+=PG(t,w(5),300,1000,G('scale(.8)',iconCard(IV.syringe(),'',80)))+PG(t,w(5)+.1,780,1000,G('scale(.8)',IC.shield()));return s},
+ cam:tickCam(c=>[[0,540,840,1.0]],c=>({shakes:[[c.w(0,2),12]],kicks:[c.w(0,5)]}))},
+// 6
+{caps:['O último caso de paralisia infantil no Brasil foi em mil novecentos e oitenta e nove.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,w(4),540,480,pill('paralisia infantil',52,K.CORAL,K.WHITE));
+  s+=PG(t,w(6),540,720,card(560,220,TX(0,30,'Brasil',90,K.TEALD)));
+  s+=PG(t,w(9),540,980,badge('1989',K.TEAL,96),{spin:-8});if(t>=w(9))s+=sparkle(260,980,1.2,t)+sparkle(820,960,1,t,2);return s},
+ cam:tickCam(c=>[[0,540,700,1.0],[c.w(0,9),540,880,1.1,.25]],c=>({kicks:[c.w(0,4),c.w(0,6),c.w(0,9)]}))},
+// 7
+{caps:['Já o ~sarampo~ voltou quando a vacinação caiu.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});s+=PG(t,.04,540,860,card(940,620,''),{d:.3});
+  const k=clamp((t-w(5))/.8);const pts=[];for(let i=0;i<=40;i++){const u=i/40*k;pts.push(`${f1(140+u*800)} ${f1(660+Math.pow(u,1.6)*360)}`)}
+  if(t>=w(5)-.05)s+=Ln('M'+pts.join('L'),K.INK,20)+Ln('M'+pts.join('L'),K.TEAL,10)+PG(t,w(5),300,620,pill('vacinação',40,K.TEAL,K.WHITE));
+  [[620,820],[760,720],[860,900],[520,980]].forEach(([x,y],i)=>{s+=PG(t,w(2)+i*.12,x,y,G('scale(.7)',IV.virus(K.RED)),{bob:1,bobA:8})});
+  s+=PG(t,w(2),780,600,pill('sarampo',44,K.CORAL,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({shakes:[[c.w(0,2),14]],kicks:[c.w(0,5)]}))},
+// 8
+{caps:['O Brasil perdeu o título de país livre da doença, e só reconquistou em dois mil e vinte e quatro.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});const back2=t>=w(12);
+  s+=PG(t,w(3),540,700,G('scale(2)',IV.medal()));
+  if(!back2)s+=PG(t,w(2),540,700,bigX(170),{spin:-40,d:.26});
+  else{s+=PG(t,w(12),540,1060,badge('2024',K.TEAL,90),{spin:8})+PG(t,w(12)+.15,760,560,check(52));s+=sparkle(300,600,1.2,t)+sparkle(800,820,1,t,2)}
+  s+=PG(t,w(7),540,440,pill('país livre da doença',44));return s},
+ cam:tickCam(c=>[[0,540,760,1.0],[c.w(0,12),540,860,1.05,.25]],c=>({shakes:[[c.w(0,2),22]],kicks:[c.w(0,12)]}))},
+// 9
+{caps:['Agora, o segredo do começo: o peito.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=lapBaby(t,{x:540,face:'smile',bface:'smile'});
+  s+=PG(t,w(2),540,380,badge('O SEGREDO',K.SAL2,64),{spin:-6});
+  if(t>=w(6)){const p=((t-w(6))*1.5)%1;s+=S(circ(540,FY-560,110+p*70),'none',`stroke="${K.YEL}" stroke-width="10" opacity="${1-p}"`)+sparkle(330,700,1.2,t)+sparkle(760,760,1,t,2)}
+  s+=PG(t,w(6),780,700,iconCard(IC.milk(),'o peito',90),{bob:.7,bobA:5});return s},
+ cam:tickCam(c=>[[0,540,800,1.05],[c.w(0,6),600,900,1.18,.25]],c=>({kicks:[c.w(0,2),c.w(0,6)]}))},
+// 10
+{caps:['O Ministério da Saúde recomenda amamentar logo antes e durante a picada.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});s+=lapBaby(t,{x:330,face:'smile',bface:'smile'});
+  s+=PG(t,w(4),760,560,iconCard(IC.milk(),'amamentar',100),{bob:.7,bobA:5});
+  s+=PG(t,w(7),680,860,pill('antes',46,K.TEAL,K.WHITE))+PG(t,w(9),880,860,pill('durante',46,K.TEAL,K.WHITE));
+  s+=PG(t,w(11),780,1010,G('scale(.7)',iconCard(IV.syringe(),'',80)));return s},
+ cam:tickCam(c=>[[0,560,800,1.0],[c.w(0,7),680,820,1.12,.25]],c=>({kicks:[c.w(0,4),c.w(0,7),c.w(0,9)]}))},
+// 11
+{caps:['Se tiver gotinha no mesmo dia, a ordem é: primeiro a gotinha, depois o peito, depois a picada.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,w(2),540,420,pill('a ordem',52,K.CORAL,K.WHITE));
+  [[IV.drop(),'gotinha',w(10)],[IC.milk(),'peito',w(13)],[IV.syringe(),'picada',w(16)]].forEach(([g,l,t0],i)=>{const x=200+i*340;s+=PG(t,t0,x,780,iconCard(g,l,100,{is:.85}))+PG(t,t0,x-70,670,S(circ(0,0,36),K.TEAL)+TX(0,14,String(i+1),40,K.WHITE))});
+  if(t>=w(13))s+=Ln('M310 780H390',K.INK,8)+G('translate(400 780)',S('M-14 -14L10 0L-14 14Z',K.INK));if(t>=w(16))s+=Ln('M650 780H730',K.INK,8)+G('translate(740 780)',S('M-14 -14L10 0L-14 14Z',K.INK));return s},
+ cam:tickCam(c=>[[0,540,700,1.0],[c.w(0,10),300,760,1.15,.2],[c.w(0,13),540,760,1.15,.2],[c.w(0,16),760,760,1.15,.2]])},
+// 12
+{caps:['Febre, vermelhidão e dor no local podem aparecer, e costumam passar em dois a três dias.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,w(0),220,620,iconCard(IC.thermo(.7),'febre',95),{bob:.7,bobA:5});
+  s+=PG(t,w(1),540,560,iconCard(S(circ(0,0,50),K.SKIN)+F(circ(0,0,26),K.RED,'opacity=".6"'),'vermelhidão',95,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(3),860,620,iconCard(IC.angry(),'dor no local',95,{ls:34}),{bob:.7,bobA:5});
+  s+=PG(t,w(11),540,1000,G('scale(1.2)',IC.cal('2-3',K.TEAL))+G('translate(0 110)',pill('passa em 2 a 3 dias',40,K.TEAL,K.WHITE)));s+=PG(t,w(13),680,920,check(40));return s},
+ cam:tickCam(c=>[[0,540,760,1.0],[c.w(0,11),540,900,1.08,.25]],c=>({kicks:[c.w(0,0),c.w(0,1),c.w(0,3),c.w(0,13)]}))},
+// 13
+{caps:['Qual vacina mais te deixou apreensiva? Comente aqui para ajudar outras mães.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=clinic({t});
+  s+=PG(t,.05,540,820,phoneCmt(t,[['',w(6)],['',w(7)+.1],['',w(9)]]),{d:.3});
+  s+=PG(t,w(4),860,330,TX(0,0,'?',130,K.CORAL),{rot:10,bob:1});return s},
+ cam:tickCam(c=>[[0,540,800,1.0],[c.w(0,6),540,760,1.1,.25]],c=>({kicks:[c.w(0,6),c.w(0,9)]}))},
+// 14
+{caps:['Se algo te preocupar, consulte o pediatra.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t,window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:1000}});
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:t>=w(4)?'smile':'think',bface:'smile'}));
+  s+=PG(t,w(2),560,520,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1});s+=PG(t,w(4),790,640,card(320,320,G('scale(1.5)',IC.steth())));s+=PG(t,w(6),930,500,check(46));
+  if(t>=w(6))s+=sparkle(640,420,1.1,t)+sparkle(950,760,.9,t,2);return s},
+ cam:tickCam(c=>[[0,480,900,1.05],[c.w(0,4),660,820,1.12,.25]],c=>({kicks:[c.w(0,2),c.w(0,6)]}))},
+// 15 · Final
+{caps:['Curta, manda este vídeo pra quem tem vacina marcada esta semana, e siga o Universo Pediatria.'],inDir:'U',hold:2.4,
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,.05,540,800,card(880,620,''),{d:.3});
+  s+=PG(t,.18,540,640,S(circ(0,0,124),K.TEAL)+S(circ(0,0,104),K.CREAM)+babyHead(0,16,72,'smile',t,{blink:true}));
+  s+=PG(t,.3,540,840,TX(0,0,'Universo Pediatria',70)+TX(0,58,'@universo.pediatria',38,K.GREY));
+  const btn=(x,t0,icon,lab,fill)=>{const tap=t0+.32;const pk=t>=tap?1-.12*Math.sin(clamp((t-tap)/.25)*Math.PI):1;return PG(t,t0,x,1010,G(`scale(${pk.toFixed(3)})`,S(rrp(-120,-54,240,108,54),fill)+G('translate(-62 0) scale(.42)',icon)+TX(26,15,lab,42,K.WHITE)))};
+  s+=btn(290,w(0),IC.heart(K.WHITE),'Curta',K.CORAL)+btn(540,w(1),IC.send(),'Envie',K.TEALD)+btn(790,w(12),IC.plus(),'Siga',K.TEAL);
+  if(t>=w(14))s+=sparkle(170,560,1.2,t)+sparkle(910,580,1,t,2)+sparkle(860,1180,.9,t,4)+sparkle(220,1160,.8,t,1);
+  s+=PG(t,.4,540,1180,pill('Fontes: Ministério da Saúde e Organização Pan-Americana da Saúde',24));return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,0),c.w(0,1),c.w(0,12)],push:.008}))},
+];
+start();
+</script></body></html>
