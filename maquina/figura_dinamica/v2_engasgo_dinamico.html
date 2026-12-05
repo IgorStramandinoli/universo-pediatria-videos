@@ -68,7 +68,7 @@ const SC=[
 {caps:['Primeiro: de bruços no seu antebraço, apoiando o queixo, com a cabeça mais baixa.'],inDir:'Z',
  draw(t,c){const w=i=>c.w(0,i);let s=room({t});s+=PG(t,w(0),540,380,badge('1º',K.TEAL,70));
   s+=PG(t,w(1),560,900,G('translate(-560 -900)',maneuver(t,{prone:true})),{d:.3});
-  s+=PG(t,w(4),660,1150,pill('no antebraço',40));s+=PG(t,w(6),240,720,pill('queixo apoiado',40,K.TEAL,K.WHITE));
+  s+=PG(t,w(4),720,1030,pill('no antebraço',40));s+=PG(t,w(6),240,720,pill('queixo apoiado',40,K.TEAL,K.WHITE));
   s+=PG(t,w(10),230,1100,pill('cabeça mais baixa',40,K.CORAL,K.WHITE))+PG(t,w(10),300,1010,G('rotate(-30) scale(.55)',IC.arrowDown(K.CORAL)));return s},
  cam:tickCam(c=>[[0,540,800,1.0],[c.w(0,6),380,860,1.15,.25],[c.w(0,10),420,940,1.12,.25]],c=>({kicks:[c.w(0,0),c.w(0,4)]}))},
 // 7 · tapas
