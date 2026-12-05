@@ -130,7 +130,7 @@ const SC=[
 {caps:['Comente aqui o horário da noite em que o seu bebê sempre acorda.'],inDir:'L',
  draw(t,c){const w=i=>c.w(0,i);let s=night(t);
   let ph=S(rrp(-290,-450,580,900,70),K.NAVY)+S(rrp(-262,-410,524,830,44),K.WHITE)+F(rrp(-60,-436,120,14,7),K.GREY)+Ln('M-230 -330H230',K.STRIPE,4)+TX(-230,-350,'Comentários',34,K.NAVY,'start');
-  const rows=[['3h',w(3)],['2h40',w(6)],['4h10',w(9)]];rows.forEach(([h,t0],i)=>{ph+=PG(t,t0,0,-240+i*160,G('translate(-195 0)',S(circ(0,0,46),K.MINT)+G('translate(0 10) scale(.7)',momHead(46)))+S(rrp(-140,-48,330,96,36),K.CREAM)+TX(-110,18,h,52,K.CORAL,'start'))});
+  const rows=[w(3),w(6),w(9)];rows.forEach((t0,i)=>{ph+=PG(t,t0,0,-240+i*160,G('translate(-195 0)',S(circ(0,0,46),K.MINT)+G('translate(0 10) scale(.7)',momHead(46)))+S(rrp(-140,-48,330,96,36),K.CREAM)+G('translate(-90 0) scale(.42)',S(circ(0,0,62),K.WHITE)+Ln('M0 0V-40M0 0L28 12',K.INK,8))+[0,50,100].map((x,j)=>F(circ(x,Math.sin(t*10-j)*5,10),K.INK)).join(''))});
   s+=PG(t,.05,540,820,ph,{d:.3});s+=PG(t,w(5),860,300,G('scale(.9)',IC.digital('3:00')));return s},
  cam:tickCam(c=>[[0,540,800,1.0]],c=>({kicks:[c.w(0,3),c.w(0,6),c.w(0,9)]}))},
 // 18
