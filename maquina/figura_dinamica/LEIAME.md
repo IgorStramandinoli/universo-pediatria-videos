@@ -22,3 +22,14 @@ Referência de ritmo e acabamento: Reels de @conscious.parent.lessons. Os person
 5. `python3 narrate_dyn.py specs/spec_<slug>.py` (usa `film_narr.py`, `music.py` e `capa.py` de `/home/claude/audio`). Sem `VOICE_FILE`, sai uma prévia com voz sintética.
 
 Peças prontas no motor: `mom` (poses stand, relief, shock, chin, hold, point, wave; `sit:true` na poltrona), `babySit`, `babyLie`, `bundle`, `room`, `crib`, `armchair`, ícones em `IC` (termômetro, mosquito, vírus, gota, vômito, fralda, manchas, tubo de exame, copo, remédio, calendário, posto, PS, sono, barriga, pulmões, coração, estetoscópio etc.), `card`, `pill`, `bubble`, `thought`, `spiky`, `check`, `cross`, `bigX`.
+
+## Capa (desde 11/12/2026)
+Molde: @codigodamae (papel recortado como o nosso; os Reels de 11 a 37 mil views têm mãe e bebê grandes no terço de cima,
+1 palavra enorme no meio e uma linha curta acima). Os de menos views têm muito texto ou personagem pequeno e longe.
+- `capas.py`: uma entrada por Reel (mais novo no topo). `l1` = linha pequena, `l2` = palavra grande, tirados do gancho
+  do roteiro aprovado; `draw` = a cena da capa com as peças da página; `cam` = zoom; `selo` = idade, só se o roteiro disser.
+- `python3 capa_reel.py capas.py <slug>` gera `/home/claude/final/capas/<slug>.jpg` (1080×1920) e, com várias,
+  `_grade.jpg` (recorte 3:4 da grade do perfil). Título no meio (y=1080) para caber no recorte 3:4 e longe dos botões do Reels.
+- Na spec, `CAPA = '<slug>'`: o `narrate_dyn.py` gera a capa e põe no primeiro quadro (vira a capa padrão no Facebook e no TikTok).
+- Suba o JPG em `capas/<slug>.jpg` na raiz do repositório: a publicação no Instagram manda `cover_url` com ele.
+- Fonte do título: Fredoka (licença OFL) em `fontes/`.

@@ -1,6 +1,7 @@
 """Narração no ritmo da referência (pausas curtas) + trilha + efeitos sonoros (whoosh, pop, tum).
 Uso: narrate_dyn.py <spec.py>. A spec define PAGE, OUT, SCENES (uma lista de frases por cena), e opcionalmente
-VOICE_FILE (MP3 da voz, frases separadas por ~1 s de pausa), SPEED (acelera a voz sem mudar o tom, ex.: 1.1), MUSIC, COVER_T."""
+VOICE_FILE (MP3 da voz, frases separadas por ~1 s de pausa), SPEED (acelera a voz sem mudar o tom, ex.: 1.1), MUSIC, COVER_T,
+CAPA (slug da capa em capas.py: a capa desenhada vira o primeiro quadro; sem CAPA, usa o quadro de COVER_T)."""
 import sys, os, json, subprocess, importlib.util, wave, hashlib
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -114,5 +115,10 @@ sig = init + "/*" + hashlib.sha1(open(spec.PAGE, "rb").read() + open(os.path.joi
 if not (os.path.exists(silent) and os.path.exists(stamp) and open(stamp).read() == sig):
     subprocess.run([sys.executable, "/home/claude/audio/film_narr.py", spec.PAGE, work, init], check=True); open(stamp, "w").write(sig)
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-shortest", spec.OUT], check=True)
-subprocess.run([sys.executable, "/home/claude/audio/capa.py", spec.OUT, str(getattr(spec, "COVER_T", 3.0))], check=True)
+# capa: se a spec tiver CAPA = '<slug de capas.py>', gera a capa desenhada e põe no primeiro quadro
+capa_img = None
+if getattr(spec, "CAPA", None):
+    subprocess.run([sys.executable, os.path.join(HERE, "capa_reel.py"), os.path.join(HERE, "capas.py"), spec.CAPA], check=True)
+    capa_img = "/home/claude/final/capas/%s.jpg" % spec.CAPA
+subprocess.run([sys.executable, "/home/claude/audio/capa.py", spec.OUT, str(getattr(spec, "COVER_T", 3.0))] + ([capa_img] if capa_img else []), check=True)
 print("OK", spec.OUT, round(total, 1), "s", len(events), "efeitos")

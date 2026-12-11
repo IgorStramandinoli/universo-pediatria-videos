@@ -1,0 +1,63 @@
+# Capas dos Reels publicados, do mais novo para o mais antigo (mesma ordem da grade do perfil).
+# Título tirado do gancho do roteiro aprovado; a cena usa só peças que já estão no vídeo.
+# Moldura padrão: câmera em zoom ~1,45, cabeças no terço de cima, título no meio (y=1080),
+# 1 ou 2 objetos do tema no alto. Para um Reel novo, acrescente uma linha no topo deste dicionário.
+D = '/home/claude/dyn/'
+CAM = (560, 1000, 1.45)
+SALA = "room({window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:560},t})"
+CAPAS = {
+  # ---- agendados (12 a 16/12): a capa já fica pronta; o Corte usa quando montar o vídeo com a voz ----
+  'v17_umbigo': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',vo({t,pose:'hold',face:'think',bface:'calm'}))+G('translate(800 610)',spiky(70,t,'?'))",
+      l1='Vó disse:', l2='Álcool no umbigo?'),
+  'v18_colo': dict(page=D+'v11_madrugada_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw="night(t)+G('translate(560 1520)',mom({t,pose:'hold',face:'worry',bface:'sleep'}))+G('translate(800 610)',iconCard(IC.sleepy(),'',84))",
+      l1='Só dorme', l2='No colo?'),
+  'v16_golfada': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',mom({t,pose:'hold',face:'worry',bface:'sick'}))+G('translate(800 610)',iconCard(IC.vomit(),'',84))",
+      l1='Golfada ou', l2='Vômito?'),
+  'v20_bebe1mes': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',mom({t,pose:'hold',face:'smile',bface:'sleep'}))+G('translate(800 610)',iconCard(IC.bottle(),'',84))",
+      l1='Bebê de 1 mês', l2='Só mama e dorme?', selo='1 mês', seloX=270, seloY=690),
+  'v15_assadura': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',mom({t,pose:'hold',face:'worry',bface:'cry'}))+G('translate(800 610)',iconCard(IC.diaper(),'',84))",
+      l1='Bebê vive', l2='Assado?'),
+  # ---- publicados ----
+  'v14_dentes': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',vo({t,pose:'hold',face:'think',bface:'sick',bflush:true}))"
+           "+G('translate(330 610)',iconCard(IC.thermo(),'',84))+G('translate(800 610)',iconCard(G('scale(.75)',tooth()),'',84))",
+      l1='Vó disse:', l2='Dente dá febre?'),
+  'v2_engasgo': dict(page=D+'v2_engasgo_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw="room({window:{x:110,y:330,w:300,h:340},t})+chairBaby(t,{face:'shock'})+G('translate(330 1520)',mom({t,pose:'shock',face:'shock'}))+G('translate(780 560)',spiky(80,t,'!!'))",
+      l1='Bebê', l2='Engasgou!'),
+  'v7_colica': dict(page=D+'v7_colica_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw="dusk(t,{clock:{x:800,y:600}})+G('translate(560 1520)',mom({t,pose:'hold',face:'worry',bface:'cry'}))+G('translate(330 610)',spiky(70,t,'?'))",
+      l1='Chora todo dia?', l2='É cólica?'),
+  'v8_vacinas': dict(page=D+'v8_vacinas_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw="clinic({t})+G('translate(560 1520)',mom({t,pose:'hold',face:'smile',bface:'calm'}))+G('translate(330 640)',iconCard(IV.syringe(),'',90))",
+      l1='Vacina que', l2='Dói menos'),
+  'v12_banho': dict(page=D+'v12_banho_dinamico.html', cena=0, t=.9, cam=(560, 1020, 1.45),
+      draw="bathroom({t})+tubBaby(t)+G('translate(300 1520)',mom({t,pose:'chin',face:'think'}))+G('translate(360 560)',thought(240,190,G('scale(.95)',IC.towel()),-1))",
+      l1='O perigo da', l2='Toalha'),
+  'v11_madrugada': dict(page=D+'v11_madrugada_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw="night(t)+G('translate(560 1520)',mom({t,pose:'hold',face:'worry',bface:'cry'}))+G('translate(800 600)',G('scale(.95)',IC.digital('3:00')))",
+      l1='Chora às', l2='3 da manhã?'),
+  'v4_alimentacao': dict(page=D+'v4_alimentacao_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw="room({window:{x:110,y:330,w:300,h:340},t})+chairBaby(t,{face:'smile'})+feedMom(t,'think','feed')+G('translate(560 560)',iconCard(IC.honey(),'',88))",
+      l1='Mel na', l2='Papinha?'),
+  'v13_dengue': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',mom({t,pose:'hold',face:'worry',bface:'sick',bflush:true}))+G('translate(330 610)',iconCard(IC.mosquito(),'',84))+G('translate(800 610)',iconCard(IC.thermo(),'',84))",
+      l1='Dengue no bebê', l2='Febre baixou?'),
+  'v6_ictericia': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',(()=>{const ob=bundle;bundle=o=>{const k=[K.SKIN,K.SKIN2];K.SKIN='#F1D36A';K.SKIN2='#DDBA4C';const r=ob(o);[K.SKIN,K.SKIN2]=k;return r};const m=mom({t,pose:'hold',face:'worry',bface:'calm'});bundle=ob;return m})())",
+      l1='Bebê', l2='Amarelinho?'),
+  'v5_telas': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',mom({t,pose:'hold',face:'think',bface:'calm'}))+G('translate(800 610)',iconCard(G('scale(1.1)',IC.phone()),'',90))",
+      l1='Desenho', l2='Educativo?'),
+  'v3_sono': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=(640, 1150, 1.35), y=1450,
+      draw="room({window:{x:110,y:330,w:300,h:340,night:true},t})+crib(700,FY,G('translate(730 1300)',babyLie({t,face:'sleep'})))+G('translate(420 1520)',mom({t,pose:'chin',face:'think'}))+G('translate(880 640)',spiky(70,t,'?'))",
+      l1='O berço mais lindo', l2='É seguro?'),
+  'v1_febre': dict(page=D+'v14_dentes_dinamico.html', cena=0, t=.9, cam=CAM,
+      draw=SALA+"+G('translate(560 1520)',mom({t,pose:'hold',face:'shock',bface:'sick',bflush:true}))+G('translate(800 600)',iconCard(IC.thermo(),'',90))",
+      l1='Termômetro em', l2='39 graus?'),
+}
