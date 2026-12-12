@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v15_assadura_dinamico.html'
+OUT = '/home/claude/final/v15_assadura_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_assadura.mp3'
+SPEED = 1.18
+MUSIC = 'bright'
+COVER_T = 1.2
+_T = ['Seu bebê vive assado? O problema pode estar na limpeza.', 'Esfregar para tirar todo o creme a cada troca agride a pele.', 'E nem precisa: onde não tem cocô, o creme fica.', 'Mas por que a pele assa?', 'A pele do bumbum é levemente ácida, e isso a protege.', 'Xixi e cocô juntos deixam a pele menos ácida.', 'Aí as enzimas do cocô ficam mais ativas e irritam.', 'O pico é dos nove aos doze meses, talvez pela comida nova.', 'E o que eu não recomendo?', 'Esfregar a pele na limpeza.', 'Lenço com álcool ou perfume.', 'Pomada com remédio sem orientação médica, nem para prevenir.', 'E o que eu recomendo?', 'Trocar logo depois do xixi ou do cocô, inclusive à noite.', 'Limpar com algodão e água, nem precisa ferver.', 'Uma camada grossa de creme de barreira.', 'E um tempinho sem fralda, para arejar.', 'Quando procurar o pediatra?', 'Assadura comum costuma poupar as dobrinhas.', 'Vermelho forte dentro das dobras, com bolinhas em volta, pode ser fungo.', 'Procure também se não melhora com os cuidados, ou tem bolhas, feridas, sangue ou febre.', 'Qual dessas você não sabia? Comente para ajudar outras mães.', 'Na dúvida, consulte o pediatra.', 'Curta, envie para uma amiga que troca fralda o dia todo, e siga o Universo Pediatria.']
+SCENES = [[(x, 0)] for x in _T]
+CAPA = 'v15_assadura'
