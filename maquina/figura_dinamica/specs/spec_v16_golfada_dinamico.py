@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v16_golfada_dinamico.html'
+OUT = '/home/claude/final/v16_golfada_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_golfada.mp3'
+SPEED = 1.18
+MUSIC = 'warm'
+COVER_T = 1.2
+CAPA_JPG = '/home/claude/universo-pediatria-videos/capas/v16_golfada.jpg'
+_T = ['Seu bebê golfa depois de mamar? Veja quando é normal e quando é pronto-socorro.', 'Sem esforço, num bebê que mama e cresce bem, costuma ser normal.', 'Até sessenta por cento dos bebês golfam.', 'Mas qual a diferença para o vômito?', 'A golfada escorre, sem força.', 'No vômito, a barriga contrai e empurra.', 'Por que golfa tanto?', 'A válvula na entrada do estômago é imatura e abre sozinha quando ele enche.', 'Ele vive deitado, só toma leite e mama muito para o tamanho.', 'Piora entre dois e quatro meses e quase sempre passa até um ano.', 'O que eu não recomendo?', 'Remédio ou exame, se ele golfa e está bem.', 'Parar de amamentar ou trocar o leite.', 'Deitar logo depois da mamada.', 'O que eu recomendo?', 'Depois de mamar, vinte a trinta minutos em pé no colo.', 'Para dormir, sempre de barriga para cima, mesmo com refluxo.', 'De lado ou de bruços, o risco de morte súbita aumenta.', 'Quando é pronto-socorro?', 'Vômito verde, com sangue ou em jato.', 'Barriga inchada, moleira alta, febre alta, convulsão ou muita sonolência.', 'Procure o pediatra se ele perde peso, recusa mamar ou chora demais.', 'Ou se as golfadas começam depois dos seis meses ou passam de um ano.', 'Qual dessas você não sabia? Comente para ajudar outras mães.', 'Na dúvida, consulte o pediatra.', 'Curta, envie para a amiga do paninho no ombro, e siga o Universo Pediatria.']
+SCENES = [[(x, 0)] for x in _T]
