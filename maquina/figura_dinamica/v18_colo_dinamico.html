@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script>
+// ===== Reel Só dorme no colo · modelo da Dengue (papel + Figura Dinâmica) =====
+// Uma frase do roteiro aprovado por cena. Texto = roteiro do doc, sem mudança. Cenário: sala.
+function iconCard(icon,label,r=100,o={}){return S(circ(4,8,r),K.INK,'opacity=".16" stroke="none"')+S(circ(0,0,r),K.WHITE)+(o.ring?S(circ(0,0,r-10),'none',`stroke="${o.ring}" stroke-width="8"`):'')+G(`scale(${o.is||.95})`,icon)+(label?G(`translate(0 ${r+46})`,pill(label,o.ls||38)):'')}
+function alertTint(t){return `<rect x="-1200" y="-900" width="3500" height="4100" fill="${K.CORAL}" opacity="${(.10+.07*Math.sin(t*9)).toFixed(3)}"/>`}
+function tickCam(keys,o){return (t,c)=>camAt(t,keys(c),o?o(c):{})}
+function lamp(x,fy){return Ln(`M${x} ${fy-30}V${fy-620}`,K.INK,14)+Ln(`M${x} ${fy-30}V${fy-620}`,K.HAIR,6)+S(`M${x-90} ${fy-600}L${x-60} ${fy-760}H${x+60}L${x+90} ${fy-600}Z`,K.SAL)+S(ell(x,fy-20,70,18),K.HAIR)}
+const SALA=o=>room(Object.assign({window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:560},rug:{x:540,w:420}},o||{}));
+const seal=(txt,fill)=>S(rrp(-270,-70,540,140,70),fill)+TX(0,24,txt,66,K.WHITE);
+const tc=(txt,o={})=>S(rrp(-(o.w||300),-56,2*(o.w||300),112,30),o.fill||K.WHITE)+TX(0,18,txt,o.size||44,o.color||K.INK);
+const okc=(txt,o={})=>tc(txt,o)+G(`translate(${(o.w||300)-10} -50)`,check(30));
+const noc=(txt,o={})=>tc(txt,Object.assign({fill:'#FCE3DD'},o))+G(`translate(${(o.w||300)-10} -50)`,cross(30));
+const ic=(icon,label,o={})=>iconCard(icon,label,o.r||95,o);
+const faceS=(sm)=>S(circ(0,0,34),K.SKIN)+F(circ(-11,-6,4),K.INK)+F(circ(11,-6,4),K.INK)+Ln(sm?'M-12 10Q0 20 12 10':'M-12 16Q0 6 12 16',K.INK,4);
+const phoneComments=(t,t0,av)=>{let ph=S(rrp(-290,-450,580,900,70),K.NAVY)+S(rrp(-262,-410,524,830,44),K.WHITE)+F(rrp(-60,-436,120,14,7),K.GREY);
+  ph+=Ln('M-230 -330H230',K.STRIPE,4)+TX(-230,-350,'Comentários',34,K.NAVY,'start');
+  [[-230,t0],[-50,t0+.25],[130,t0+.5]].forEach(([y,tt],i)=>{ph+=PG(t,tt,0,y,S(circ(-180,0,40),[K.MINT,K.PINK,K.YEL][i])+(av&&av[i]?G('translate(-180 0) scale(.4)',av[i]):'')+Ln(`M-120 -16H${150-i*30}M-120 18H${60+i*20}`,K.STRIPE,16),{d:.25})});return ph};
+function sceneComments(av,caps,iC=5,iP=7){return {caps:[caps],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});s+=PG(t,.05,540,820,phoneComments(t,w(iC),av),{d:.3});
+  s+=PG(t,w(0),850,420,TX(0,0,'?',150,K.CORAL),{rot:12,bob:1});s+=PG(t,w(iP),540,1360,pill('ajude outras mães',50,K.TEALD,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,0),c.w(0,iC),c.w(0,iP)]}))}}
+function sceneDuvida(bg){return {caps:['Na dúvida, consulte o pediatra.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=(bg?bg(t):SALA({t,shelf:{x:700,y:1000}}));
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:t>=w(2)?'smile':'think',bface:'smile'}));
+  s+=PG(t,w(1),560,520,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1});
+  s+=PG(t,w(2),790,640,card(320,320,G('scale(1.5)',IC.steth())));
+  s+=PG(t,w(4),930,500,check(46));
+  if(t>=w(4))s+=sparkle(640,420,1.1,t)+sparkle(950,760,.9,t,2);return s},
+ cam:tickCam(c=>[[0,480,900,1.05],[c.w(0,2),660,820,1.12,.25]],c=>({kicks:[c.w(0,1),c.w(0,4)]}))}}
+function sceneFinal(cap,iCurta,iEnvie,iSiga,iEnd){return {caps:[cap],inDir:'U',hold:2.4,
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,.05,540,810,card(880,660,''),{d:.3});
+  s+=PG(t,.18,540,640,S(circ(0,0,124),K.TEAL)+S(circ(0,0,104),K.CREAM)+babyHead(0,16,72,'smile',t,{blink:true}));
+  s+=PG(t,.3,540,840,TX(0,0,'Universo Pediatria',70)+TX(0,58,'@universo.pediatria',38,K.GREY));
+  const btn=(x,t0,icon,lab,fill)=>{const tap=t0+.32;const pk=t>=tap?1-.12*Math.sin(clamp((t-tap)/.25)*Math.PI):1;return PG(t,t0,x,990,G(`scale(${pk.toFixed(3)})`,S(rrp(-120,-54,240,108,54),fill)+G('translate(-62 0) scale(.42)',icon)+TX(26,15,lab,42,K.WHITE)))};
+  s+=btn(290,w(iCurta),IC.heart(K.WHITE),'Curta',K.CORAL)+btn(540,w(iEnvie),IC.send(),'Envie',K.TEALD)+btn(790,w(iSiga),IC.plus(),'Siga',K.TEAL);
+  if(t>=w(iEnd))s+=sparkle(170,560,1.2,t)+sparkle(910,580,1,t,2)+sparkle(860,1180,.9,t,4)+sparkle(220,1160,.8,t,1);
+  s+=PG(t,.4,540,1090,TX(0,0,'Fonte: Sociedade Brasileira de Pediatria',32,K.NAVY));return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,iCurta),c.w(0,iEnvie),c.w(0,iSiga)],push:.008}))}}
+const sealScene=(cap,txt,fill,iw,good)=>({caps:[cap],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});
+  s+=G(`translate(300 ${FY})`,mom({t,pose:good?'relief':'point',face:good?'relief':(t>=w(iw)?'worry':'calm')}));
+  s+=PG(t,w(iw),700,560,seal(txt,fill),{rot:good?5:-6});
+  s+=PG(t,w(iw)+.1,700,880,good?check(90):bigX(130),good?{}:{spin:-40,d:.28});
+  if(good&&t>=w(iw))s+=sparkle(560,420,1.2,t)+sparkle(920,700,1,t,2);return s},
+ cam:tickCam(c=>[[0,520,960,1.04],[c.w(0,iw),620,780,1.12,.15]],c=>good?({kicks:[c.w(0,iw)]}):({shakes:[[c.w(0,iw),26]]}))});
+function nightTint(){return `<rect x="-1200" y="-900" width="3500" height="4100" fill="#1B2440" opacity=".28"/>`}
+function night(t,o={}){return room(Object.assign({window:{x:110,y:330,w:300,h:340,night:true},t},o))+nightTint()}
+const cribB=(t,face,x=760)=>crib(x,FY,G(`translate(${x+30} 1300)`,babyLie({t,face})));
+const zz=(t,x,y)=>TX(x,y-((t*30)%30),'Z z',56,K.WHITE,'middle','opacity=".9"');
+const cycles=(t,t0,marks,tm)=>{const k=clamp((t-t0)/1.2);let p='M-320 0';const N=60;for(let i=1;i<=N*k;i++){const x=-320+640*i/N;const y=-70*Math.sin(x/640*Math.PI*6-Math.PI/2);p+=`L${x.toFixed(0)} ${y.toFixed(0)}`}
+  let s=Ln('M-330 110H330',K.INK,3)+Ln(p,K.TEALD,10);if(marks)[-213,0,213].forEach((x,i)=>{if(t>=tm+i*.12)s+=TX(x,-110,'!',70,K.CORAL)});return s};
+const num=(n,fill)=>S(circ(0,0,62),fill||K.TEALD)+TX(0,26,String(n),72,K.WHITE);
+const SC=[
+{caps:['Bebê que só dorme no colo não está fazendo ~manha~.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t);s+=crib(800,FY,'')+G(`translate(380 ${FY})`,mom({t,pose:'hold',face:'smile',bface:'sleep'}));
+  const red=t>=w(9);s+=PG(t,-.4,540,190,S(rrp(-420,-104,840,208,40),K.WHITE)+TX(0,-14,'Só dorme no colo?',56)+TX(0,58,'NÃO É MANHA',50,red?K.CORAL:K.TEALD),{d:.3});
+  s+=PG(t,w(9),540,620,bigX(110),{spin:-40,d:.26});if(red)s+=burst(540,620,170,12,t,K.CORAL,30);return s},
+ cam:tickCam(c=>[[0,560,960,1.0]],c=>({shakes:[[c.w(0,9),22]]}))},
+{caps:['Ele acorda no berço porque o lugar mudou, e três regras ajudam.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+cribB(t,t>=w(1)?'cry':'sleep',540);
+  s+=PG(t,w(1),760,760,TX(0,0,'!!',120,K.CORAL),{bob:1});
+  s+=PG(t,w(7),540,520,pill('o lugar mudou',50,K.CORAL,K.WHITE));
+  [0,1,2].forEach(i=>{s+=PG(t,w(9)+i*.1,320+i*220,380,num(i+1))});return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({shakes:[[c.w(0,1),14]],kicks:[c.w(0,7),c.w(0,9)]}))},
+{caps:['No começo da vida, o sono vem em ciclos de quarenta a cinquenta minutos.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t);s+=PG(t,w(5),540,480,ic(IC.sleepy(),'',{r:80}));
+  s+=PG(t,w(8),540,800,card(760,360,cycles(t,w(8),false,0)),{d:.3});
+  s+=PG(t,w(10),540,1060,pill('40 a 50 min',50,K.TEALD,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({kicks:[c.w(0,5),c.w(0,8),c.w(0,10)]}))},
+{caps:['Entre um ciclo e outro, ele desperta rapidinho. É normal.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t);s+=PG(t,.05,540,800,card(760,360,cycles(t,-5,true,w(6))),{d:.3});
+  s+=PG(t,w(9),540,1060,pill('normal',54,K.TEALD,K.WHITE)+G('translate(120 0)',check(32)));if(t>=w(9))s+=sparkle(300,1000,1,t)+sparkle(800,1020,.9,t,2);return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({kicks:[c.w(0,6),c.w(0,9)]}))},
+{caps:['Dormiu no colo e acordou no berço? Ele se assusta e chama o colo. Não é culpa sua.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t);
+  s+=PG(t,w(0),280,640,card(340,340,G('translate(0 160) scale(.42)',mom({t,pose:'hold',face:'smile',bface:'sleep'}))+G('translate(110 -110) scale(.5)',IC.heart())));
+  s+=PG(t,w(4),540,640,S('M-60 -18H20V-46L70 0L20 46V18H-60Z',K.SAL));
+  s+=PG(t,w(6),800,640,card(340,340,G('translate(0 40) scale(.8)',babyLie({t,face:t>=w(9)?'cry':'calm'}))));
+  s+=PG(t,w(9),900,450,TX(0,0,'?',120,K.CORAL),{bob:1});
+  s+=PG(t,w(14),540,1000,tc('não é culpa sua',{w:280,fill:K.PINK,color:K.WHITE,size:50}));if(t>=w(16))s+=sparkle(280,960,1,t)+sparkle(800,1060,.9,t,2);return s},
+ cam:tickCam(c=>[[0,540,820,1.0]],c=>({shakes:[[c.w(0,9),12]],kicks:[c.w(0,0),c.w(0,6),c.w(0,14)]}))},
+{caps:['Como mudar? Regra um: coloque o bebê no berço com sono, mas ainda acordado.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+cribB(t,'calm',540);
+  s+=PG(t,w(2),540,380,seal('REGRA 1',K.TEALD),{rot:-3});
+  s+=PG(t,w(10),300,620,okc('com sono',{w:170}))+PG(t,w(13),790,620,okc('ainda acordado',{w:220}));return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({kicks:[c.w(0,2),c.w(0,10),c.w(0,13)]}))},
+{caps:['Assim ele adormece onde vai despertar.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+cribB(t,t>=w(2)?'sleep':'calm',540);if(t>=w(2))s+=zz(t,700,1080);
+  s+=PG(t,w(5),540,620,okc('mesmo lugar',{w:200,fill:K.TEALD,color:K.WHITE}));if(t>=w(5))s+=sparkle(320,560,1,t)+sparkle(780,540,.9,t,2);return s},
+ cam:tickCam(c=>[[0,540,880,1.02]],c=>({kicks:[c.w(0,2),c.w(0,5)]}))},
+{caps:['Regra dois: ritual curto e igual toda noite, como banho, massagem e música.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t);
+  s+=PG(t,w(0),540,400,seal('REGRA 2',K.TEALD),{rot:3});
+  s+=PG(t,w(9),240,760,ic(G('scale(.8)',IC.tub()),'banho'))+PG(t,w(10),540,760,ic(G('scale(1)',IC.heart(K.PINK)),'massagem'))+PG(t,w(12),840,760,ic(TX(0,30,'♪',100,K.TEALD),'música'));return s},
+ cam:tickCam(c=>[[0,540,820,1.0]],c=>({kicks:[c.w(0,0),c.w(0,9),c.w(0,10),c.w(0,12)]}))},
+{caps:['Luz fraca, sem telas e o mesmo horário todo dia.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t);
+  s+=PG(t,w(0),240,700,ic(S('M20 -60A64 64 0 1 0 20 60A48 48 0 1 1 20 -60Z',K.YEL),'luz fraca'));
+  s+=PG(t,w(2),540,700,ic(G('scale(1)',IC.phone())+G('translate(50 -50)',cross(26)),'sem telas'));
+  s+=PG(t,w(6),840,700,ic(G('scale(1)',IC.timer())+G('translate(50 -50)',check(26)),'mesmo horário'));return s},
+ cam:tickCam(c=>[[0,540,820,1.0]],c=>({kicks:[c.w(0,0),c.w(0,2),c.w(0,6)]}))},
+{caps:['Regra três, a mais importante: terminou de mamar ou ninar, volte com ele ao berço.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t);const moved=t>=w(14);
+  s+=crib(800,FY,moved?G('translate(830 1300)',babyLie({t,face:'sleep'})):'')+G(`translate(330 ${FY})`,mom({t,pose:moved?'relief':'hold',face:'smile',bface:'sleep'}));
+  s+=PG(t,w(0),540,320,seal('REGRA 3',K.TEALD),{rot:-3});
+  s+=PG(t,w(3),540,470,pill('a mais importante',48,K.CORAL,K.WHITE));
+  if(t>=w(10)&&!moved)s+=S('M480 900Q640 760 780 900',K.SAL,'fill="none" stroke-width="12"');
+  s+=PG(t,w(14),900,950,check(46));return s},
+ cam:tickCam(c=>[[0,560,880,1.0]],c=>({kicks:[c.w(0,0),c.w(0,3),c.w(0,14)]}))},
+{caps:['Por quê? Cochilar com ele no ~sofá~ ou na ~poltrona~ é perigoso.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+(t>=w(6)?alertTint(t):'');
+  s+=armchair(540,FY,G(`translate(540 ${FY})`,mom({t,sit:true,pose:'hold',face:'sleep',bface:'sleep'})))+zz(t,720,640);
+  s+=PG(t,w(6),250,560,pill('sofá',54,K.CORAL,K.WHITE))+PG(t,w(9),840,560,pill('poltrona',54,K.CORAL,K.WHITE));
+  s+=PG(t,w(11),540,420,TX(0,0,'!!',130,K.CORAL),{bob:1});return s},
+ cam:tickCam(c=>[[0,540,880,1.0]],c=>({shakes:[[c.w(0,6),14],[c.w(0,9),14],[c.w(0,11),20]]}))},
+{caps:['Segundo a Sociedade Brasileira de Pediatria, isso multiplica de vinte e duas a sessenta e sete vezes o risco de ~morte~ ~súbita~.'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+`<rect x="-1200" y="-900" width="3500" height="4100" fill="#000" opacity=".25"/>`;
+  s+=PG(t,w(2),540,440,pill('Sociedade Brasileira de Pediatria',42,K.WHITE));
+  s+=PG(t,w(9),540,760,S(rrp(-300,-120,600,240,50),K.CORAL)+TX(0,40,'22 a 67×',110,K.WHITE),{rot:-2});if(t>=w(9))s+=burst(540,760,330,14,t,K.CORAL,40);
+  s+=PG(t,w(18),540,980,pill('risco de morte súbita',48,K.WHITE,K.CORAL));return s},
+ cam:tickCam(c=>[[0,540,860,1.0],[c.w(0,9),540,800,1.1,.2]],c=>({shakes:[[c.w(0,9),24],[c.w(0,20),16]]}))},
+{caps:['No berço: barriga para cima, colchão firme e nada de travesseiro.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+cribB(t,'sleep',540);
+  s+=PG(t,w(2),300,520,okc('barriga para cima',{w:230}))+PG(t,w(5),780,520,okc('colchão firme',{w:200}));
+  s+=PG(t,w(10),540,700,ic(G('scale(.9)',IC.cushion()),'travesseiro',{ring:K.CORAL})+G('translate(70 -70)',cross(30)));return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({kicks:[c.w(0,2),c.w(0,5),c.w(0,10)]}))},
+{caps:['E o berço no quarto dos pais, pelo menos até os seis meses.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+cribB(t,'sleep',760)+G(`translate(330 ${FY})`,mom({t,pose:'stand',face:'smile'}));
+  s+=PG(t,w(4),560,460,pill('quarto dos pais',50,K.TEALD,K.WHITE));
+  s+=PG(t,w(11),820,620,G('scale(1.6)',IC.cal('6',K.TEAL))+G('translate(0 130)',pill('até 6 meses',40)));return s},
+ cam:tickCam(c=>[[0,540,880,1.0]],c=>({kicks:[c.w(0,4),c.w(0,11)]}))},
+{caps:['Quando vem a noite inteira? Entre seis e nove meses, para a maioria dos bebês.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+cribB(t,'sleep',540)+zz(t,700,1080);
+  s+=PG(t,w(3),540,380,TX(0,0,'?',140,K.CORAL),{bob:1});
+  s+=PG(t,w(6),330,600,G('scale(1.6)',IC.cal('6',K.TEAL)))+PG(t,w(8),750,600,G('scale(1.6)',IC.cal('9',K.TEAL)));
+  s+=PG(t,w(8)+.2,540,780,pill('noite inteira',50,K.TEALD,K.WHITE));if(t>=w(8))s+=sparkle(250,780,1,t)+sparkle(850,800,.9,t,2);return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({kicks:[c.w(0,3),c.w(0,6),c.w(0,8)]}))},
+{caps:['Com ~febre~ ou ~dificuldade~ para ~respirar~, procure atendimento.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=night(t)+alertTint(t);
+  s+=PG(t,w(1),260,700,ic(IC.thermo(.9),'febre',{ring:K.CORAL}))+PG(t,w(5),540,700,ic(G('scale(.9)',IC.lungs()),'respirar',{ring:K.CORAL}))+PG(t,w(6),820,700,ic(G('scale(1)',IC.steth()),'atendimento'));return s},
+ cam:tickCam(c=>[[0,540,820,1.0]],c=>({shakes:[[c.w(0,1),12],[c.w(0,5),12]],kicks:[c.w(0,6)]}))},
+sceneComments([IC.sleepy(),IC.timer(),IC.heart()],'Qual dessas regras já funciona na sua casa? Comente para ajudar outras mães.',8,10),
+sceneDuvida(t=>night(t)),
+sceneFinal('Curta, envie para quem divide as madrugadas com você, e siga o Universo Pediatria.',0,1,10,12),
+];
+start();
+</script></body></html>
