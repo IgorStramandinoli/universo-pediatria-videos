@@ -1,0 +1,148 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script>
+// ===== Reel Bebê de 1 mês · "só mama e dorme?" · modelo da Dengue (papel + Figura Dinâmica) =====
+// Uma frase do roteiro aprovado por cena. Texto = roteiro do doc, sem mudança. Cenário: sala.
+function iconCard(icon,label,r=100,o={}){return S(circ(4,8,r),K.INK,'opacity=".16" stroke="none"')+S(circ(0,0,r),K.WHITE)+(o.ring?S(circ(0,0,r-10),'none',`stroke="${o.ring}" stroke-width="8"`):'')+G(`scale(${o.is||.95})`,icon)+(label?G(`translate(0 ${r+46})`,pill(label,o.ls||38)):'')}
+function alertTint(t){return `<rect x="-1200" y="-900" width="3500" height="4100" fill="${K.CORAL}" opacity="${(.10+.07*Math.sin(t*9)).toFixed(3)}"/>`}
+function tickCam(keys,o){return (t,c)=>camAt(t,keys(c),o?o(c):{})}
+function lamp(x,fy){return Ln(`M${x} ${fy-30}V${fy-620}`,K.INK,14)+Ln(`M${x} ${fy-30}V${fy-620}`,K.HAIR,6)+S(`M${x-90} ${fy-600}L${x-60} ${fy-760}H${x+60}L${x+90} ${fy-600}Z`,K.SAL)+S(ell(x,fy-20,70,18),K.HAIR)}
+const SALA=o=>room(Object.assign({window:{x:110,y:330,w:300,h:340},shelf:{x:700,y:560},rug:{x:540,w:420}},o||{}));
+const seal=(txt,fill)=>S(rrp(-270,-70,540,140,70),fill)+TX(0,24,txt,66,K.WHITE);
+const tc=(txt,o={})=>S(rrp(-(o.w||300),-56,2*(o.w||300),112,30),o.fill||K.WHITE)+TX(0,18,txt,o.size||44,o.color||K.INK);
+const okc=(txt,o={})=>tc(txt,o)+G(`translate(${(o.w||300)-10} -50)`,check(30));
+const noc=(txt,o={})=>tc(txt,Object.assign({fill:'#FCE3DD'},o))+G(`translate(${(o.w||300)-10} -50)`,cross(30));
+const waves=(t)=>[0,1,2].map(i=>{const k=((t*1.2+i/3)%1);return Ln(`M0 ${f1(-40-k*80)}Q${f1(50+k*60)} 0 0 ${f1(40+k*80)}`,K.TEAL,8,`opacity="${(1-k).toFixed(2)}"`)}).join('');
+const miniMoro=(t)=>{const a=Math.sin(t*6)*.5+.5;return S(ell(0,30,46,34),K.MINT)+S(circ(0,-30,34),K.SKIN)+Ln(`M-30 20L${f1(-70-a*30)} ${f1(-10-a*30)}`,K.SKIN,16)+Ln(`M30 20L${f1(70+a*30)} ${f1(-10-a*30)}`,K.SKIN,16)};
+const miniWalk=(t)=>{const a=Math.sin(t*5)*16;return S(circ(0,-70,30),K.SKIN)+S(rrp(-26,-40,52,70,20),K.MINT)+Ln(`M-10 30L${f1(-14+a)} 90`,K.SKIN,14)+Ln(`M10 30L${f1(14-a)} 90`,K.SKIN,14)+Ln('M-60 -20H-30M60 -20H30',K.SKIN2||K.SKIN,14)};
+const lieScene=(t,o={})=>SALA({t,shelf:null})+G(`translate(${o.x||540} ${o.y||1440}) scale(${o.s||1.4})`,S(ell(0,40,300,50),K.MINT)+babyLie({t,face:o.face||'sleep'}));
+function hookCard(t){return PG(t,-.4,540,190,S(rrp(-420,-104,840,208,40),K.WHITE)+TX(0,-12,'Bebê de 1 mês',58)+TX(0,58,'só mama e dorme?',46,K.TEALD),{d:.3})}
+const chair=(t,o={})=>room({t,window:{x:620,y:300,w:300,h:320},frame:{x:140,y:320}})+armchair(540,FY,G(`translate(540 ${FY})`,mom({t,sit:true,pose:'hold',face:o.face||'smile',bface:o.bface||'calm'})));
+const SC=[
+{caps:['Seu bebê de ~um~ ~mês~ só mama e dorme?'],inDir:'Z',
+ draw(t,c){const w=i=>c.w(0,i);let s=lieScene(t,{y:1480});
+  s+=PG(t,-.4,280,640,iconCard(IC.drop(K.SKY),'só mama?',95),{bob:.7,bobA:5});
+  s+=PG(t,-.4,800,640,iconCard(TX(0,30,'Z',100,K.NAVY),'só dorme?',95),{bob:.7,bobA:5});
+  s+=PG(t,w(6),360,560,TX(0,0,'?',90,K.CORAL))+PG(t,w(8),880,560,TX(0,0,'?',90,K.CORAL));
+  s+=hookCard(t);return s},
+ cam:tickCam(c=>[[0,540,960,1],[c.w(0,6),400,800,1.1,.25],[c.w(0,8),680,800,1.1,.25]],c=>({kicks:[c.w(0,3),c.w(0,6),c.w(0,8)]}))},
+{caps:['Vamos falar com base em ~evidência~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=lieScene(t,{y:1480,face:t>=w(5)?'smile':'sleep'});
+  s+=PG(t,.05,280,640,iconCard(IC.drop(K.SKY),'só mama?',95))+PG(t,.05,800,640,iconCard(TX(0,30,'Z',100,K.NAVY),'só dorme?',95));
+  s+=PG(t,w(2),280,640,bigX(80),{spin:-40,d:.26})+PG(t,w(2)+.15,800,640,bigX(80),{spin:-40,d:.26});
+  s+=PG(t,w(5),540,960,tc('com base em evidência',{fill:K.TEALD,color:K.WHITE,w:290}));return s},
+ cam:tickCam(c=>[[0,540,900,1.02]],c=>({shakes:[[c.w(0,2),16]],kicks:[c.w(0,5)]}))},
+{caps:['Ele enxerga melhor entre ~vinte~ e ~trinta~ centímetros.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=chair(t);
+  if(t>=w(1)){const k=clamp((t-w(1))/.5);s+=Ln(`M540 1010L${f1(540+k*0)} ${f1(1010-k*220)}`,K.YEL,10,'stroke-dasharray="20 16"')}
+  s+=PG(t,w(4),800,880,tc('20–30 cm',{w:150,fill:K.YEL}));return s},
+ cam:tickCam(c=>[[0,540,900,1.0],[c.w(0,4),600,860,1.25,.3]],c=>({kicks:[c.w(0,4),c.w(0,6)]}))},
+{caps:['Sabe o que fica ali?'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=chair(t);s+=Ln('M540 1010L540 790',K.YEL,10,'stroke-dasharray="20 16"');
+  s+=PG(t,w(4),800,640,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1});return s},
+ cam:tickCam(c=>[[0,560,880,1.25]],c=>({kicks:[c.w(0,4)]}))},
+{caps:['O seu ~rosto~, enquanto ele mama.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=chair(t,{face:'smile',bface:'smile'});
+  if(t>=w(2))s+=sparkle(470,760,1.2,t)+sparkle(620,700,.9,t,2);
+  s+=PG(t,w(2),820,640,tc('o seu rosto',{w:180,fill:K.YEL}));return s},
+ cam:tickCam(c=>[[0,540,860,1.25]],c=>({kicks:[c.w(0,2),c.w(0,5)]}))},
+{caps:['E ~rosto~ é o que ele prefere olhar.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=chair(t,{face:'smile',bface:'smile'});
+  s+=PG(t,w(1),540,420,okc('rosto humano',{w:230}));
+  s+=PG(t,w(6),540,560,pill('o que ele prefere olhar',44,K.TEALD,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,800,1.05]],c=>({kicks:[c.w(0,1),c.w(0,6)]}))},
+{caps:['Esse olhar de pertinho ajuda a criar ~vínculo~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=chair(t,{face:'smile',bface:'smile'});
+  if(t>=w(3))s+=PG(t,w(3),600,720,IC.heart(),{s:.5,bob:.8})+PG(t,w(3)+.15,470,680,IC.heart(K.PINK),{s:.4,bob:.8});
+  s+=PG(t,w(7),540,420,tc('vínculo',{w:150,fill:K.PINK,color:K.WHITE,size:52}));return s},
+ cam:tickCam(c=>[[0,540,820,1.12]],c=>({kicks:[c.w(0,3),c.w(0,7)]}))},
+{caps:['E a sua ~voz~?'],inDir:'U',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});s+=G(`translate(400 ${FY})`,mom({t,pose:'hold',face:'smile',bface:'calm'}));
+  if(t>=w(3))s+=G('translate(620 700)',waves(t));
+  s+=PG(t,w(3),800,560,TX(0,0,'?',150,K.CORAL),{bob:1});return s},
+ cam:tickCam(c=>[[0,520,880,1.06]],c=>({kicks:[c.w(0,3)]}))},
+{caps:['Ele ouve você desde o ~quinto~ ~mês~ de gestação.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});s+=G(`translate(330 ${FY})`,mom({t,pose:'hold',face:'smile',bface:'calm'}))+G('translate(560 700)',waves(t));
+  s+=PG(t,w(5),760,620,okc('5º mês de gestação',{w:250}));return s},
+ cam:tickCam(c=>[[0,540,880,1.02]],c=>({kicks:[c.w(0,1),c.w(0,5)]}))},
+{caps:['Com um mês, já distingue a ~voz~ da ~mãe~.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});s+=G(`translate(330 ${FY})`,mom({t,pose:'hold',face:'smile',bface:'smile'}))+G('translate(560 700)',waves(t));
+  s+=PG(t,.05,780,520,okc('5º mês de gestação',{w:250}));
+  s+=PG(t,w(6),780,700,okc('1 mês: voz da mãe',{w:250}));return s},
+ cam:tickCam(c=>[[0,540,860,1.02]],c=>({kicks:[c.w(0,1),c.w(0,6)]}))},
+{caps:['Com uma semana, reconhece o seu ~cheiro~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});s+=G(`translate(330 ${FY})`,mom({t,pose:'hold',face:'smile',bface:'smile'}));
+  s+=PG(t,.05,780,520,okc('5º mês de gestação',{w:250}))+PG(t,.05,780,700,okc('1 mês: voz da mãe',{w:250}));
+  s+=PG(t,w(2),780,880,okc('1 semana: seu cheiro',{w:250}));return s},
+ cam:tickCam(c=>[[0,540,860,1.02]],c=>({kicks:[c.w(0,2),c.w(0,6)]}))},
+{caps:['Por enquanto, ~chorar~ é o único jeito de pedir.'],inDir:'D',
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});s+=crib(540,FY,G('translate(570 1300)',babyLie({t,face:t>=w(2)?'cry':'calm'})));
+  s+=PG(t,w(5),540,560,tc('choro = pedido',{w:230,fill:K.CORAL,color:K.WHITE}));return s},
+ cam:tickCam(c=>[[0,540,1000,1.04]],c=>({shakes:[[c.w(0,2),12]],kicks:[c.w(0,5)]}))},
+{caps:['E aquele ~susto~ de braços abertos?'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=lieScene(t,{y:1560,s:1.1,face:'calm'});
+  s+=PG(t,w(2),540,760,card(360,320,G('scale(1.6)',miniMoro(t))));
+  s+=PG(t,w(5),860,560,TX(0,0,'?',140,K.CORAL),{bob:1});return s},
+ cam:tickCam(c=>[[0,540,900,1.04]],c=>({shakes:[[c.w(0,2),14]],kicks:[c.w(0,5)]}))},
+{caps:['É um ~reflexo~ à sensação de queda, normal nos primeiros meses.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=lieScene(t,{y:1560,s:1.1,face:'calm'});
+  s+=PG(t,.05,540,700,card(360,320,G('scale(1.6)',miniMoro(t))+TX(0,130,'reflexo de Moro',30)));
+  s+=PG(t,w(7),540,960,okc('normal nos primeiros meses',{w:320}));return s},
+ cam:tickCam(c=>[[0,540,860,1.04]],c=>({kicks:[c.w(0,2),c.w(0,7)]}))},
+{caps:['Seguro em pé, ele até ensaia ~passinhos~.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});
+  s+=PG(t,w(0),540,760,card(380,380,G('scale(1.8)',miniWalk(t))+TX(0,170,'reflexo da marcha',30)));
+  s+=PG(t,w(6),540,1060,pill('passinhos',52,K.TEALD,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,880,1.04]],c=>({kicks:[c.w(0,0),c.w(0,6)]}))},
+{caps:['Esse reflexo ~some~ entre a quarta e a oitava semana.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t});
+  s+=PG(t,.05,540,700,card(380,380,G('scale(1.8)',miniWalk(t))+TX(0,170,'reflexo da marcha',30)));
+  s+=PG(t,w(5),540,1000,okc('some entre a 4ª e a 8ª semana',{w:340}));return s},
+ cam:tickCam(c=>[[0,540,860,1.04]],c=>({kicks:[c.w(0,2),c.w(0,5)]}))},
+{caps:['E o ~sorriso~ para você chega entre o primeiro e o segundo mês.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=lieScene(t,{y:1520,s:1.3,face:t>=w(2)?'smile':'calm'});
+  if(t>=w(2))s+=sparkle(400,1240,1,t)+sparkle(700,1220,.9,t,2);
+  s+=PG(t,w(9),540,760,tc('sorriso para você: 1º ao 2º mês',{w:360,fill:K.YEL,size:40}));return s},
+ cam:tickCam(c=>[[0,540,1000,1.04],[c.w(0,9),540,900,1.0,.3]],c=>({kicks:[c.w(0,2),c.w(0,9)]}))},
+{caps:['Não reage a ~sons~ ou não acompanha ~rostos~?','Antecipe a consulta.'],inDir:'Z',
+ draw(t,c){let s=room({t})+crib(540,FY,G('translate(570 1300)',babyLie({t,face:'calm'})))+alertTint(t);
+  s+=PG(t,c.w(0,3),540,480,noc('não reage a sons',{w:260}));
+  s+=PG(t,c.w(0,7),540,640,noc('não acompanha rostos',{w:280}));
+  s+=PG(t,c.w(1,0),540,800,okc('antecipe a consulta',{w:270,fill:K.TEALD,color:K.WHITE}));return s},
+ cam:tickCam(c=>[[0,540,860,1.0]],c=>({shakes:[[c.w(0,3),12],[c.w(0,7),12]],kicks:[c.w(1,0)]}))},
+{caps:['Nasceu ~prematuro~?','Conte pela idade corrigida.'],inDir:'R',
+ draw(t,c){let s=room({t})+crib(540,FY,G('translate(570 1300)',babyLie({t,face:'sleep'})));
+  s+=PG(t,c.w(0,1),540,520,TX(0,0,'?',150,K.CORAL),{bob:1});
+  s+=PG(t,c.w(1,2),540,720,okc('prematuro: idade corrigida',{w:330}));return s},
+ cam:tickCam(c=>[[0,540,880,1.0]],c=>({kicks:[c.w(0,1),c.w(1,2)]}))},
+{caps:['Qual dessas o seu bebê já faz? Comente para ajudar outras mães.'],inDir:'L',
+ draw(t,c){const w=i=>c.w(0,i);let s=lieScene(t,{y:1600,s:1.0,face:'smile'});
+  const L=['vê o seu rosto','ouve a sua voz','reflexos','sorriso'];
+  let b=S(rrp(-330,-260,660,520,40),K.WHITE)+TX(0,-190,'Qual ele já faz?',48);
+  L.forEach((l,i)=>{b+=TX(-230,-90+i*90,l,40,K.INK,'start')+(t>=w(5)+i*.15?G(`translate(-270 ${-104+i*90})`,check(24)):S(rrp(-292,-128+i*90,44,44,8),K.CREAM))});
+  s+=PG(t,.05,540,700,b);
+  s+=PG(t,w(7),540,1060,pill('comente aqui',50,K.TEALD,K.WHITE));return s},
+ cam:tickCam(c=>[[0,540,880,1.0]],c=>({kicks:[c.w(0,5),c.w(0,7)]}))},
+{caps:['Na dúvida, consulte o pediatra.'],inDir:'R',
+ draw(t,c){const w=i=>c.w(0,i);let s=SALA({t,shelf:{x:700,y:1000}});
+  s+=G(`translate(360 ${FY})`,mom({t,pose:'hold',face:t>=w(2)?'smile':'think',bface:'smile'}));
+  s+=PG(t,w(1),560,520,TX(0,0,'?',150,K.CORAL),{rot:10,bob:1});
+  s+=PG(t,w(2),790,640,card(320,320,G('scale(1.5)',IC.steth())));
+  s+=PG(t,w(4),930,500,check(46));
+  if(t>=w(4))s+=sparkle(640,420,1.1,t)+sparkle(950,760,.9,t,2);return s},
+ cam:tickCam(c=>[[0,480,900,1.05],[c.w(0,2),660,820,1.12,.25]],c=>({kicks:[c.w(0,1),c.w(0,4)]}))},
+{caps:['Curta, envie para uma amiga que acabou de ter um bebê, e siga o Universo Pediatria.'],inDir:'U',hold:2.4,
+ draw(t,c){const w=i=>c.w(0,i);let s=room({t});
+  s+=PG(t,.05,540,810,card(880,660,''),{d:.3});
+  s+=PG(t,.18,540,640,S(circ(0,0,124),K.TEAL)+S(circ(0,0,104),K.CREAM)+babyHead(0,16,72,'smile',t,{blink:true}));
+  s+=PG(t,.3,540,840,TX(0,0,'Universo Pediatria',70)+TX(0,58,'@universo.pediatria',38,K.GREY));
+  const btn=(x,t0,icon,lab,fill)=>{const tap=t0+.32;const pk=t>=tap?1-.12*Math.sin(clamp((t-tap)/.25)*Math.PI):1;return PG(t,t0,x,990,G(`scale(${pk.toFixed(3)})`,S(rrp(-120,-54,240,108,54),fill)+G('translate(-62 0) scale(.42)',icon)+TX(26,15,lab,42,K.WHITE)))};
+  s+=btn(290,w(0),IC.heart(K.WHITE),'Curta',K.CORAL)+btn(540,w(1),IC.send(),'Envie',K.TEALD)+btn(790,w(12),IC.plus(),'Siga',K.TEAL);
+  if(t>=w(14))s+=sparkle(170,560,1.2,t)+sparkle(910,580,1,t,2)+sparkle(860,1180,.9,t,4)+sparkle(220,1160,.8,t,1);
+  s+=PG(t,.4,540,1090,TX(0,0,'Fonte: Sociedade Brasileira de Pediatria',32,K.NAVY));return s},
+ cam:tickCam(c=>[[0,540,900,1.0]],c=>({kicks:[c.w(0,0),c.w(0,1),c.w(0,12)],push:.008}))},
+];
+start();
+</script></body></html>

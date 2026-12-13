@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v20_bebe1mes_dinamico.html'
+OUT = '/home/claude/final/v20_bebe1mes_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_bebe1mes.mp3'
+SPEED = 1.18
+MUSIC = 'bright'
+COVER_T = 1.2
+_T = [['Seu bebê de um mês só mama e dorme?'], ['Vamos falar com base em evidência.'], ['Ele enxerga melhor entre vinte e trinta centímetros.'], ['Sabe o que fica ali?'], ['O seu rosto, enquanto ele mama.'], ['E rosto é o que ele prefere olhar.'], ['Esse olhar de pertinho ajuda a criar vínculo.'], ['E a sua voz?'], ['Ele ouve você desde o quinto mês de gestação.'], ['Com um mês, já distingue a voz da mãe.'], ['Com uma semana, reconhece o seu cheiro.'], ['Por enquanto, chorar é o único jeito de pedir.'], ['E aquele susto de braços abertos?'], ['É um reflexo à sensação de queda, normal nos primeiros meses.'], ['Seguro em pé, ele até ensaia passinhos.'], ['Esse reflexo some entre a quarta e a oitava semana.'], ['E o sorriso para você chega entre o primeiro e o segundo mês.'], ['Não reage a sons ou não acompanha rostos?', 'Antecipe a consulta.'], ['Nasceu prematuro?', 'Conte pela idade corrigida.'], ['Qual dessas o seu bebê já faz? Comente para ajudar outras mães.'], ['Na dúvida, consulte o pediatra.'], ['Curta, envie para uma amiga que acabou de ter um bebê, e siga o Universo Pediatria.']]
+SCENES = [[(x, i) for i, x in enumerate(sc)] for sc in _T]
+CAPA = 'v20_bebe1mes'
