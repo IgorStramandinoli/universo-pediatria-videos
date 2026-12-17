@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v31_pilha_dinamico.html'
+OUT = '/home/claude/final/v31_pilha_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_pilha.mp3'
+SPEED = 1.2
+MUSIC = 'focus'
+COVER_T = 1.2
+CAPA = 'v31_pilha'
+_T = ["Sumiu a pilha do brinquedo, e o bebê estava perto.", "Engoliu? Pronto-socorro na hora, sem esperar sintoma.", "Por que a pressa?", "Presa no esôfago, a bateria pode causar lesão grave em duas horas.", "No caminho, não provoque vômito.", "Não dê leite nem outro líquido.", "Nem tente puxar com o dedo às cegas.", "Envie para quem tem brinquedo a pilha em casa: vai conferir hoje.", "E se ninguém viu?", "Babando muito, vomitando, difícil de engolir? Vá também.", "Dois ímãs engolidos também são urgência.", "Como evitar? Brinquedo da idade dele, com selo do Inmetro.", "Na dúvida, consulte o pediatra.", "Curta e siga o Universo Pediatria: a série continua."]
+SCENES = [[(x, 0)] for x in _T]

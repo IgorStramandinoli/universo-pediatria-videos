@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v32_leite_fraco_dinamico.html'
+OUT = '/home/claude/final/v32_leite_fraco_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_leite.mp3'
+SPEED = 1.2
+MUSIC = 'warm'
+COVER_T = 1.2
+CAPA = 'v32_leite_fraco'
+_T = ["Seu leite parece ralo? Dizem que é fraco?", "Leite fraco não existe, diz o Ministério da Saúde.", "Por que parece ralo?", "No começo, tem mais água e mata a sede.", "No fim, tem mais gordura e ajuda a ganhar peso.", "Envie para uma amiga que amamenta: ela pode ouvir isso.", "Como saber se ele mama bem?", "Seis ou mais xixis clarinhos por dia, e ganho de peso.", "Mamar oito a doze vezes por dia é normal.", "Quanto mais ele mama, mais leite você produz.", "Não ganha peso ou faz pouco xixi? Procure o pediatra.", "Na dúvida, consulte o pediatra.", "Curta e siga o Universo Pediatria: a série Vó disse continua."]
+SCENES = [[(x, 0)] for x in _T]

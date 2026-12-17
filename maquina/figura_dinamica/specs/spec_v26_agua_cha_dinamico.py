@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v26_agua_cha_dinamico.html'
+OUT = '/home/claude/final/v26_agua_cha_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_agua.mp3'
+SPEED = 1.2
+MUSIC = 'bright'
+COVER_T = 1.2
+CAPA = 'v26_agua_cha'
+_T = ["A avó mandou dar um chazinho nesse calor?", "Até seis meses, só no peito, não precisa de água nem chá.", "O leite já tem toda a água de que ele precisa.", "E no calorão? Ofereça o peito mais vezes.", "Envie para quem cuida dele: vai ouvir esse conselho também.", "Qual o problema do chazinho?", "Ele enche a barriga sem alimentar.", "E, mamando menos, o peito produz menos leite.", "Bem hidratado? Seis ou mais xixis clarinhos por dia.", "Usa fórmula? Pergunte ao pediatra sobre a água.", "Pouco xixi, olhos fundos ou não quer mamar? Pronto-socorro.", "Na dúvida, consulte o pediatra.", "Curta e siga o Universo Pediatria: a série Vó disse continua."]
+SCENES = [[(x, 0)] for x in _T]

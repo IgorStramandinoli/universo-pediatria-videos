@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v29_bateu_cabeca_dinamico.html'
+OUT = '/home/claude/final/v29_bateu_cabeca_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_cabeca.mp3'
+SPEED = 1.2
+MUSIC = 'focus'
+COVER_T = 1.2
+CAPA = 'v29_bateu_cabeca'
+_T = ["Caiu, bateu a cabeça e agora quer dormir. Pode?", "Pode, se ele não tem nenhum sinal de alerta.", "Não precisa acordar de hora em hora.", "Ao acordar, veja se age como sempre.", "E os sinais de pronto-socorro?", "Desmaio, convulsão, ou três vômitos ou mais.", "Sono demais, difícil de acordar.", "Sangue ou líquido claro no nariz ou no ouvido.", "No bebê: choro sem parar, não quer mamar, moleira estufada.", "Envie para quem fica com ele: vai saber quando correr.", "Caiu de mais de noventa centímetros? Vá na hora.", "Em casa, observe por dois dias.", "Galo? Compressa fria.", "Na dúvida, consulte o pediatra.", "Curta e siga o Universo Pediatria: a série continua."]
+SCENES = [[(x, 0)] for x in _T]

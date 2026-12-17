@@ -1,0 +1,30 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script src="comum.js"></script>
+<script>
+// ===== Reel Vó disse: banho de sol no bebê · modelo da Dengue (papel + Figura Dinâmica) · gancho duplo =====
+// Uma frase do roteiro por cena. Texto = roteiro do doc, sem mudança.
+
+GANCHO=['Antes dos 6 meses,','O QUE MUDOU?'];
+const amarelo=(fn)=>{const k=[K.SKIN,K.SKIN2,K.BLUSH];[K.SKIN,K.SKIN2,K.BLUSH]=['#F2CE5A','#DDB23E','#E9A94A'];const r=fn();[K.SKIN,K.SKIN2,K.BLUSH]=k;return r};
+const PQ=t=>parque(t),B=t=>SALA({t});
+const guarda=(x,y,s)=>G(`translate(${x} ${y}) scale(${s})`,Ln('M0 -300V330',K.HAIR,16)+S('M-260 -260Q-240 -470 0 -480Q240 -470 260 -260Q200 -300 130 -262Q66 -300 0 -262Q-66 -300 -130 -262Q-200 -300 -260 -260Z',K.CORAL)+S('M-130 -262Q-100 -420 0 -480Q100 -420 130 -262Q66 -300 0 -262Q-66 -300 -130 -262Z',K.WHITE));
+const SC=[
+cena("A avó mandou pôr o bebê no sol da manhã?",{gancho:1,bg:t=>PQ(t)+sol(560,600,1.05,t),who:(t,w)=>avo(260,FY,1,{t,pose:'point',face:'smile'})+mae(800,FY,1,{t,pose:'hold',face:t>=w(7)?'think':'calm',bface:'calm'}),it:[{i:9,x:540,y:960,q:1,size:170,rot:8}],kick:[7],cam:c=>[[0,540,940,1.0],[c.w(0,7),550,860,1.07,.25]]}),
+cena("Antes dos seis meses, sol direto não.",{gancho:2,bg:PQ,it:[{i:2,x:270,y:860,raw:G('scale(1.9)',IC.cal('6'))+G('translate(0 170)',pill('meses',42))},{i:-1,x:740,y:820,raw:t=>sol(0,0,1.35,t)},{i:6,x:740,y:820,raw:bigX(170),spin:-30}],shake:[6]}),
+cena("Nem para o amarelão: banho de sol é contraindicado.",{dir:'L',bg:B,it:[{i:-1,x:540,y:770,raw:t=>card(520,500,amarelo(()=>G('scale(1)',babyHead(0,20,160,'calm',t))))},{i:3,x:540,y:470,pill:'amarelão',size:56,fill:K.YEL,col:K.INK},{i:6,x:850,y:960,raw:t=>sol(0,0,.7,t)},{i:8,x:850,y:960,raw:bigX(90),spin:-30},{i:8,x:420,y:1120,pill:'contraindicado',size:56,fill:K.CORAL}],shake:[8]}),
+cena("E a vitamina D?",{bg:B,it:[{i:-1,x:540,y:820,raw:t=>G('scale(2.6)',IC.vitD())},{i:3,x:820,y:560,q:1,rot:10,bob:1,size:180}]}),
+cena("O pediatra receita, desde a primeira semana até os dois anos.",{dir:'L',bg:B,it:[{i:1,x:300,y:620,raw:card(300,300,G('scale(1.4)',IC.steth()))},{i:2,x:760,y:620,raw:card(300,300,G('scale(1.25)',IC.vitD()))},{i:3,x:540,y:960,raw:Ln('M-330 0H330',K.WHITE,20)},{i:5,x:220,y:960,raw:S(circ(0,0,30),K.TEAL)+G('translate(20 80)',pill('1ª semana',42))},{i:9,x:860,y:960,raw:S(circ(0,0,30),K.CORAL)+G('translate(0 80)',pill('2 anos',42))}]}),
+envieCena("Envie para a avó: no tempo dela, a orientação era outra.",[(()=>{const a=[K.HAIR];K.HAIR='#E3E4E6';const g=momHead(52);K.HAIR=a[0];return G('translate(0 16)',g+Ln(circ(-18,4,14),K.INK,4)+Ln(circ(18,4,14),K.INK,4))})(),'a avó',38],3,B),
+cena("E para passear? Sombra, roupa e chapéu.",{bg:t=>PQ(t)+sol(170,560,.6,t),who:(t,w)=>(t>=w(3)?PG(t,w(3),560,1140,guarda(0,0,1.15)):'')+mae(400,FY,1,{t,pose:'hold',face:'smile',bface:'smile'}),it:[{i:3,x:870,y:500,pill:'sombra',size:50},{i:4,x:890,y:700,ic:IC.onesie(),lb:'roupa',r:86},{i:6,x:890,y:940,ic:IC.chapeu(),lb:'chapéu',r:86}]}),
+cena("Protetor solar? Antes dos seis meses, não é recomendado.",{bg:B,it:[{i:-1,x:350,y:800,raw:card(440,520,G('scale(2.5)',IC.protetor()))},{i:4,x:800,y:660,raw:G('scale(1.5)',IC.cal('6'))},{i:4,x:800,y:820,pill:'antes dos 6 meses',size:36},{i:6,x:350,y:800,raw:bigX(150),spin:-30},{i:8,x:540,y:1130,pill:'não recomendado',size:54,fill:K.CORAL}],shake:[6]}),
+cena("Depois, sol só com roupa e protetor infantil.",{dir:'L',bg:PQ,it:[{i:0,x:540,y:500,pill:'depois dos 6 meses',size:50},{i:4,x:300,y:820,ic:IC.onesie(),lb:'roupa',r:140},{i:4,d:.15,x:415,y:712,ok:40},{i:6,x:780,y:820,ic:IC.protetor(),lb:'protetor infantil',r:140,ls:36},{i:6,d:.15,x:895,y:712,ok:40}]}),
+cena("E fuja das dez da manhã às três da tarde.",{bg:t=>PQ(t),it:[{i:-1,x:540,y:620,raw:t=>sol(0,0,1.1,t)},{i:3,x:290,y:920,raw:G('scale(1.25)',IC.digital('10h'))},{i:6,x:540,y:925,raw:Ln('M-50 0H40M8 -32L46 0L8 32',K.WHITE,18)},{i:7,x:790,y:920,raw:G('scale(1.25)',IC.digital('15h'))},{i:8,x:540,y:1110,pill:'evite o sol',size:56,fill:K.CORAL}],shake:[1]}),
+cena("Pele ou olhos amarelados? Leve ao pediatra.",{bg:B,it:[{i:-1,x:330,y:760,raw:t=>card(420,420,amarelo(()=>babyHead(0,14,128,'calm',t)))},{i:3,x:330,y:1040,pill:'amarelado',size:50,fill:K.YEL,col:K.INK},{i:6,x:780,y:760,raw:card(340,340,G('scale(1.6)',IC.steth()))},{i:6,d:.15,x:930,y:600,ok:44}]}),
+duvida(B),
+final("Curta e siga o Universo Pediatria: a série Vó disse continua.",'Fonte: Sociedade Brasileira de Pediatria',B)];
+
+start();
+</script></body></html>

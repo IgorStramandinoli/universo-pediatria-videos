@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v27_ceia_natal_dinamico.html'
+OUT = '/home/claude/final/v27_ceia_natal_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_ceia.mp3'
+SPEED = 1.2
+MUSIC = 'bright'
+COVER_T = 1.2
+CAPA = 'v27_ceia_natal'
+_T = ["Todo mundo quer dar uma provinha da ceia ao bebê?", "A partir dos seis meses, pode a comida da família, amassada.", "Sem açúcar, sem mel e sem ultraprocessados.", "E o que faz engasgar?", "Castanha, nozes, pipoca e uva inteira.", "Redondos ou duros, e ele ainda não mastiga direito.", "Envie para quem faz a sobremesa: vai lembrar do bebê.", "Como oferecer? Sentado, em pedaços pequenos, com você do lado.", "Nunca deitado, andando ou chorando.", "Engasgou e tosse forte? Deixe tossir.", "Não consegue respirar? Comece a manobra e ligue cento e noventa e dois.", "Na dúvida, consulte o pediatra.", "Curta e siga o Universo Pediatria: uma dúvida por dia."]
+SCENES = [[(x, 0)] for x in _T]

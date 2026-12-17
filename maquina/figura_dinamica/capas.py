@@ -8,7 +8,23 @@
 #   - O que fica: personagens grandes no alto e o título grande amarelo na frente.
 P = '/home/claude/dyn/v17_umbigo_dinamico.html'
 def c(l1, l2, draw, **k): return dict(page=P, cena=0, t=.9, l1=l1, l2=l2, draw=draw, **k)
+def cp(slug, l1, l2, draw, **k): return dict(page='/home/claude/dyn/%s_dinamico.html' % slug, cena=0, t=.9, l1=l1, l2=l2, draw=draw, **k)
 CAPAS = {
+  # ---- 21 a 29/12/2026 (gancho duplo) ----
+  'v26_agua_cha': cp('v26_agua_cha', 'Chazinho no calor', 'Pode dar?',
+      "CN.cozinha(t)+CN.avo(270,1780,1.5,{t,pose:'point',face:'smile'})+CN.mae(800,1800,1.5,{t,pose:'hold',face:'think',bface:'calm'})+CN.at(560,560,1.5,IC.cha(.4))"),
+  'v27_ceia_natal': cp('v27_ceia_natal', 'Ceia de Natal', 'O bebê pode?',
+      "CN.cor('#1E5B47')+CN.listras('#256A53',60,1500)+pisca(.2,300)+CN.chao(1500,'#8A4B2E','#743C23')+arvore(150,1540,2.1,t)+CN.mae(400,1790,1.45,{t,pose:'feed',face:'smile'})+CN.cadeirao(770,1760,1.3,{face:'smile'})+CN.at(690,900,1.25,IC.uva())"),
+  'v28_dia_pela_noite': cp('v28_dia_pela_noite', 'Ele troca o dia', 'Pela noite?',
+      "CN.quartoNoite(t)+CN.abajur(130,1010,1.2)+CN.mae(480,1830,1.75,{t,pose:'hold',face:'shock',bface:'smile'})+CN.at(850,820,1.5,IC.digital('3:00'))+sparkle(110,560,2,t,0,K.YEL)", y=1200),
+  'v29_bateu_cabeca': cp('v29_bateu_cabeca', 'Bateu a cabeça', 'Pode dormir?',
+      "CN.quartoCasal({wall:'#1F8E86',pc:'#289B92',hora:'dia',cort:'#FFE3A0',cab:'#14625D',col:'#FFE3A0',piso:'#8A5535',piso2:'#754527',jx:420})+CN.mae(240,1800,1.5,{t,pose:'shock',face:'shock'})+CN.at(720,1800,2.5,babySit({t,face:'cry'})+S(circ(50,-392,22),K.CORAL)+burstArc(50,-396,36,-150,-30,4,t,16))", y=1440),
+  'v30_banho_de_sol': cp('v30_banho_de_sol', 'Vó disse:', 'Banho de sol?',
+      "CN.cor('#FFD45C')+CN.brilho(540,420,620,'#FFF6C9',.9)+sol(540,430,1.9,t)+F('M-200 1010Q200 880 560 990Q900 890 1280 1020V2120H-200Z','#4F9E63')+F('M-200 1330Q540 1250 1280 1330V2120H-200Z','#3F8A55')+CN.avo(250,1800,1.5,{t,pose:'point',face:'smile'})+CN.mae(810,1810,1.5,{t,pose:'hold',face:'worry',bface:'calm'})"),
+  'v31_pilha': cp('v31_pilha', 'Sumiu a pilha', 'Engoliu?',
+      "CN.cor('#5B3F94')+CN.listras('#664AA1',64,1500)+CN.janela(60,260,250,320,'tarde','#F6C667')+CN.chao(1480,'#3F2C63','#352454')+CN.E(540,1720,560,130,'#F6C667')+CN.E(540,1720,450,96,'#FBE0A0')+CN.mae(230,1780,1.45,{t,pose:'shock',face:'shock'})+CN.at(690,1790,2.35,babySit({t,face:'calm'}))+CN.at(860,470,2.1,IC.pilhaBotao())+CN.at(850,1640,1.5,IC.carrinho(1))", y=1400),
+  'v32_leite_fraco': cp('v32_leite_fraco', 'Vó disse:', 'Leite fraco?',
+      "CN.quartoBebe({t,wall:'#EE9DB0',pc:'#F3B0C0',cort:'#FFFDF6'})+CN.at(400,1700,1.5,armchair(0,0,''))+CN.mae(400,1720,1.5,{t,pose:'hold',sit:true,face:'worry',bface:'calm'})+CN.avo(890,1790,1.5,{t,pose:'chin',face:'think'})+CN.at(690,480,1.5,IC.milk())"),
   # ---- próximos (roteiros ainda "Para validar"; confira o título com o gancho aprovado antes de usar) ----
   'prox_diarreia': c('Diarreia no calor', 'Cortar a comida?',
       "CN.varanda(t)+CN.mae(300,1790,1.5,{t,pose:'chin',face:'think'})+CN.cadeirao(760,1760,1.22,{face:'sick'})"),

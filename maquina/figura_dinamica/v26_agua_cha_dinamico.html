@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script src="comum.js"></script>
+<script>
+// ===== Reel Vó disse: água ou chazinho no calor? · modelo da Dengue (papel + Figura Dinâmica) · gancho duplo =====
+// Uma frase do roteiro por cena. Texto = roteiro do doc, sem mudança.
+
+GANCHO=['Até os 6 meses,','O QUE ELE PODE BEBER'];
+const COZ=(t)=>kitchen({t,window:{x:390,y:470,w:300,h:260}});
+const barriga=(t,k)=>babySit({t,face:'calm'})+`<clipPath id="bar"><path d="${ell(0,-112,62,66)}"/></clipPath>`+F(ell(0,-112,62,66),K.CREAM)+`<g clip-path="url(#bar)">`+F(`M-80 ${f1(-46-128*k+Math.sin(t*5)*3)}H80V0H-80Z`,'#C98A3E')+'</g>'+Ln(ell(0,-112,62,66),K.INK,5);
+const SC=[
+cena("A avó mandou dar um chazinho nesse calor?",{gancho:1,bg:COZ,who:(t,w)=>avo(270,FY,1,{t,pose:'point',face:'smile'})+mae(800,FY,1,{t,pose:'hold',face:t>=w(5)?'think':'calm',bface:'calm'}),
+ it:[{i:-1,x:520,y:640,ic:IC.cha(0),r:112},{i:7,x:540,y:960,raw:t=>sol(0,0,.62,t)}],kick:[5],cam:c=>[[0,540,930,1.0],[c.w(0,5),530,840,1.08,.25]]}),
+cena("Até seis meses, só no peito, não precisa de água nem chá.",{gancho:2,bg:COZ,who:(t)=>mae(300,FY,1,{t,pose:'hold',face:'smile',bface:'smile'}),
+ it:[{i:1,x:560,y:600,raw:G('scale(1.15)',IC.cal('6'))+G('translate(0 108)',pill('meses',34))},{i:9,x:770,y:700,ic:IC.cup(),lb:'água',r:100},{i:9,d:.18,x:852,y:630,no:34},{i:11,x:770,y:1010,ic:IC.cha(0),lb:'chá',r:100},{i:11,d:.12,x:852,y:940,no:34}],shake:[11]}),
+cena("O leite já tem toda a água de que ele precisa.",{dir:'L',bg:COZ,who:(t)=>mae(280,FY,1,{t,pose:'hold',face:'smile',bface:'calm'}),
+ it:[{i:1,x:740,y:760,raw:card(400,440,G('translate(0 -40) scale(2)',IC.milk())+G('translate(0 160)',pill('leite materno',38)))},{i:6,x:600,y:520,raw:G('scale(.75)',IC.tear()),bob:1},{i:6,d:.1,x:740,y:470,raw:G('scale(.95)',IC.tear()),bob:1},{i:6,d:.2,x:880,y:520,raw:G('scale(.75)',IC.tear()),bob:1},{i:10,x:930,y:960,ok:48}]}),
+cena("E no calorão? Ofereça o peito mais vezes.",{bg:t=>parque(t),who:(t,w)=>mae(330,FY,1,{t,pose:'hold',face:t>=w(3)?'smile':'worry',bface:t>=w(3)?'smile':'calm',bflush:true}),
+ it:[{i:2,x:800,y:500,raw:t=>sol(0,0,1.05,t)},{i:5,x:770,y:820,ic:IC.mama(),lb:'peito',r:112},{i:6,x:770,y:1090,pill:'mais vezes',size:56,fill:K.TEALD}]}),
+envieCena("Envie para quem cuida dele: vai ouvir esse conselho também.",[G('translate(0 16)',momHead(52)),'quem cuida dele',32],3,COZ),
+cena("Qual o problema do chazinho?",{bg:COZ,it:[{i:-1,x:540,y:820,raw:t=>G('scale(2.5)',IC.cha(t))},{i:4,x:800,y:560,q:1,rot:12,bob:1}],cam:c=>[[0,540,900,1.0],[c.w(0,4),600,800,1.1,.25]]}),
+cena("Ele enche a barriga sem alimentar.",{dir:'L',bg:COZ,it:[{i:-1,x:430,y:800,raw:t=>card(520,520,G('translate(8 10) scale(1.45)',IC.estomago(t,eo((t-.35)/1.1))))},{i:1,x:850,y:640,ic:IC.cha(0),lb:'barriga cheia',r:108,ls:36},{i:4,x:540,y:1130,pill:'sem alimentar',size:54,fill:K.CORAL}],shake:[4]}),
+cena("E, mamando menos, o peito produz menos leite.",{bg:t=>SALA({t}),it:[{i:1,x:280,y:760,ic:IC.mama(),lb:'mama menos',r:130},{i:2,x:440,y:640,raw:G('scale(.95)',IC.arrowDown(K.CORAL)),bob:1},{i:4,x:790,y:760,ic:IC.milk(),lb:'menos leite',r:130},{i:6,x:950,y:640,raw:G('scale(.95)',IC.arrowDown(K.CORAL)),bob:1},{i:3,x:540,y:770,raw:Ln('M-60 0H44M12 -34L50 0L12 34',K.YEL,18)}],shake:[6]}),
+cena("Bem hidratado? Seis ou mais xixis clarinhos por dia.",{dir:'L',bg:t=>SALA({t}),it:[{i:1,x:540,y:470,pill:'bem hidratado?',size:54},...[0,1,2,3,4,5].map(k=>({i:2,d:k*.11,x:260+(k%3)*280,y:690+Math.floor(k/3)*240,ic:IC.xixi(),r:96,bob:.5})),{i:6,x:540,y:1120,pill:'6 ou mais, clarinhos',size:50,fill:K.TEALD},{i:8,x:900,y:1060,ok:44}]}),
+cena("Usa fórmula? Pergunte ao pediatra sobre a água.",{bg:COZ,it:[{i:1,x:260,y:660,ic:IC.bottle(),lb:'fórmula',r:120},{i:4,x:800,y:680,raw:card(340,340,G('scale(1.6)',IC.steth()))},{i:7,x:540,y:930,ic:IC.cup(),lb:'água?',r:110}]}),
+cena("Pouco xixi, olhos fundos ou não quer mamar? Pronto-socorro.",{bg:t=>SALA({t}),tint:0,it:[{i:1,x:210,y:980,ic:G('scale(1)',IC.diaper()),lb:'pouco xixi',r:108,ring:K.CORAL,ls:36},{i:3,x:540,y:980,ic:IC.olhosFundos(),lb:'olhos fundos',r:108,ring:K.CORAL,ls:36},{i:6,x:870,y:980,ic:IC.naoMama(),lb:'não mama',r:108,ring:K.CORAL,ls:36},ps(8,540,590,1.15)],shake:[8]}),
+duvida(COZ),
+final("Curta e siga o Universo Pediatria: a série Vó disse continua.",['Fontes: Ministério da Saúde (Guia Alimentar)','e Sociedade Brasileira de Pediatria'],COZ)];
+
+start();
+</script></body></html>

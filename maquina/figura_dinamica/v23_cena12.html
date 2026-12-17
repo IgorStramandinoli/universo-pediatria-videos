@@ -1,0 +1,14 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script><script src="icones2.js"></script><script src="comum.js"></script>
+<script>
+// Bebê de 2 meses, cena 12 refeita: Tutu acordado, de barriga para cima, num tapete plano, sem coberta nem almofada
+const CH=t=>room({t,rug:{x:540,w:420}});
+const SC=[
+{caps:['x'],inDir:'R',draw:t=>CH(t)},
+cena('~Não reage~ a sons altos ou ~não olha~ seu rosto? Antecipe a consulta.',{dir:'U',bg:CH,tint:0,
+ who:(t,w)=>S(ell(540,1620,400,62),K.MINT)+Ln(ell(540,1620,364,48),K.SAL,5,'stroke-dasharray="26 20"')+G('translate(560 1588) scale(1.35)',dormindo(t,{face:'calm'})),
+ it:[{i:3,x:285,y:610,ic:IC.mute(),lb:'sons altos',r:132,ring:K.CORAL,ls:42},{i:3,d:.12,x:390,y:505,no:38},{i:8,x:795,y:610,ic:G('translate(0 16)',momHead(56)),lb:'seu rosto',r:132,ring:K.CORAL,ls:42},{i:8,d:.12,x:900,y:505,no:38},{i:10,x:540,y:960,pill:'antecipe a consulta',size:60,fill:K.TEALD},{i:10,d:.12,x:905,y:905,ok:34},{i:12,d:.25,x:540,y:1096,pill:'prematuro: conte a idade corrigida',size:40}],shake:[0]}),
+{caps:['y'],inDir:'R',draw:t=>CH(t)}];
+start();
+</script></body></html>

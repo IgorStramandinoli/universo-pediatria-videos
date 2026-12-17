@@ -1,0 +1,29 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script src="comum.js"></script>
+<script>
+// ===== Reel Vó disse: seu leite é fraco · modelo da Dengue (papel + Figura Dinâmica) · gancho duplo =====
+// Uma frase do roteiro por cena. Texto = roteiro do doc, sem mudança.
+
+GANCHO=['Leite fraco?','COMO SABER SE ELE MAMA BEM'];
+const Q=t=>QUARTO({t}),B=t=>SALA({t});
+const copo=(c,c2,k,t)=>S('M-110 -170H110L88 190Q0 214 -88 190Z',K.WHITE)+`<clipPath id="cp${c2.slice(1)}"><path d="M-98 -160H98L78 182Q0 202 -78 182Z"/></clipPath><g clip-path="url(#cp${c2.slice(1)})">`+F(`M-130 ${f1(200-300*k+Math.sin(t*4)*4)}H130V220H-130Z`,c)+F(`M-130 ${f1(200-300*k+Math.sin(t*4)*4)}H130V${f1(216-300*k)}H-130Z`,c2)+'</g>'+Ln('M-110 -170H110L88 190Q0 214 -88 190Z',K.INK,6);
+const SC=[
+cena("Seu leite parece ralo? Dizem que é fraco?",{gancho:1,bg:Q,who:(t,w)=>armchair(380,FY,mae(380,FY,1,{t,pose:'hold',sit:true,face:t>=w(4)?'worry':'calm',bface:'calm'})),fx:(t,w)=>t>=w(4)?PG(t,w(4),850,FY,avo(0,0,.98,{t,pose:'point',face:'think'})):'',it:[{i:1,x:760,y:560,ic:IC.milk(),r:104}],cam:c=>[[0,540,940,1.0],[c.w(0,4),600,920,1.04,.3]]}),
+cena("Leite fraco não existe, diz o Ministério da Saúde.",{gancho:2,bg:Q,it:[{i:-1,x:540,y:800,raw:card(520,420,G('translate(0 -10) scale(2.3)',IC.milk()))},{i:1,x:540,y:1060,pill:'leite fraco',size:56},{i:2,x:540,y:1060,raw:Ln('M-200 0H200',K.CORAL,16)},{i:3,x:790,y:600,raw:S(rrp(-150,-50,300,100,24),K.CORAL)+TX(0,20,'NÃO EXISTE',48,K.WHITE),rot:8,spin:10}],shake:[3]}),
+cena("Por que parece ralo?",{dir:'L',bg:Q,who:(t)=>mae(400,FY,1.05,{t,pose:'chin',face:'think'}),it:[{i:3,x:780,y:640,q:1,rot:10,bob:1,size:200}]}),
+cena("No começo, tem mais água e mata a sede.",{bg:Q,it:[{i:1,x:540,y:490,pill:'começo da mamada',size:50},{i:-1,x:360,y:830,raw:t=>copo('#D8EAF3','#EAF5FA',eo(t/.9),t)},{i:4,x:780,y:720,ic:IC.tear(),lb:'mais água',r:116},{i:8,x:780,y:1040,pill:'mata a sede',size:50,fill:K.TEALD}]}),
+cena("No fim, tem mais gordura e ajuda a ganhar peso.",{dir:'L',bg:Q,it:[{i:1,x:540,y:490,pill:'fim da mamada',size:50},{i:-1,x:360,y:830,raw:t=>copo('#F6E2A8','#FBF0CF',eo(t/.9),t)},{i:4,x:780,y:720,ic:IC.drop(K.YEL),lb:'mais gordura',r:116},{i:9,x:780,y:1040,pill:'ajuda no peso',size:50,fill:K.TEALD}]}),
+envieCena("Envie para uma amiga que amamenta: ela pode ouvir isso.",[IC.mama(),'amiga que amamenta',28],5,Q),
+cena("Como saber se ele mama bem?",{bg:Q,who:(t)=>mae(330,FY,1.02,{t,pose:'hold',face:'think',bface:'smile'}),it:[{i:5,x:790,y:660,q:1,rot:10,bob:1,size:200}]}),
+cena("Seis ou mais xixis clarinhos por dia, e ganho de peso.",{dir:'U',bg:B,it:[...[0,1,2,3,4,5].map(k=>({i:0,d:k*.1,x:200+(k%3)*200,y:560+Math.floor(k/3)*210,ic:IC.xixi(),r:84,bob:.5})),{i:4,x:400,y:960,pill:'6 ou mais por dia',size:48,fill:K.TEALD},{i:10,x:840,y:900,ic:IC.balanca(),lb:'ganho de peso',r:130,ls:34},{i:10,d:.15,x:940,y:790,ok:42}]}),
+cena("Mamar oito a doze vezes por dia é normal.",{bg:Q,who:(t)=>mae(300,FY,1,{t,pose:'hold',face:'smile',bface:'calm'}),it:[{i:1,x:660,y:700,raw:S(circ(0,0,100),K.TEAL)+TX(0,36,'8',110,K.WHITE)},{i:2,x:785,y:705,q:'a',size:70,col:K.WHITE},{i:3,x:910,y:700,raw:S(circ(0,0,100),K.TEAL)+TX(0,36,'12',100,K.WHITE)},{i:5,x:785,y:880,pill:'vezes por dia',size:46},{i:8,x:785,y:1030,pill:'é normal',size:54,fill:K.TEALD}]}),
+cena("Quanto mais ele mama, mais leite você produz.",{bg:Q,it:[{i:3,x:280,y:780,ic:IC.mama(),lb:'mama mais',r:140},{i:3,d:.15,x:440,y:640,raw:G('scale(1)',IC.arrowUp(K.GREEN)),bob:1},{i:4,x:540,y:790,raw:Ln('M-50 0H40M8 -32L46 0L8 32',K.YEL,18)},{i:5,x:800,y:780,ic:IC.milk(),lb:'mais leite',r:140},{i:5,d:.15,x:960,y:640,raw:G('scale(1)',IC.arrowUp(K.GREEN)),bob:1}]}),
+cena("Não ganha peso ou faz pouco xixi? Procure o pediatra.",{dir:'L',bg:B,tint:0,it:[{i:2,x:290,y:980,ic:IC.balanca(),lb:'não ganha peso',r:126,ring:K.CORAL,ls:36},{i:2,d:.15,x:395,y:880,raw:G('scale(.7)',IC.arrowDown(K.CORAL))},{i:6,x:790,y:980,ic:IC.diaper(),lb:'pouco xixi',r:126,ring:K.CORAL,ls:36},{i:9,x:540,y:620,raw:card(340,320,G('scale(1.55)',IC.steth()))}],shake:[9]}),
+duvida(Q),
+final("Curta e siga o Universo Pediatria: a série Vó disse continua.",['Fontes: Ministério da Saúde','e Sociedade Brasileira de Pediatria'],Q)];
+
+start();
+</script></body></html>

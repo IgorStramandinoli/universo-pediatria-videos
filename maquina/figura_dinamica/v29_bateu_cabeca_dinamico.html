@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script src="comum.js"></script>
+<script>
+// ===== Reel Pronto-socorro ou espera? Caiu e bateu a cabeça · modelo da Dengue (papel + Figura Dinâmica) · gancho duplo =====
+// Uma frase do roteiro por cena. Texto = roteiro do doc, sem mudança.
+
+GANCHO=['Bateu a cabeça:','OS SINAIS DE PRONTO-SOCORRO'];
+const B=t=>SALA({t});
+const tutuGalo=(t,face)=>babySit({t,face})+S(circ(46,-392,20),K.CORAL)+burstArc(46,-396,32,-150,-30,4,t,16);
+const SC=[
+cena("Caiu, bateu a cabeça e agora quer dormir. Pode?",{gancho:1,bg:B,who:(t,w)=>mae(290,FY,1,{t,pose:'shock',face:'shock'})+G(`translate(740 ${FY+6}) scale(1.5)`,tutuGalo(t,t>=w(7)?'sleep':'cry')),
+ it:[{i:7,x:900,y:800,raw:TX(0,0,'Z',90,K.WHITE)+TX(54,-56,'z',60,K.WHITE),bob:1},{i:8,x:560,y:640,q:1,rot:8,size:190}],shake:[1]}),
+cena("Pode, se ele não tem nenhum sinal de alerta.",{gancho:2,bg:t=>QUARTO({t}),who:(t)=>G('translate(-216 -600) scale(1.4)',berco(540,t)),it:[{i:0,x:260,y:620,pill:'pode',size:70,fill:K.TEALD},{i:3,x:640,y:620,pill:'sem sinal de alerta',size:46},{i:8,x:910,y:560,ok:44}],cam:c=>[[0,540,950,.98]]}),
+cena("Não precisa acordar de hora em hora.",{dir:'L',bg:t=>QUARTO({t}),it:[{i:-1,x:540,y:800,raw:t=>S(circ(0,0,230),K.WHITE)+Ln(circ(0,0,230),K.INK,14)+[...Array(12)].map((_,i)=>F(circ(Math.sin(i*Math.PI/6)*186,-Math.cos(i*Math.PI/6)*186,i%3?8:14),K.INK)).join('')+Ln(`M0 0L${f1(Math.sin(t*2.4)*150)} ${f1(-Math.cos(t*2.4)*150)}`,K.INK,14)+Ln('M0 0L70 60',K.INK,18)},{i:4,x:540,y:800,raw:bigX(210),spin:-30}],shake:[4]}),
+cena("Ao acordar, veja se age como sempre.",{bg:t=>QUARTO({t}),who:(t,w)=>mae(280,FY,1,{t,pose:'stand',face:'smile'})+G(`translate(730 ${FY+6}) scale(1.5)`,babySit({t,face:'smile',arms:t>=w(3)?'up':'down'})),it:[{i:1,x:720,y:540,raw:t=>sol(0,0,.75,t)},{i:5,x:930,y:700,ok:46}]}),
+cena("E os sinais de pronto-socorro?",{dir:'U',bg:B,tint:4,it:[ps(4,540,800,1.9),{i:2,x:540,y:1090,pill:'sinais de alerta',size:58,fill:K.CORAL}],shake:[4]}),
+cena("Desmaio, convulsão, ou três vômitos ou mais.",{bg:B,tint:0,it:[{i:0,x:230,y:740,ic:IC.tonto(),lb:'desmaio',r:128,ring:K.CORAL},{i:1,x:540,y:1010,ic:IC.convulsao(),is:.95,lb:'convulsão',r:128,ring:K.CORAL},{i:4,x:850,y:740,ic:IC.vomit(),lb:'3 vômitos ou mais',r:128,ring:K.CORAL,ls:34},{i:4,d:.12,x:940,y:640,raw:S(circ(0,0,46),K.CORAL)+TX(0,20,'3+',50,K.WHITE)}]}),
+cena("Sono demais, difícil de acordar.",{dir:'L',bg:B,tint:0,it:[{i:-1,x:540,y:780,raw:card(520,480,G('translate(-30 10) scale(2.2)',IC.sleepy()))},{i:2,x:540,y:1110,pill:'difícil de acordar',size:56,fill:K.CORAL}],shake:[2]}),
+cena("Sangue ou líquido claro no nariz ou no ouvido.",{bg:B,tint:0,it:[{i:-1,x:540,y:780,raw:card(560,500,G('translate(-8 14) scale(2.3)',IC.nariz()))},{i:5,x:300,y:1110,pill:'nariz',size:54,fill:K.CORAL},{i:8,x:760,y:1110,pill:'ouvido',size:54,fill:K.CORAL}],kick:[0,2]}),
+cena("No bebê: choro sem parar, não quer mamar, moleira estufada.",{dir:'L',bg:B,tint:0,it:[{i:1,x:540,y:480,pill:'no bebê',size:56},{i:2,x:230,y:760,ic:babyHead(0,0,68,'cry',.4),lb:'choro sem parar',r:126,ring:K.CORAL,ls:34,is:1.1},{i:6,x:850,y:760,ic:IC.naoMama(),lb:'não quer mamar',r:126,ring:K.CORAL,ls:34},{i:8,x:540,y:990,ic:IC.moleira(),lb:'moleira estufada',r:126,ring:K.CORAL,ls:34}]}),
+envieCena("Envie para quem fica com ele: vai saber quando correr.",[G('translate(0 16)',momHead(52)),'quem fica com ele',32],3,B),
+cena("Caiu de mais de noventa centímetros? Vá na hora.",{bg:B,tint:6,who:(t,w)=>S(rrp(330,FY-420,420,420,18),K.WHITE)+S(rrp(356,FY-380,368,150,12),K.STRIPE)+S(rrp(356,FY-206,368,150,12),K.STRIPE)+S(rrp(310,FY-470,460,70,34),K.MINT),
+ it:[{i:3,x:870,y:FY-235,raw:Ln('M0 -235V235M-34 -200L0 -235L34 -200M-34 200L0 235L34 200',K.YEL,16)},{i:4,x:860,y:980,pill:'90 cm',size:64,fill:K.CORAL},{i:-1,x:540,y:900,raw:G('rotate(-24) scale(.9)',dormindo(0,{face:'shock'}))},{i:6,x:300,y:560,raw:G('scale(.95)',IC.hospital())}],shake:[0,6],cam:c=>[[0,560,940,1.0]]}),
+cena("Em casa, observe por dois dias.",{bg:B,who:(t)=>mae(300,FY,1,{t,pose:'hold',face:'calm',bface:'smile'}),it:[{i:4,x:770,y:740,raw:G('scale(2)',IC.cal('2',K.TEAL))},{i:5,x:770,y:960,pill:'dias de olho',size:50}]}),
+cena("Galo? Compressa fria.",{dir:'L',bg:B,it:[{i:-1,x:540,y:800,raw:card(560,520,G('translate(-20 20) scale(2.4)',IC.galo()))},{i:1,x:540,y:1120,pill:'compressa fria',size:60,fill:K.TEALD}]}),
+duvida(B),
+final("Curta e siga o Universo Pediatria: a série continua.",'Fonte: Sociedade Brasileira de Pediatria',B)];
+
+start();
+</script></body></html>

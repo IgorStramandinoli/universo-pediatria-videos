@@ -1,0 +1,34 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script src="comum.js"></script>
+<script>
+// ===== Reel O bebê troca o dia pela noite · modelo da Dengue (papel + Figura Dinâmica) · gancho duplo =====
+// Uma frase do roteiro por cena. Texto = roteiro do doc, sem mudança.
+
+GANCHO=['Dormir à noite:','QUANDO ELE APRENDE?'];
+const D=t=>QUARTO({t}),Nt=t=>QUARTO({t,night:true});
+const bercoVazio=(x,t,inner)=>crib(x,FY,inner||'');
+const D0=t=>room({t,rug:{x:540,w:420}});
+const lampada=(x)=>`<radialGradient id="lz"><stop offset="0" stop-color="#FFD98A" stop-opacity=".6"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>`+Ln(`M${x} ${FY-30}V${FY-560}`,K.HAIR,14)+S(`M${x-80} ${FY-540}L${x-52} ${FY-680}H${x+52}L${x+80} ${FY-540}Z`,K.YEL)+S(ell(x,FY-20,64,16),K.HAIR)+`<circle cx="${x}" cy="${FY-600}" r="420" fill="url(#lz)"/>`;
+const lua=S('M30 -66A70 70 0 1 0 66 34A54 54 0 1 1 30 -66Z',K.YEL);
+const SC=[
+cena("Dorme o dia inteiro e, de madrugada, quer festa?",{gancho:1,bg:Nt,who:(t,w)=>bercoVazio(800,t)+mae(440,FY+20,1.2,{t,pose:'hold',face:t>=w(6)?'shock':'worry',bface:t>=w(6)?'smile':'sleep'}),
+ it:[{i:6,x:800,y:640,raw:G('scale(1.2)',IC.digital('3:00'))},{i:8,x:190,y:640,raw:t=>sparkle(0,0,1.9,t,0,K.YEL)},{i:8,d:.1,x:130,y:860,raw:t=>sparkle(0,0,1.5,t,2,K.YEL)},{i:8,d:.2,x:440,y:820,raw:t=>sparkle(0,0,1.2,t,3,K.YEL)}],cam:c=>[[0,540,940,1.0],[c.w(0,7),500,860,1.08,.25]]}),
+cena("É normal: o recém-nascido não diferencia dia e noite.",{gancho:2,bg:D0,who:(t)=>'',it:[{i:6,x:250,y:700,raw:t=>S(circ(0,0,150),K.SKY)+sol(0,0,.62,t)},{i:7,x:540,y:700,q:'=',size:150,col:K.WHITE},{i:8,x:830,y:700,raw:S(circ(0,0,150),'#26305F')+G('scale(1.1)',lua)},{i:3,x:540,y:1000,raw:G('scale(1.35)',babyHead(0,0,84,'calm',.2))},{i:1,x:200,y:1080,pill:'é normal',size:50,fill:K.TEALD}]}),
+cena("Começa a mudar por volta dos dois ou três meses.",{dir:'L',bg:D,it:[{i:6,x:300,y:760,raw:G('scale(2.1)',IC.cal('2',K.TEAL))},{i:7,x:540,y:770,q:'ou',size:70,col:K.WHITE},{i:8,x:780,y:760,raw:G('scale(2.1)',IC.cal('3',K.TEAL))},{i:9,x:540,y:1010,pill:'meses',size:64}]}),
+cena("Dá para ajudar?",{bg:D,who:(t)=>mae(420,FY,1.05,{t,pose:'chin',face:'think'}),it:[{i:2,x:760,y:620,q:1,rot:10,bob:1,size:190}]}),
+cena("De dia, casa clara, com sons e movimento.",{bg:t=>SALA({t}),who:(t)=>mae(310,FY,1,{t,pose:'hold',face:'smile',bface:'smile'}),it:[{i:1,x:780,y:540,raw:t=>sol(0,0,.85,t)},{i:3,x:780,y:750,pill:'casa clara',size:50},{i:5,x:700,y:940,ic:IC.voiceLow(),lb:'sons',r:92},{i:7,x:910,y:940,ic:babyHead(0,0,66,'smile',1)+Ln('M-92 -20L-104 0L-92 20M92 -20L104 0L92 20',K.INK,6),lb:'movimento',r:92,ls:32}]}),
+cena("De noite, luz fraca e ambiente calmo.",{dir:'L',bg:t=>Nt(t)+lampada(880),who:(t)=>berco(400,t),it:[{i:1,x:560,y:560,raw:G('scale(1.15)',lua)},{i:3,x:820,y:700,pill:'luz fraca',size:50},{i:6,x:420,y:860,ic:IC.mute(),lb:'calmo',r:88}]}),
+envieCena("Envie para quem divide a madrugada: os dois fazem igual.",[G('translate(-40 14)',momHead(44))+G('translate(50 14)',S(circ(0,0,46),K.SKIN)+S('M-48 -4Q-50 -54 0 -54Q50 -54 48 -4Q30 -30 0 -28Q-30 -30 -48 -4Z',K.HAIR)+F(circ(-15,2,5),K.INK)+F(circ(15,2,5),K.INK)+Ln('M-12 20Q0 28 12 20',K.INK,4)),'os dois',36],5,D),
+cena("Acordou? Pode ser para mamar, e isso é esperado.",{bg:t=>Nt(t)+lampada(930),who:(t)=>armchair(420,FY,mae(420,FY,1,{t,pose:'hold',sit:true,face:'smile',bface:'calm'})),it:[{i:4,x:800,y:640,ic:IC.milk(),lb:'para mamar',r:108},{i:8,x:890,y:560,ok:40}]}),
+cena("Fique perto até ele acalmar.",{bg:t=>Nt(t),who:(t,w)=>berco(700,t,{face:t>=w(4)?'sleep':'calm'})+mae(260,FY,1,{t,pose:'point',face:'smile'}),it:[{i:4,x:700,y:780,raw:G('scale(.9)',IC.heart()),bob:1}]}),
+cena("Noite inteira? A maioria começa entre seis e nove meses.",{dir:'L',bg:D,it:[{i:1,x:540,y:490,pill:'a noite inteira?',size:56},{i:6,x:290,y:770,raw:G('scale(2.1)',IC.cal('6',K.TEAL))},{i:7,x:540,y:780,raw:Ln('M-70 0H56M20 -40L62 0L20 40',K.YEL,20)},{i:8,x:790,y:770,raw:G('scale(2.1)',IC.cal('9',K.TEAL))},{i:9,x:540,y:1030,pill:'meses, a maioria',size:54,fill:K.TEALD}]}),
+cena("Sempre no berço dele, de barriga para cima.",{bg:t=>Nt(t),who:(t)=>G('translate(-270 -760) scale(1.5)',berco(540,t)),it:[{i:5,x:540,y:560,pill:'barriga para cima',size:56,fill:K.TEALD},{i:7,x:880,y:500,ok:48}],cam:c=>[[0,540,960,.98]]}),
+cena("Muito sonolento e difícil de acordar? Pronto-socorro.",{bg:t=>SALA({t}),tint:0,it:[{i:1,x:290,y:960,ic:IC.sleepy(),lb:'muito sonolento',r:128,ring:K.CORAL,ls:36},{i:3,x:790,y:960,ic:G('scale(.95)',babyHead(0,0,64,'sleep',1))+G('translate(64 -60)',cross(26)),lb:'não acorda fácil',r:128,ring:K.CORAL,ls:36},ps(6,540,590,1.15)],shake:[6]}),
+duvida(D),
+final("Curta e siga o Universo Pediatria: uma dúvida por dia.",['Fontes: Sociedade Brasileira de Pediatria','e Ministério da Saúde (Caderneta da Criança)'],D)];
+
+start();
+</script></body></html>

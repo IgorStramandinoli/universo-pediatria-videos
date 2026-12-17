@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v28_dia_pela_noite_dinamico.html'
+OUT = '/home/claude/final/v28_dia_pela_noite_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_dianoite.mp3'
+SPEED = 1.2
+MUSIC = 'lullaby'
+COVER_T = 1.2
+CAPA = 'v28_dia_pela_noite'
+_T = ["Dorme o dia inteiro e, de madrugada, quer festa?", "É normal: o recém-nascido não diferencia dia e noite.", "Começa a mudar por volta dos dois ou três meses.", "Dá para ajudar?", "De dia, casa clara, com sons e movimento.", "De noite, luz fraca e ambiente calmo.", "Envie para quem divide a madrugada: os dois fazem igual.", "Acordou? Pode ser para mamar, e isso é esperado.", "Fique perto até ele acalmar.", "Noite inteira? A maioria começa entre seis e nove meses.", "Sempre no berço dele, de barriga para cima.", "Muito sonolento e difícil de acordar? Pronto-socorro.", "Na dúvida, consulte o pediatra.", "Curta e siga o Universo Pediatria: uma dúvida por dia."]
+SCENES = [[(x, 0)] for x in _T]

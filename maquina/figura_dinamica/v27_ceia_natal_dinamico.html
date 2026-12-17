@@ -1,0 +1,44 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script src="comum.js"></script>
+<script>
+// ===== Reel Ceia de Natal: o que o bebê pode comer · modelo da Dengue (papel + Figura Dinâmica) · gancho duplo =====
+// Uma frase do roteiro por cena. Texto = roteiro do doc, sem mudança.
+
+GANCHO=['Na ceia do bebê,','O QUE FAZ ENGASGAR'];
+const N=NATAL_COZ;
+// bebê de lado, apoiado no antebraço. prone: de bruços (rosto para baixo); senão, de barriga para cima. Cabeça à esquerda.
+function sideBaby(t,prone=true){let s='';
+  s+=S(ell(150,-6,46,40),K.WHITE);
+  s+=limb(prone?'M150 20Q190 70 170 100':'M150 -30Q200 -70 220 -40',30,K.SKIN);
+  s+=S(ell(30,0,130,56),K.ONES);
+  s+=limb(prone?'M-30 30Q-40 80 -20 110':'M-30 -30Q-20 -80 10 -90',26,K.ONES)+S(circ(prone?-20:10,prone?110:-90,16),K.SKIN);
+  s+=S(circ(-140,0,62),K.SKIN);
+  if(prone){s+=Ln('M-150 -62Q-130 -96 -100 -78',K.HAIR,8)+Ln('M-176 22Q-166 30 -156 22',K.INK,5)+F(ell(-150,48,7,5),K.INK)}
+  else{s+=Ln('M-150 62Q-130 96 -100 78',K.HAIR,8)+Ln('M-176 -22Q-166 -30 -156 -22',K.INK,5)+Ln('M-120 -26Q-110 -34 -100 -26',K.INK,5)+F(ell(-170,10,6,5),K.INK)}
+  return s}
+// antebraço da mãe por baixo, com a mão segurando a mandíbula
+function forearm(){return limb('M760 -380Q600 -80 400 96',64,K.SWEAT)+limb('M400 96Q150 100 -90 78',56,K.SWEAT)+S(ell(-118,70,34,26),K.SKIN)+Ln('M-140 50Q-150 30 -138 18M-118 48Q-126 26 -112 14',K.SKIN2,5)}
+function maneuver(t,o={}){const tilt=-14;let s=G(`translate(560 900) rotate(${tilt})`,forearm()+sideBaby(t,o.prone!==false)+(o.extra||''));
+  s+=Ln('M900 520V1180',K.INK,1,'opacity="0"');return s}
+function manobra(t){return maneuver(t,{prone:true})}
+const SC=[
+cena("Todo mundo quer dar uma provinha da ceia ao bebê?",{gancho:1,bg:N,who:(t,w)=>mae(210,FY,.95,{t,pose:'feed',face:'smile'})+G(`translate(440 ${FY-575}) rotate(-8)`,IC.spoon())+bebeMesa(620,t,{face:'smile'})+`<g transform="translate(1180 0) scale(-1 1)">`+avo(240,FY,.95,{t,pose:'feed',face:'smile'})+'</g>',
+ it:[{i:5,x:800,y:860,raw:G('scale(1.15)',IC.uva()),bob:1}],kick:[2],cam:c=>[[0,560,930,1.0],[c.w(0,5),600,900,1.08,.3]]}),
+cena("A partir dos seis meses, pode a comida da família, amassada.",{gancho:2,bg:N,it:[{i:3,x:270,y:700,raw:G('scale(1.6)',IC.cal('6'))+G('translate(0 150)',pill('meses',42))},{i:7,x:760,y:690,raw:card(380,340,G('translate(0 -10) scale(1.7)',IC.plate()))},{i:9,x:760,y:930,pill:'comida da família',size:44},{i:10,x:760,y:1060,pill:'amassada',size:50,fill:K.TEALD},{i:10,d:.12,x:940,y:540,ok:46}]}),
+cena("Sem açúcar, sem mel e sem ultraprocessados.",{dir:'L',bg:N,it:[{i:1,x:230,y:720,ic:IC.sugar(),lb:'açúcar',r:118},{i:1,d:.15,x:325,y:640,no:38},{i:3,x:540,y:960,ic:IC.honey(),lb:'mel',r:118},{i:3,d:.12,x:635,y:880,no:38},{i:6,x:850,y:720,ic:IC.snack(),lb:'ultraprocessado',r:118,ls:34},{i:6,d:.2,x:945,y:640,no:38}]}),
+cena("E o que faz engasgar?",{bg:N,who:(t,w)=>bebeMesa(540,t,{face:t>=w(4)?'shock':'calm'}),it:[{i:4,x:830,y:640,raw:t=>spiky(105,t,'!!!'),spin:20},{i:2,x:260,y:640,q:1,rot:-10,bob:1}],shake:[4],cam:c=>[[0,540,920,1.05],[c.w(0,4),560,820,1.16,.15]]}),
+cena("Castanha, nozes, pipoca e uva inteira.",{dir:'U',bg:N,it:[[0,IC.castanha(),'castanha',290,640],[1,IC.noz(),'nozes',790,640],[2,IC.pipoca(),'pipoca',290,1000],[4,IC.uva(),'uva inteira',790,1000]].flatMap(([i,g,l,x,y])=>[{i,x,y,ic:g,lb:l,r:124,ring:K.CORAL},{i,d:.16,x:x+104,y:y-92,no:38}])}),
+cena("Redondos ou duros, e ele ainda não mastiga direito.",{bg:N,who:(t,w)=>bebeMesa(760,t,{face:'calm',prato:0}),it:[{i:0,x:260,y:640,pill:'redondos',size:50},{i:0,x:260,y:780,raw:G('scale(.8)',IC.uva())},{i:2,x:260,y:930,pill:'duros',size:50},{i:2,x:260,y:1060,raw:G('scale(.9)',IC.castanha())},{i:6,x:790,y:520,pill:'não mastiga bem',size:46,fill:K.CORAL}]}),
+envieCena("Envie para quem faz a sobremesa: vai lembrar do bebê.",[IC.pudim(),'quem faz a sobremesa',28],5,N),
+cena("Como oferecer? Sentado, em pedaços pequenos, com você do lado.",{bg:N,who:(t)=>mae(270,FY,1,{t,pose:'stand',face:'smile'})+bebeMesa(680,t,{face:'smile'}),it:[{i:2,x:700,y:400,pill:'sentado',size:46},{i:2,d:.12,x:850,y:370,ok:30},{i:4,x:660,y:515,pill:'pedaços pequenos',size:46},{i:4,d:.12,x:920,y:485,ok:30},{i:7,x:300,y:1130,pill:'você do lado',size:46},{i:7,d:.12,x:480,y:1100,ok:30}],cam:c=>[[0,520,900,1.0]]}),
+cena("Nunca deitado, andando ou chorando.",{dir:'L',bg:N,it:[{i:1,x:230,y:760,ic:G('translate(0 14) scale(.5)',dormindo(0,{face:'smile'})),lb:'deitado',r:130,is:1},{i:1,d:.12,x:335,y:660,no:40},{i:2,x:540,y:1020,ic:G('translate(0 78) scale(.42)',babySit({t:.3,face:'smile',arms:'up'}))+Ln('M-86 30H-58M-92 56H-62M58 30H86M62 56H92',K.INK,6),lb:'andando',r:130,is:1},{i:2,d:.12,x:645,y:920,no:40},{i:4,x:850,y:760,ic:babyHead(0,0,72,'cry',.4),lb:'chorando',r:130,is:1},{i:4,d:.12,x:955,y:660,no:40}]}),
+cena("Engasgou e tosse forte? Deixe tossir.",{bg:N,it:[{i:-1,x:540,y:800,raw:card(520,480,G('translate(0 -30) scale(2)',IC.tosse())),spin:0},{i:4,x:540,y:1120,pill:'deixe tossir',size:60,fill:K.TEALD},{i:4,d:.1,x:800,y:1090,ok:40}]}),
+cena("Não consegue respirar? Comece a manobra e ligue cento e noventa e dois.",{bg:N,tint:0,it:[{i:-1,x:540,y:760,raw:t=>card(900,600,'')},{i:3,x:0,y:0,raw:t=>G('translate(110 250) scale(.72)',S(rrp(1110,300,108,520,50),K.SWEAT2)+manobra(t)+G(`translate(600 ${f1(800-Math.abs(Math.sin(t*5))*46)}) rotate(-14)`,S(ell(0,0,52,24),K.SKIN)+limb('M40 -6Q330 -190 690 -284',44,K.SWEAT)))},{i:2,x:250,y:610,ic:IC.lungs(),lb:'não respira',r:92,ring:K.CORAL,ls:34},{i:7,x:540,y:1130,raw:G('scale(1.25)',IC.tel192())}],shake:[2,7]}),
+duvida(N),
+final("Curta e siga o Universo Pediatria: uma dúvida por dia.",['Fontes: Sociedade Brasileira de Pediatria','e Ministério da Saúde (Guia Alimentar)'],N)];
+
+start();
+</script></body></html>

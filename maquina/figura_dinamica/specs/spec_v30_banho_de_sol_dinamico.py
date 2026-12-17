@@ -1,0 +1,9 @@
+PAGE = '/home/claude/dyn/v30_banho_de_sol_dinamico.html'
+OUT = '/home/claude/final/v30_banho_de_sol_full.mp4'
+VOICE_FILE = '/home/claude/voice_in/lv_sol.mp3'
+SPEED = 1.2
+MUSIC = 'bright'
+COVER_T = 1.2
+CAPA = 'v30_banho_de_sol'
+_T = ["A avó mandou pôr o bebê no sol da manhã?", "Antes dos seis meses, sol direto não.", "Nem para o amarelão: banho de sol é contraindicado.", "E a vitamina D?", "O pediatra receita, desde a primeira semana até os dois anos.", "Envie para a avó: no tempo dela, a orientação era outra.", "E para passear? Sombra, roupa e chapéu.", "Protetor solar? Antes dos seis meses, não é recomendado.", "Depois, sol só com roupa e protetor infantil.", "E fuja das dez da manhã às três da tarde.", "Pele ou olhos amarelados? Leve ao pediatra.", "Na dúvida, consulte o pediatra.", "Curta e siga o Universo Pediatria: a série Vó disse continua."]
+SCENES = [[(x, 0)] for x in _T]
