@@ -67,6 +67,8 @@ JS = r"""
 def render(slug, cfg, pg):
     page = os.path.abspath(cfg['page'])
     pg.goto('file://' + page); pg.wait_for_timeout(500)
+    lib = os.path.join(os.path.dirname(page), 'cenarios_capa.js')
+    if os.path.exists(lib): pg.add_script_tag(path=lib)   # lugares das capas (CN.*)
     pg.add_style_tag(content=f"@font-face{{font-family:FredokaCapa;src:url(file://{FONT})}}@font-face{{font-family:FredokaCapa6;src:url(file://{FONT6})}}")
     pg.evaluate("document.fonts.load('200px FredokaCapa').then(()=>document.fonts.load('88px FredokaCapa6'))"); pg.wait_for_timeout(250)
     c = dict(cfg); c.pop('page', None)

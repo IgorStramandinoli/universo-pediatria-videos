@@ -26,8 +26,19 @@ Peças prontas no motor: `mom` (poses stand, relief, shock, chin, hold, point, w
 ## Capa (desde 11/12/2026)
 Molde: @codigodamae (papel recortado como o nosso; os Reels de 11 a 37 mil views têm mãe e bebê grandes no terço de cima,
 1 palavra enorme no meio e uma linha curta acima). Os de menos views têm muito texto ou personagem pequeno e longe.
+**Regra do Igor (16/12/2026): o fundo da capa muda conforme o tema.** Ele reprovou as capas antigas porque 15 de 17 tinham a mesma
+parede azul e a mãe em pé na mesma pose. O que fica: personagens grandes no alto e a letra grande amarela na frente.
+- Escolha o lugar pelo assunto, em `cenarios_capa.js` (objeto `CN`): alimentação = `cozinha`, `jantar` ou `feira`+`banca`; vacina = `posto` ou
+  `rua`; recém-nascido = `maternidade`; troca e umbigo = `trocadorLugar`; sono = `quartoBebe`, `quartoNoite` ou `quartoCasal`; banho = `banheiro`;
+  sala = `salaSofa`, `salaTV` ou `salaVo` (casa da vó); fora de casa = `quintal`, `parque`, `varanda`, `rua`, `carro`.
+- Não repita lugar nem cor de fundo das 6 capas anteriores: gere a `_grade.jpg` e olhe antes de aprovar. Se o lugar já apareceu há pouco, mude
+  a cor e os móveis (`wall`, `pad`, `cort`...) ou crie uma função nova em `cenarios_capa.js`.
+- Varie a pose: colo, sentada, cadeirão, berço, banheira, trocador.
+- Confira os detalhes que uma pediatra notaria: bebê com menos de 6 meses não senta sozinho; bebê dormindo fica de barriga para cima, sem coberta,
+  travesseiro nem bichinho (`CN.dorme`), a não ser que o vídeo seja sobre esse erro; no trocador, o adulto mantém a mão no bebê (`CN.braco`).
+- Para a mãe com o bebê no colo, use `CN.mae` e `CN.avo`: no `mom` do motor, o braço tapa o rosto do bebê.
 - `capas.py`: uma entrada por Reel (mais novo no topo). `l1` = linha pequena, `l2` = palavra grande, tirados do gancho
-  do roteiro aprovado; `draw` = a cena da capa com as peças da página; `cam` = zoom; `selo` = idade, só se o roteiro disser.
+  do roteiro aprovado; `draw` = a cena da capa, com um lugar e as peças de `CN`; `y` = altura do título; `selo` = idade, só se o roteiro disser.
 - `python3 capa_reel.py capas.py <slug>` gera `/home/claude/final/capas/<slug>.jpg` (1080×1920) e, com várias,
   `_grade.jpg` (recorte 3:4 da grade do perfil). Título no meio (y=1080) para caber no recorte 3:4 e longe dos botões do Reels.
 - Na spec, `CAPA = '<slug>'`: o `narrate_dyn.py` gera a capa e põe no primeiro quadro (vira a capa padrão no Facebook e no TikTok).
