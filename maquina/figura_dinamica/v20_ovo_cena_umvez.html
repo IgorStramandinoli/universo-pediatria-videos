@@ -1,0 +1,21 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>body{margin:0;background:#000}</style></head><body>
+<script>window.ESTILO='papel'</script>
+<script src="motor_dinamico.js"></script>
+<script src="icones2.js"></script>
+<script src="comum.js"></script>
+<script>
+// ===== Reel Ovo e amendoim (v20) · cena nova pedida pelo Igor em 18/12/2026 =====
+// Entra entre "Amendoim só triturado e sem sal: inteiro engasga." e "Placas que coçam...". Cozinha, mesmo acabamento papel.
+const COZ=(t)=>kitchen({t,window:{x:390,y:470,w:300,h:260}});
+const ovo=()=>S(ell(0,6,58,72),'#FFFDF4')+S(circ(0,20,30),'#F6C445')+F(ell(-18,-26,12,18),K.WHITE,'opacity=".7"');
+const lupa=()=>S(circ(0,0,62),'#CFE6F0','opacity=".55"')+Ln(circ(0,0,62),K.INK,12)+Ln('M44 44L104 104',K.HAIR,26);
+const SC=[
+cena('Ofereça um de cada vez, com comidas que ele já conhece: assim você sabe o que deu ~alergia.~',{bg:COZ,
+ who:(t,w)=>bebeMesa(720,t,{face:t>=w(13)?'smile':'calm'}),
+ it:[{i:1,x:250,y:560,ic:ovo(),lb:'um de cada vez',r:112,ls:34},
+     {i:6,x:250,y:960,ic:IC.plate(),lb:'já conhece',r:112,ls:34},{i:10,x:350,y:880,ok:40},
+     {i:13,x:300,y:520,raw:G('scale(.95)',lupa()),spin:-20}],
+ cam:c=>[[0,540,900,1.0],[c.w(0,1),440,780,1.08,.3],[c.w(0,6),440,960,1.08,.3],[c.w(0,13),500,860,1.04,.3]]})
+];
+start();
+</script></body></html>
